@@ -3,13 +3,15 @@ import { notFound } from "next/navigation";
 import { plainText } from "@/components/blog/ScriptText";
 import Countdown from "@/components/events/Countdown";
 import EventActions from "@/components/events/EventActions";
+import EventPass from "@/components/events/EventPass";
 import { EVENT, EventMap, normalSpaces, HeroBackground, HeroTitle, eventImage, mapsLink } from "@/components/events/EventParts";
 import Footer from "@/components/layout/Footer";
 import MemberHeader from "@/components/member/MemberHeader";
 import type { GattEvent } from "@/lib/api";
 import { eventDate, eventHours, eventPhase } from "@/lib/event-time";
 import { formatTimestamp } from "@/lib/format";
-import { getEvent, getEventAttendees, getMyProfile, getSessionUser } from "@/lib/session";
+import { siteOrigin } from "@/lib/origin";
+import { getEvent, getEventAttendees, getEventTicket, getMyProfile, getSessionUser } from "@/lib/session";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export async function generateMetadata({ params }: PageProps<"/events/[slug]">): Promise<Metadata> {
@@ -90,13 +92,17 @@ function When({ event }: { event: GattEvent }) {
 
 // Pagina de un evento. Es publica (la landing enlaza aqui); inscribirse y
 // marcar favorito piden sesion. Los borradores solo los ven los admins.
-export default async function EventPage({ params }: PageProps<"/events/[slug]">) {
+export default async function EventPage({ params, searchParams }: PageProps<"/events/[slug]">) {
   const { slug } = await params;
   const [event, user] = await Promise.all([getEvent(slug), getSessionUser()]);
   if (!event) notFound();
   const isAdmin = user?.isAdmin === true;
   const profile = user ? await getMyProfile().catch(() => null) : null;
   const name = user ? (profile ? `${profile.firstName} ${profile.lastName}` : user.name) : null;
+  // Quien llega escaneando un QR trae ?ticket=<id de la inscripcion>.
+  const ticketId = (await searchParams).ticket;
+  const ticket = typeof ticketId === "string" ? await getEventTicket(event.slug, ticketId) : undefined;
+  const origin = await siteOrigin();
   const attendees = isAdmin ? await getEventAttendees(event.id).catch(() => []) : [];
   const paragraphs = normalSpaces(event.description).split(/\n\s*\n/);
 
@@ -111,6 +117,31 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-[6%] xl:py-10">
         {event.status === "draft" && (
           <p className="mb-4 rounded-[12px] bg-amarillo/15 px-4 py-2 font-ui text-[13px] text-texto">Draft — only admins can see this event.</p>
+        )}
+        {ticket !== undefined && (
+          <p
+            role="status"
+            className={`mb-5 flex flex-wrap items-center gap-2 rounded-[14px] px-5 py-3 font-ui text-[14px] ${
+              ticket?.status === "registered" ? "bg-verde/15 text-texto" : "bg-rojo/15 text-texto"
+            }`}
+          >
+            {ticket === null ? (
+              "This pass isn't valid for this event."
+            ) : ticket.status === "registered" ? (
+              <>
+                <span aria-hidden="true">🎟️</span>
+                <span>
+                  Pass of <strong>{ticket.holderName}</strong> · Registered for this event. Welcome!
+                </span>
+              </>
+            ) : (
+              <>
+                <span>
+                  Pass of <strong>{ticket.holderName}</strong> · This registration was cancelled.
+                </span>
+              </>
+            )}
+          </p>
         )}
         <EventActions event={event} signedIn={user !== null} isAdmin={isAdmin} />
 
@@ -153,6 +184,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
           </div>
 
           <div className="min-w-0 space-y-12">
+            {event.isRegistered && name && <EventPass event={event} holderName={name} origin={origin} />}
             <When event={event} />
             <Location event={event} />
             {isAdmin && (

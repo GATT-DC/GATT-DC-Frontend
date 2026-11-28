@@ -276,10 +276,15 @@ export type GattEvent = Omit<EventInput, "meetingUrl"> & {
   registeredCount: number;
   spotsLeft: number | null;
   isRegistered: boolean;
+  // Id de la inscripcion de quien mira (para su pase con QR).
+  registrationId: string | null;
   isFavorite: boolean;
   createdAt: string;
   updatedAt: string;
 };
+
+// Pase que abre el QR: de quien es y si sigue vigente.
+export type EventTicket = { holderName: string; status: "registered" | "cancelled"; registeredAt: string };
 
 export type EventAttendee = { userId: string; name: string; email: string; registeredAt: string };
 
@@ -324,3 +329,4 @@ export function emailPreviewUrl(name: string, params: Record<string, string> = {
   const query = new URLSearchParams(params).toString();
   return `/api/v1/admin/email-templates/${name}/preview${query ? `?${query}` : ""}`;
 }
+

@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import type { AdminUserDetail, AdminUserPage, BlogPost, EmailTemplateInfo, EventAttendee, GattEvent, MembershipType, Profile } from "@/lib/api";
+import type { AdminUserDetail, AdminUserPage, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, MembershipType, Profile } from "@/lib/api";
 import { BACKEND_URL } from "@/lib/backend";
 
 // Lectura de la sesion desde componentes de servidor: se le pregunta al
@@ -102,6 +102,14 @@ export async function getEvent(slug: string): Promise<GattEvent | null> {
   return (await response.json()) as GattEvent;
 }
 
+// Pase de un inscrito (lo que abre el QR), o null si no es valido.
+export async function getEventTicket(slug: string, registrationId: string): Promise<EventTicket | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(registrationId)) return null;
+  const response = await backendGet(`/api/v1/events/${encodeURIComponent(slug)}/tickets/${registrationId}`);
+  if (!response.ok) return null;
+  return (await response.json()) as EventTicket;
+}
+
 // Inscritos de un evento (solo admins).
 export async function getEventAttendees(id: string): Promise<EventAttendee[]> {
   const response = await backendGet(`/api/v1/events/${encodeURIComponent(id)}/registrations`);
@@ -115,3 +123,4 @@ export async function getEmailTemplates(): Promise<EmailTemplateInfo[]> {
   if (!response.ok) throw new Error(`Could not load the email templates (${response.status})`);
   return (await response.json()) as EmailTemplateInfo[];
 }
+
