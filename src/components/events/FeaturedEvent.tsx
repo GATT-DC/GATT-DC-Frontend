@@ -64,7 +64,7 @@ export default function FeaturedEvent({
         </div>
       </div>
 
-      <Link href={`/events/${event.slug}`} className="relative block aspect-[5/4] w-full overflow-hidden" style={{ clipPath: FOLDER_CLIP }}>
+      <Link href={`/events/${event.slug}`} className="relative block aspect-[16/9] w-full overflow-hidden" style={{ clipPath: FOLDER_CLIP }}>
         {photo ? (
           // Foto del bucket de S3: sin optimizar.
           // eslint-disable-next-line @next/next/no-img-element
@@ -72,7 +72,7 @@ export default function FeaturedEvent({
         ) : (
           <PhotoPlaceholder label="Event photo" className="h-full w-full" />
         )}
-        <div className="absolute right-[3%] top-[10%] flex w-11 flex-col items-center rounded-[3px] bg-white/35 py-1 text-white backdrop-blur-sm">
+        <div className="absolute right-[3%] top-[34px] flex w-11 flex-col items-center rounded-[3px] bg-white/35 py-1 text-white backdrop-blur-sm">
           <span className="font-serif text-[22px] font-semibold leading-none">{day}</span>
           <span className="font-ui text-[11px] leading-tight">{month}</span>
         </div>
