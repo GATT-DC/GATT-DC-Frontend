@@ -16,12 +16,12 @@ import { dcToIso, eventDate, eventHours, isoToDc } from "@/lib/event-time";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 const FIELD =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-amarillo";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
 const LABEL = "block font-ui text-[12px] uppercase tracking-wide text-texto/55";
 const YELLOW =
-  "inline-flex items-center rounded-full bg-amarillo px-5 py-1.5 font-ui text-[13px] font-medium text-[#141414] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const OUTLINE =
-  "inline-flex items-center rounded-full border border-amarillo px-5 py-1.5 font-ui text-[13px] text-amarillo transition-colors hover:bg-amarillo/10 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[13px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50";
 const SMALL =
   "inline-flex items-center rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
 
@@ -214,7 +214,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
                 onKeyDown={(e) => (e.key === "Enter" || e.key === "Escape") && setImageOpen(false)}
                 placeholder="events/monthly-mixer/hero.jpg"
                 maxLength={1000}
-                className="mt-1 block w-full border-b border-white/40 bg-transparent pb-1 font-ui text-[13px] normal-case tracking-normal text-white outline-none placeholder:text-white/40 focus:border-amarillo"
+                className="mt-1 block w-full border-b border-white/40 bg-transparent pb-1 font-ui text-[13px] normal-case tracking-normal text-white outline-none placeholder:text-white/40 focus:border-modulo"
               />
             </label>
             <p className="mt-2 font-ui text-[12px] text-white/60">Leave it empty to use the Capitol photo.</p>

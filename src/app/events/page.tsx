@@ -107,7 +107,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
           <Link href="/events?view=drafts" className="font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
             Drafts
           </Link>
-          <Link href="/events/new" className="inline-flex items-center rounded-full bg-amarillo px-5 py-1.5 font-ui text-[13px] font-medium text-[#141414] hover:opacity-90">
+          <Link href="/events/new" className="inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto hover:opacity-90">
             + New event
           </Link>
         </div>

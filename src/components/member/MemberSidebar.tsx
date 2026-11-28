@@ -1,23 +1,22 @@
 import Link from "next/link";
 
-type Section = {
+export type Section = {
   script: string;
   word: string;
   color: string;
-  href?: string;
+  href: string;
 };
 
-// Carpetas del area de miembros. "Community hub" aun no existe; se muestra
-// como proxima.
-const SECTIONS: Section[] = [
+// Carpetas del area de miembros. Su color es tambien el de los botones de
+// cada modulo (ver ModuleColor).
+export const SECTIONS: Section[] = [
   { script: "My", word: "profile", color: "var(--color-naranja)", href: "/profile" },
   { script: "Coming", word: "events", color: "var(--color-morado)", href: "/events" },
   { script: "Our", word: "blog", color: "var(--color-amarillo)", href: "/blog" },
-  { script: "Community", word: "hub", color: "var(--color-primario)" },
 ];
 
 // Solo para admins: el panel para gestionar usuarios.
-const ADMIN_SECTION: Section = { script: "Manage", word: "members", color: "var(--color-verde)", href: "/admin/users" };
+export const ADMIN_SECTION: Section = { script: "Manage", word: "members", color: "var(--color-verde)", href: "/admin/users" };
 
 // Carpeta de color con su pestaña. La de la seccion actual asoma una hoja.
 function Folder({ section, active }: { section: Section; active: boolean }) {
@@ -47,24 +46,16 @@ export default function MemberSidebar({ current, isAdmin = false }: { current: s
     <nav aria-label="Member sections">
       <ul className="flex gap-4 overflow-x-auto pb-2 [scrollbar-width:none] lg:flex-col lg:gap-7 lg:overflow-visible lg:pb-0">
         {sections.map((section) => {
-          const label = `${section.script} ${section.word}`;
           const active = section.href === current;
           return (
-            <li key={label}>
-              {section.href ? (
-                <Link
-                  href={section.href}
-                  aria-current={active ? "page" : undefined}
-                  className="block rounded-md transition-transform hover:-translate-y-0.5"
-                >
-                  <Folder section={section} active={active} />
-                </Link>
-              ) : (
-                <span title="Coming soon" aria-disabled="true" className="block cursor-default opacity-90">
-                  <Folder section={section} active={false} />
-                  <span className="sr-only">{label} (coming soon)</span>
-                </span>
-              )}
+            <li key={section.href}>
+              <Link
+                href={section.href}
+                aria-current={active ? "page" : undefined}
+                className="block rounded-md transition-transform hover:-translate-y-0.5"
+              >
+                <Folder section={section} active={active} />
+              </Link>
             </li>
           );
         })}

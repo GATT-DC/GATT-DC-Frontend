@@ -14,7 +14,7 @@ const LABEL = "mb-1.5 block font-ui text-[12px] uppercase tracking-[0.1em] text-
 const FIELD =
   "w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none focus:border-primario";
 const BUTTON =
-  "rounded-full bg-amarillo px-5 py-2 font-ui text-[14px] font-medium text-[#141414] transition-opacity hover:opacity-90 disabled:opacity-50";
+  "rounded-full bg-modulo px-5 py-2 font-ui text-[14px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:opacity-50";
 
 type Status = { tone: "ok" | "error"; text: string } | null;
 

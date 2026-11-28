@@ -25,11 +25,11 @@ export const BLOG = {
   // Los textos van sobre un bloque liso; la cuadricula se ve entre bloques.
   textPanel: "-mx-3 bg-papel-blog px-3 py-5 sm:-mx-5 sm:px-5",
   byLabel: "font-script text-[22px] leading-tight text-texto sm:text-[24px]",
-  // Botones de accion del blog (Edit, New post, Publish): amarillos.
+  // Botones de accion del blog (Edit, New post, Publish): color del modulo.
   button:
-    "inline-flex items-center rounded-full bg-amarillo px-5 py-1.5 font-ui text-[13px] font-medium text-[#141414] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
   buttonOutline:
-    "inline-flex items-center rounded-full border border-amarillo px-5 py-1.5 font-ui text-[13px] text-amarillo transition-colors hover:bg-amarillo/10 disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[13px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50",
 };
 
 // Hoja cuadriculada sobre la que va el blog: borde recto y una fila de

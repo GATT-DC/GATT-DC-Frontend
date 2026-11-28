@@ -71,7 +71,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel =
         <div className="flex items-start gap-4">
           <span
             aria-hidden="true"
-            className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tone === "danger" ? "bg-rojo/15 text-rojo" : "bg-amarillo/20 text-amarillo"}`}
+            className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tone === "danger" ? "bg-rojo/15 text-rojo" : "bg-modulo/20 text-modulo"}`}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
               <path d="M12 9v4M12 17h.01" />
@@ -94,7 +94,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel =
             ref={cancelRef}
             type="button"
             onClick={() => onClose(false)}
-            className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[14px] text-texto transition-colors hover:bg-texto/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo"
+            className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[14px] text-texto transition-colors hover:bg-texto/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-modulo"
           >
             {cancelLabel}
           </button>
@@ -102,8 +102,8 @@ function ConfirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel =
             ref={confirmRef}
             type="button"
             onClick={() => onClose(true)}
-            className={`rounded-full px-5 py-2 font-ui text-[14px] font-medium transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amarillo ${
-              tone === "danger" ? "bg-rojo text-white" : "bg-amarillo text-[#141414]"
+            className={`rounded-full px-5 py-2 font-ui text-[14px] font-medium transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-modulo ${
+              tone === "danger" ? "bg-rojo text-white" : "bg-modulo text-modulo-texto"
             }`}
           >
             {confirmLabel}

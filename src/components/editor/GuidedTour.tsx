@@ -79,7 +79,7 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
     <button
       type="button"
       onClick={() => setStep(0)}
-      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amarillo font-ui text-[16px] font-semibold text-[#141414] transition-opacity hover:opacity-85"
+      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-modulo font-ui text-[16px] font-semibold text-modulo-texto transition-opacity hover:opacity-85"
       aria-label="How to use the editor"
       title="How to use the editor"
     >
@@ -109,7 +109,7 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
       {rect && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed z-40 rounded-[14px] ring-2 ring-amarillo transition-all duration-200"
+          className="pointer-events-none fixed z-40 rounded-[14px] ring-2 ring-modulo transition-all duration-200"
           style={{
             top: rect.top - PAD,
             left: rect.left - PAD,
@@ -128,7 +128,7 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
         style={cardStyle}
       >
         <div className="flex items-start justify-between gap-4">
-          <p className="font-ui text-[12px] uppercase tracking-wide text-amarillo">
+          <p className="font-ui text-[12px] uppercase tracking-wide text-modulo">
             Step {step + 1} of {steps.length}
           </p>
           <button type="button" onClick={close} className="-mr-1 -mt-1 rounded-full p-1 text-white/70 hover:text-white" aria-label="Close the guide">
@@ -142,7 +142,7 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
         <div className="mt-4 flex items-center justify-between">
           <div className="flex gap-1.5" aria-hidden="true">
             {steps.map((_, i) => (
-              <span key={i} className={`h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-amarillo" : "w-1.5 bg-white/30"}`} />
+              <span key={i} className={`h-1.5 rounded-full transition-all ${i === step ? "w-5 bg-modulo" : "w-1.5 bg-white/30"}`} />
             ))}
           </div>
           <div className="flex gap-2">
@@ -156,14 +156,14 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
               ←
             </button>
             {last ? (
-              <button type="button" onClick={close} className="rounded-full bg-amarillo px-4 font-ui text-[13px] font-medium text-[#141414] hover:opacity-90">
+              <button type="button" onClick={close} className="rounded-full bg-modulo px-4 font-ui text-[13px] font-medium text-modulo-texto hover:opacity-90">
                 Got it
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => go(1)}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-amarillo text-[#141414] hover:opacity-90"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-modulo text-modulo-texto hover:opacity-90"
                 aria-label="Next step"
               >
                 →

@@ -27,9 +27,9 @@ const CARD = "rounded-[22px] bg-superficie p-5 sm:p-6";
 const CARD_TITLE = "font-heading text-[22px] leading-tight text-texto";
 const LABEL = "block font-ui text-[12px] uppercase tracking-wide text-texto/55";
 const INPUT =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-amarillo disabled:opacity-50";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo disabled:opacity-50";
 const PRIMARY =
-  "inline-flex items-center rounded-full bg-amarillo px-5 py-1.5 font-ui text-[13px] font-medium text-[#141414] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const SECONDARY =
   "inline-flex items-center rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
 const LINK_BUTTON = "font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline disabled:opacity-40";
@@ -60,7 +60,7 @@ function Switch({ checked, onChange, disabled, label }: { checked: boolean; onCh
       aria-label={label}
       onClick={onChange}
       disabled={disabled}
-      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${checked ? "bg-amarillo" : "bg-texto/25"}`}
+      className={`relative h-6 w-11 shrink-0 rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${checked ? "bg-modulo" : "bg-texto/25"}`}
     >
       <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-[left] ${checked ? "left-[22px]" : "left-0.5"}`} />
     </button>

@@ -147,7 +147,7 @@ export default function EventActions({ event, signedIn, isAdmin }: { event: Gatt
             </button>
           )}
           {isAdmin && (
-            <Link href={`/events/${event.slug}/edit`} className="inline-flex items-center rounded-full bg-amarillo px-4 py-1.5 font-ui text-[13px] font-medium text-[#141414] hover:opacity-90">
+            <Link href={`/events/${event.slug}/edit`} className="inline-flex items-center rounded-full bg-modulo px-4 py-1.5 font-ui text-[13px] font-medium text-modulo-texto hover:opacity-90">
               Edit
             </Link>
           )}

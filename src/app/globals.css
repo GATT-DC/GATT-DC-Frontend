@@ -18,6 +18,12 @@
   --color-primario: #1F72FF;
   --color-primario-hover: #154DAD;
 
+  /* Color del modulo del area de miembros (el de su carpeta) para botones,
+     toggles y focos, y el texto sobre el. Cada modulo lo cambia con
+     <ModuleColor>; por defecto, amarillo. */
+  --color-modulo: var(--color-amarillo);
+  --color-modulo-texto: #141414;
+
   --color-fondo: #141414; /* fondo general de la landing */
   --color-texto: #ffffff; /* texto sobre el fondo */
   --color-superficie: #2e2e2e; /* tarjetas y elementos sobre el fondo */

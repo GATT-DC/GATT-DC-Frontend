@@ -7,6 +7,7 @@ import EventPass from "@/components/events/EventPass";
 import { EVENT, EventMap, normalSpaces, HeroBackground, HeroTitle, eventImage, mapsLink } from "@/components/events/EventParts";
 import Footer from "@/components/layout/Footer";
 import MemberHeader from "@/components/member/MemberHeader";
+import ModuleColor from "@/components/member/ModuleColor";
 import type { GattEvent } from "@/lib/api";
 import { eventDate, eventHours, eventPhase } from "@/lib/event-time";
 import { formatTimestamp } from "@/lib/format";
@@ -108,6 +109,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/ev
 
   return (
     <div className="min-h-svh bg-fondo">
+      <ModuleColor current="/events" />
       <MemberHeader name={name} background={<HeroBackground src={eventImage(event.imageUrl)} />} signInNext={`/events/${event.slug}`}>
         <div className="px-4 pb-10 pt-16 sm:pb-12 lg:pt-28">
           <HeroTitle text={event.name} />

@@ -19,7 +19,7 @@ function parseEmails(text: string) {
 }
 
 const FIELD =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-superficie px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-amarillo";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-superficie px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
 
 // Ventana para invitar por correo a un evento: la lista de correos, un
 // mensaje opcional, la vista previa del correo y enviar.
@@ -99,7 +99,7 @@ export default function InviteDialog({ eventId, eventName, onClose }: { eventId:
               >
                 Invite more
               </button>
-              <button type="button" onClick={onClose} className="rounded-full bg-amarillo px-5 py-2 font-ui text-[14px] font-medium text-[#141414] hover:opacity-90">
+              <button type="button" onClick={onClose} className="rounded-full bg-modulo px-5 py-2 font-ui text-[14px] font-medium text-modulo-texto hover:opacity-90">
                 Done
               </button>
             </div>

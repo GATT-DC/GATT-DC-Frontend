@@ -94,7 +94,7 @@ export default async function BlogListPage({ searchParams }: PageProps<"/blog">)
   const [featured, ...archive] = published;
 
   const tab = (active: boolean) =>
-    `rounded-full px-4 py-1.5 font-ui text-[13px] transition-colors ${active ? "bg-amarillo text-[#141414]" : "text-texto/70 hover:text-texto"}`;
+    `rounded-full px-4 py-1.5 font-ui text-[13px] transition-colors ${active ? "bg-modulo text-modulo-texto" : "text-texto/70 hover:text-texto"}`;
 
   return (
     <MemberShell name={name} current="/blog" isAdmin={isAdmin}>
