@@ -24,7 +24,7 @@ export default async function EmailTemplatesPage({ searchParams }: PageProps<"/a
     <MemberShell name={name} current="/admin/users" isAdmin>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[48px]">
-          <span className="font-script mr-4 text-[1.15em] text-verde">Email</span>templates
+          <span className="font-script mr-4 text-[1.15em] text-modulo">Email</span>templates
         </h1>
         <Link href="/admin/users" className="font-ui text-[13px] text-primario hover:underline">
           ← Manage members
@@ -44,7 +44,7 @@ export default async function EmailTemplatesPage({ searchParams }: PageProps<"/a
                   href={href(template.name)}
                   aria-current={template.name === selected?.name ? "page" : undefined}
                   className={`block rounded-[14px] p-4 transition-colors ${
-                    template.name === selected?.name ? "bg-verde/15 ring-1 ring-verde" : "bg-superficie hover:bg-texto/[0.08]"
+                    template.name === selected?.name ? "bg-modulo/15 ring-1 ring-modulo" : "bg-superficie hover:bg-texto/[0.08]"
                   }`}
                 >
                   <span className="block font-ui text-[14px] font-medium text-texto">{template.subject}</span>

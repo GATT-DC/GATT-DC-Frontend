@@ -36,7 +36,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
     <MemberShell name={name} current="/admin/users" isAdmin>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-heading text-[44px] font-normal leading-none text-texto lg:text-[56px]">
-          <span className="font-script mr-4 text-[1.15em] text-verde">Manage</span>members
+          <span className="font-script mr-4 text-[1.15em] text-modulo">Manage</span>members
         </h1>
         <div className="flex items-center gap-4">
           <p className="font-ui text-[14px] text-texto/60">

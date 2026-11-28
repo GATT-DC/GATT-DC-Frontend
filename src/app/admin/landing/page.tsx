@@ -19,7 +19,7 @@ export default async function LandingContentPage() {
     <MemberShell name={name} current="/admin/users" isAdmin>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[48px]">
-          <span className="font-script mr-4 text-[1.15em] text-verde">Landing</span>content
+          <span className="font-script mr-4 text-[1.15em] text-modulo">Landing</span>content
         </h1>
         <div className="flex items-center gap-4">
           <Link href="/" target="_blank" className="font-ui text-[13px] text-primario hover:underline">
