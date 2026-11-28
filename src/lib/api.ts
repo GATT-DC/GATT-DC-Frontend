@@ -330,3 +330,24 @@ export function emailPreviewUrl(name: string, params: Record<string, string> = {
   return `/api/v1/admin/email-templates/${name}/preview${query ? `?${query}` : ""}`;
 }
 
+// ---- Contenido de la landing ----
+
+export type LandingContent = {
+  fundraiser: { raised: string; goal: string; remaining: string; progress: number };
+  testimonials: { id: string; position: number; quote: string; authorName: string; photoUrl: string | null }[];
+};
+
+export type TestimonialInput = { quote: string; authorName: string; photoUrl: string | null };
+
+// Suma de todos los aportes registrados (para "Raised so far").
+export function getContributionsTotal() {
+  return request<{ total: string; count: number }>("/admin/landing/contributions-total");
+}
+
+export function updateFundraiser(raised: string, goal: string) {
+  return request<LandingContent>("/admin/landing/fundraiser", { method: "PUT", body: JSON.stringify({ raised, goal }) });
+}
+
+export function updateTestimonials(testimonials: TestimonialInput[]) {
+  return request<LandingContent>("/admin/landing/testimonials", { method: "PUT", body: JSON.stringify({ testimonials }) });
+}

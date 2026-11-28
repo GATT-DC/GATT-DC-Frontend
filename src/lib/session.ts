@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import type { AdminUserDetail, AdminUserPage, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, MembershipType, Profile } from "@/lib/api";
+import type { AdminUserDetail, AdminUserPage, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, LandingContent, MembershipType, Profile } from "@/lib/api";
 import { BACKEND_URL } from "@/lib/backend";
 
 // Lectura de la sesion desde componentes de servidor: se le pregunta al
@@ -124,3 +124,9 @@ export async function getEmailTemplates(): Promise<EmailTemplateInfo[]> {
   return (await response.json()) as EmailTemplateInfo[];
 }
 
+// Contenido editable del inicio, sin cache (para el panel de admin).
+export async function getLandingAdminContent(): Promise<LandingContent> {
+  const response = await backendGet("/api/v1/landing");
+  if (!response.ok) throw new Error(`Could not load the landing content (${response.status})`);
+  return (await response.json()) as LandingContent;
+}

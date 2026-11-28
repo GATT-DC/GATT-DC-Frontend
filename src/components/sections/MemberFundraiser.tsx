@@ -6,9 +6,6 @@ import Marquee from "@/components/layout/Marquee";
 import { formatMoney } from "@/lib/format";
 import { SPONSOR_TIERS } from "@/lib/site";
 
-// Avance de la recaudacion (0 a 100): el arco se rellena hasta aqui.
-const PROGRESS = 50;
-const MILESTONE_TEXT = "$4000 to Our Next Funding Milestone";
 
 // Geometria del anillo (unidades del viewBox).
 const SIZE = 520;
@@ -33,7 +30,13 @@ const SPONSORS: { logo: string; lightLogo?: string; name: string }[] = [
 const FILL_TRANSITION =
   "stroke-dasharray 1.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s";
 
-export default function MemberFundraiser() {
+// Recaudacion que define un admin ("Landing content"): progress de 0 a 100
+// (hasta donde se llena el arco) y cuanto falta para la meta.
+export default function MemberFundraiser({ progress = 50, remaining = "4000" }: { progress?: number; remaining?: string }) {
+  const reached = Number(remaining) <= 0;
+  const milestoneText = reached
+    ? "Funding Milestone Reached. Thank You!"
+    : `${formatMoney(remaining).replace(".00", "")} to Our Next Funding Milestone`;
   const ringRef = useRef<HTMLDivElement>(null);
   const [filled, setFilled] = useState(false);
 
@@ -53,7 +56,10 @@ export default function MemberFundraiser() {
     return () => observer.disconnect();
   }, []);
 
-  const dash = `${filled ? PROGRESS : 0} 100`;
+  const dash = `${filled ? progress : 0} 100`;
+  // El texto curvo se revela con el arco, pero nunca queda cortado aunque el
+  // avance sea poco (ocupa cerca de la mitad del circulo).
+  const textDash = `${filled ? Math.max(progress, 55) : 0} 100`;
 
   return (
     <section
@@ -68,7 +74,7 @@ export default function MemberFundraiser() {
           viewBox={`0 0 ${SIZE} ${SIZE}`}
           className="absolute inset-0 h-full w-full overflow-visible"
           role="img"
-          aria-label={`Progreso de la recaudación: ${PROGRESS}% hacia la meta de ${MILESTONE_TEXT}`}
+          aria-label={`Fundraising progress: ${progress}% of the goal. ${milestoneText}`}
         >
           <defs>
             {/* Coordenadas antes de la rotacion de -90° del arco: en pantalla
@@ -96,7 +102,7 @@ export default function MemberFundraiser() {
                 pathLength={100}
                 transform={`rotate(-90 ${CENTER} ${CENTER})`}
                 className="motion-reduce:!transition-none"
-                style={{ strokeDasharray: dash, transition: FILL_TRANSITION }}
+                style={{ strokeDasharray: textDash, transition: FILL_TRANSITION }}
               />
             </mask>
           </defs>
@@ -132,7 +138,7 @@ export default function MemberFundraiser() {
               letterSpacing={0.5}
             >
               <textPath href="#fundraiser-text-path" startOffset="6%">
-                {MILESTONE_TEXT}
+                {milestoneText}
               </textPath>
             </text>
           </g>

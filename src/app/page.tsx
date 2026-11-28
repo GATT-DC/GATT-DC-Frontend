@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import ScrollPager from "@/components/layout/ScrollPager";
 import StackSection from "@/components/layout/StackSection";
 import Comments from "@/components/sections/Comments";
+import { getLandingContent } from "@/lib/landing";
 import Description from "@/components/sections/Description";
 import DiscoverGatt from "@/components/sections/DiscoverGatt";
 import Hero from "@/components/sections/Hero";
@@ -15,7 +16,8 @@ import WhereItAllBegan from "@/components/sections/WhereItAllBegan";
 
 const SECTION_COUNT = 2;
 
-export default function Home() {
+export default async function Home() {
+  const content = await getLandingContent();
   return (
     <>
       <IntroSplash />
@@ -36,9 +38,9 @@ export default function Home() {
         <History />
         <WhereItAllBegan />
         <DiscoverGatt />
-        <Comments />
+        <Comments items={content?.testimonials} />
         <MonthlyNetworking />
-        <MemberFundraiser />
+        <MemberFundraiser progress={content?.fundraiser.progress} remaining={content?.fundraiser.remaining} />
         <JoinCommunity />
       </main>
       <Footer />

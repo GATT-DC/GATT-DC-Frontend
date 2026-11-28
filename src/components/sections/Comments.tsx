@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import Pushpin from "@/components/layout/Pushpin";
+import { mediaUrl } from "@/lib/media";
 
 type BubbleShape = {
   viewBox: string;
@@ -67,12 +68,15 @@ const ACCENTS = {
 type Testimonial = {
   quote: string;
   author: string;
+  // Ruta relativa de la foto en S3; sin foto van las iniciales.
+  photoUrl?: string | null;
   shape: keyof typeof SHAPES;
   accent: keyof typeof ACCENTS;
   inactiveFill: string;
 };
 
-const TESTIMONIALS: Testimonial[] = [
+// Testimonios por defecto (si el backend no responde).
+const DEFAULT_TESTIMONIALS: Testimonial[] = [
   {
     quote:
       "GATT gave me a space where I could grow professionally, build genuine friendships, and feel part of a community that truly understood both my career and my experience.",
@@ -98,6 +102,31 @@ const TESTIMONIALS: Testimonial[] = [
     inactiveFill: "var(--color-superficie-2)",
   },
 ];
+
+// Forma y color de cada posicion (1.a, 2.a y 3.a).
+const POSITION_STYLES = DEFAULT_TESTIMONIALS.map(({ shape, accent, inactiveFill }) => ({ shape, accent, inactiveFill }));
+
+// Lo que edita un admin: texto, autor y foto opcional (maximo 3).
+export type CommentItem = { quote: string; authorName: string; photoUrl: string | null };
+
+// Foto de la persona o sus iniciales.
+function Avatar({ testimonial, className }: { testimonial: Testimonial; className: string }) {
+  const photo = mediaUrl(testimonial.photoUrl);
+  return (
+    <div
+      aria-hidden="true"
+      className={`flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-amber-200 to-rose-400 font-ui text-white ${className}`}
+    >
+      {photo ? (
+        // Foto del bucket de S3: sin optimizar.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={photo} alt="" className="h-full w-full object-cover" />
+      ) : (
+        initials(testimonial.author)
+      )}
+    </div>
+  );
+}
 
 // Posiciones del carrusel en desktop (centro horizontal, borde superior y
 // ancho base, en porcentajes del contenedor segun el mockup). La primera es
@@ -179,12 +208,14 @@ function BubbleFace({
 function MobileBubble({
   testimonial,
   index,
+  total,
   pinned,
   flipped,
   onFlip,
 }: {
   testimonial: Testimonial;
   index: number;
+  total: number;
   pinned: boolean;
   flipped: boolean;
   onFlip: () => void;
@@ -194,7 +225,7 @@ function MobileBubble({
       className="relative w-full [perspective:1200px]"
       style={{
         height: MOBILE_BUBBLE_PX,
-        zIndex: TESTIMONIALS.length - index,
+        zIndex: total - index,
         marginTop: index === 0 ? 0 : -MOBILE_OVERLAP_PX,
       }}
     >
@@ -211,12 +242,7 @@ function MobileBubble({
       >
         <BubbleFace testimonial={testimonial}>
           <div className="flex w-full items-center gap-4">
-            <div
-              aria-hidden="true"
-              className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-200 to-rose-400 font-ui text-xl text-white"
-            >
-              {initials(testimonial.author)}
-            </div>
+            <Avatar testimonial={testimonial} className="h-16 w-16 text-xl" />
             <div className="min-w-0">
               <span className="font-heading block text-[22px] leading-tight text-white">
                 {testimonial.author}
@@ -249,7 +275,16 @@ function MobileBubble({
   );
 }
 
-export default function Comments() {
+export default function Comments({ items }: { items?: CommentItem[] }) {
+  // Los del admin (maximo 3) con la forma y el color de su posicion.
+  const testimonials: Testimonial[] = items?.length
+    ? items.slice(0, POSITION_STYLES.length).map((item, i) => ({
+        quote: item.quote,
+        author: item.authorName,
+        photoUrl: item.photoUrl,
+        ...POSITION_STYLES[i],
+      }))
+    : DEFAULT_TESTIMONIALS;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   // Burbujas de celular volteadas (mostrando el testimonio).
@@ -262,11 +297,11 @@ export default function Comments() {
     if (paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(
-      () => setActive((i) => (i + 1) % TESTIMONIALS.length),
+      () => setActive((i) => (i + 1) % testimonials.length),
       AUTOPLAY_MS,
     );
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, testimonials.length]);
 
   // La chinche queda fija en el centro: al cambiar de testimonio se despega
   // (sube e inclina), espera mientras las burbujas rotan debajo y se vuelve a
@@ -292,7 +327,7 @@ export default function Comments() {
     return () => animation.cancel();
   }, [active]);
 
-  const pinDrop = SHAPES[TESTIMONIALS[active].shape].pinDrop;
+  const pinDrop = SHAPES[testimonials[active].shape].pinDrop;
 
   return (
     <section
@@ -307,11 +342,12 @@ export default function Comments() {
     >
       {/* En celular: todos los testimonios, cada uno con su forma. */}
       <div className="mx-auto flex w-full max-w-[520px] flex-col px-5 lg:hidden">
-        {TESTIMONIALS.map((testimonial, i) => (
+        {testimonials.map((testimonial, i) => (
           <MobileBubble
             key={testimonial.quote}
             testimonial={testimonial}
             index={i}
+            total={testimonials.length}
             pinned={i === 0}
             flipped={flipped.includes(i)}
             onFlip={() =>
@@ -333,8 +369,8 @@ export default function Comments() {
           <Pushpin className="h-14 w-12 drop-shadow-[0_4px_4px_rgba(0,0,0,0.35)]" />
         </div>
 
-        {TESTIMONIALS.map((testimonial, i) => {
-          const slot = (i - active + TESTIMONIALS.length) % TESTIMONIALS.length;
+        {testimonials.map((testimonial, i) => {
+          const slot = (i - active + testimonials.length) % testimonials.length;
           const isActive = slot === 0;
           const shape = SHAPES[testimonial.shape];
           const accent = ACCENTS[testimonial.accent];
@@ -379,14 +415,10 @@ export default function Comments() {
                 className={`absolute inset-x-0 top-[var(--top)] flex h-[var(--height)] items-center gap-[5%] ${shape.padding}`}
                 style={{ "--top": shape.top, "--height": shape.height } as CSSProperties}
               >
-                <div
-                  aria-hidden="true"
-                  className={`flex aspect-square w-16 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-200 to-rose-400 font-ui text-lg text-white transition-[filter] duration-700 lg:w-[14%] lg:max-w-[84px] ${
-                    isActive ? "" : "grayscale"
-                  }`}
-                >
-                  {initials(testimonial.author)}
-                </div>
+                <Avatar
+                  testimonial={testimonial}
+                  className={`aspect-square w-16 text-lg transition-[filter] duration-700 lg:w-[14%] lg:max-w-[84px] ${isActive ? "" : "grayscale"}`}
+                />
                 <div className="min-w-0">
                   <blockquote
                     className={`font-serif text-[15px] font-light leading-[1.3] transition-colors duration-700 lg:text-[clamp(14px,1.15vw,17px)] ${
