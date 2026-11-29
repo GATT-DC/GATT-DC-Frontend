@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { FocusEvent, ReactNode, RefObject } from "react";
 import Tape from "@/components/layout/Tape";
 import FolderTab from "@/components/layout/FolderTab";
@@ -248,6 +248,17 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
     (folder) => folder.id === hovered && folder.preview,
   );
   const shifted = (index: number) => revealIndex !== -1 && index > revealIndex;
+  // Con una carpeta abierta, el menu del encabezado queda bloqueado (se
+  // abriria detras de la carpeta). El Navbar lo lee de este atributo.
+  useEffect(() => {
+    if (!openFolder) return;
+    const root = document.documentElement;
+    root.dataset.folderOpen = "";
+    return () => {
+      delete root.dataset.folderOpen;
+    };
+  }, [openFolder]);
+
   const close = useCallback(() => {
     setOpenFolder(null);
     setFromCards(false);

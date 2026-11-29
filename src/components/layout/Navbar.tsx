@@ -112,7 +112,8 @@ export default function Navbar({ onMedia }: { onMedia?: boolean }) {
           aria-label="Abrir menú"
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
-          className={`flex h-10 w-10 items-center justify-center ${iconColor}`}
+          // Bloqueado mientras haya una carpeta de Discover GATT DC abierta.
+          className={`flex h-10 w-10 items-center justify-center [html[data-folder-open]_&]:invisible ${iconColor}`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
