@@ -83,11 +83,12 @@ export default function Navbar({ onMedia }: { onMedia?: boolean }) {
       </Link>
 
       <div className="pointer-events-auto flex items-center gap-0.5 sm:gap-4">
-        {/* Con sesion iniciada se cambia el par de botones por "My Account". */}
+        {/* Con sesion iniciada se cambia el par de botones por el nombre de
+            la persona, que lleva a su perfil. */}
         {session ? (
-          <Link href="/profile" className={PRIMARY_BUTTON}>
+          <Link href="/profile" className={`${PRIMARY_BUTTON} max-w-[160px] sm:max-w-[280px]`} title="My profile">
             <PersonIcon />
-            My Account
+            <span className="truncate">{session.user.name?.trim() || "My Account"}</span>
           </Link>
         ) : (
           <>

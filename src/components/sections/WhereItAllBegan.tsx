@@ -295,9 +295,11 @@ export default function WhereItAllBegan() {
                       className={`font-heading absolute inset-0 flex px-6 text-[32px] font-normal leading-none text-white sm:text-[40px] lg:text-[48px] ${layout.position}`}
                     >
                       {layout.stacked ? (
-                        <span>
+                        // La linea en cursiva empieza donde empieza el titulo (aunque el
+                        // bloque vaya a la derecha o al centro) y sin montarse en el.
+                        <span className="inline-block text-left">
                           <span className="block">{slide.title}</span>
-                          <span className="font-script -mt-[0.2em] block px-1 text-[1.3em] leading-[1.1] text-morado">
+                          <span className="font-script mt-[0.12em] block text-[1.3em] leading-[1.1] text-morado">
                             {slide.accent}
                           </span>
                         </span>
