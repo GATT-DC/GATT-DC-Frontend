@@ -267,11 +267,11 @@ function TestimonialsForm({ initial }: { initial: LandingContent["testimonials"]
                   value={item.quote}
                   onChange={(e) => update(index, { quote: e.target.value })}
                   required
-                  maxLength={180}
+                  maxLength={700}
                   rows={3}
                   className={`${FIELD} resize-y`}
                 />
-                <span className="mt-1 block text-right font-ui text-[11px] text-texto/45">{item.quote.length}/180</span>
+                <span className="mt-1 block text-right font-ui text-[11px] text-texto/45">{item.quote.length}/700</span>
               </label>
 
               <div className="mt-2 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">

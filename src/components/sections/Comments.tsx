@@ -132,9 +132,9 @@ function Avatar({ testimonial, className }: { testimonial: Testimonial; classNam
 // ancho base, en porcentajes del contenedor segun el mockup). La primera es
 // la del testimonio activo, al centro y adelante.
 const SLOTS = [
-  { cx: 50.85, y: "40%", w: 40.7, z: 20 },
-  { cx: 72.65, y: "26%", w: 36.3, z: 10 },
-  { cx: 29.45, y: "22%", w: 38.7, z: 10 },
+  { cx: 50, y: "40%", w: 50, z: 20 },
+  { cx: 74, y: "24%", w: 42, z: 10 },
+  { cx: 27, y: "20%", w: 46, z: 10 },
 ];
 
 const AUTOPLAY_MS = 6000;
@@ -154,6 +154,16 @@ const MOBILE_PADDING: Record<keyof typeof SHAPES, string> = {
   pill: "px-11",
   cloud: "px-[11%]",
 };
+
+// Los comentarios pueden ser largos (hasta 700 caracteres). Las burbujas
+// conservan su tamaño y, si el texto no cabe, se hace scroll dentro de ella.
+const SCROLL_TEXT =
+  "min-h-0 overflow-y-auto overscroll-contain pr-2 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.45)_transparent]";
+
+// Quita las comillas que ya trae el texto: la burbuja pone las suyas.
+function bareQuote(quote: string) {
+  return quote.trim().replace(/^["“”'‘’]+|["“”'‘’]+$/g, "").trim();
+}
 
 // Alto de las burbujas de celular y cuanto se monta cada una sobre la
 // anterior (la cola de la de arriba queda encima de la siguiente).
@@ -194,7 +204,7 @@ function BubbleFace({
         />
       </svg>
       <div
-        className={`absolute inset-x-0 top-[var(--top)] flex h-[var(--height)] items-center ${MOBILE_PADDING[testimonial.shape]}`}
+        className={`absolute inset-x-0 top-[var(--top)] flex h-[var(--height)] items-center py-3 ${MOBILE_PADDING[testimonial.shape]}`}
         style={{ "--top": shape.top, "--height": shape.height } as CSSProperties}
       >
         {children}
@@ -266,11 +276,97 @@ function MobileBubble({
           </div>
         </BubbleFace>
         <BubbleFace testimonial={testimonial} back>
-          <blockquote className="min-w-0 font-serif text-[14px] font-light leading-[1.3] text-white">
-            “{testimonial.quote}”
+          <blockquote className={`max-h-full w-full font-serif text-[14px] font-light leading-[1.3] text-white ${SCROLL_TEXT}`}>
+            “{bareQuote(testimonial.quote)}”
           </blockquote>
         </BubbleFace>
       </button>
+    </figure>
+  );
+}
+
+// Burbuja del carrusel de desktop en su posicion (slot).
+function DesktopBubble({
+  testimonial,
+  slot,
+  onSelect,
+}: {
+  testimonial: Testimonial;
+  slot: number;
+  onSelect: () => void;
+}) {
+  const isActive = slot === 0;
+  const shape = SHAPES[testimonial.shape];
+  const accent = ACCENTS[testimonial.accent];
+  const position = SLOTS[slot];
+  const width = position.w * shape.scale;
+
+  return (
+    <figure
+      className="absolute left-[var(--x)] top-[var(--y)] aspect-[var(--ratio)] w-[var(--w)] transition-[left,top,width] ease-in-out"
+      style={
+        {
+          "--x": `${position.cx - width / 2}%`,
+          "--y": position.y,
+          "--w": `${width}%`,
+          "--ratio": shape.ratio,
+          zIndex: position.z,
+          transitionDuration: `${MOVE_MS}ms`,
+        } as CSSProperties
+      }
+    >
+      <svg
+        viewBox={shape.viewBox}
+        preserveAspectRatio="none"
+        className="absolute inset-0 h-full w-full overflow-visible"
+        aria-hidden="true"
+      >
+        <path
+          d={shape.path}
+          vectorEffect="non-scaling-stroke"
+          strokeWidth={2}
+          className="transition-[fill,stroke]"
+          style={{
+            fill: isActive ? accent.fill : testimonial.inactiveFill,
+            stroke: isActive ? accent.stroke : "transparent",
+            transitionDuration: `${MOVE_MS}ms`,
+          }}
+        />
+      </svg>
+
+      <div
+        className={`absolute inset-x-0 top-[var(--top)] flex h-[var(--height)] items-center gap-[5%] py-[3%] ${shape.padding}`}
+        style={{ "--top": shape.top, "--height": shape.height } as CSSProperties}
+      >
+        <Avatar
+          testimonial={testimonial}
+          className={`aspect-square w-16 text-lg transition-[filter] duration-700 lg:w-[14%] lg:max-w-[100px] ${isActive ? "" : "grayscale"}`}
+        />
+        <div className="flex max-h-full min-w-0 flex-col">
+          <blockquote
+            className={`font-serif text-[15px] font-light leading-[1.3] transition-colors duration-700 lg:text-[clamp(15px,1.3vw,19px)] ${
+              isActive ? `text-white ${SCROLL_TEXT}` : "min-h-0 overflow-hidden text-texto/40"
+            }`}
+          >
+            “{bareQuote(testimonial.quote)}”
+          </blockquote>
+          <figcaption
+            className="font-script mt-2 shrink-0 text-[18px] leading-none transition-colors duration-700 lg:text-[clamp(18px,1.6vw,25px)]"
+            style={{ color: isActive ? accent.author : "color-mix(in srgb, var(--color-texto) 35%, transparent)" }}
+          >
+            — {testimonial.author}
+          </figcaption>
+        </div>
+      </div>
+
+      {!isActive && (
+        <button
+          type="button"
+          onClick={onSelect}
+          aria-label={`Ver testimonio de ${testimonial.author}`}
+          className="absolute inset-0 cursor-pointer"
+        />
+      )}
     </figure>
   );
 }
@@ -344,7 +440,7 @@ export default function Comments({ items }: { items?: CommentItem[] }) {
       <div className="mx-auto flex w-full max-w-[520px] flex-col px-5 lg:hidden">
         {testimonials.map((testimonial, i) => (
           <MobileBubble
-            key={testimonial.quote}
+            key={i}
             testimonial={testimonial}
             index={i}
             total={testimonials.length}
@@ -360,93 +456,23 @@ export default function Comments({ items }: { items?: CommentItem[] }) {
       </div>
 
       {/* En desktop: carrusel con las burbujas en abanico. */}
-      <div className="@container relative mx-auto hidden w-full max-w-[1440px] lg:block lg:h-[clamp(480px,40vw,620px)]">
+      <div className="@container relative mx-auto hidden w-full max-w-[1440px] lg:block lg:h-[clamp(560px,46vw,720px)]">
         <div
           ref={pinRef}
-          className="pointer-events-none absolute left-[48%] top-[calc(40%-2.25rem+var(--pin-drop))] z-30 origin-bottom transition-[top] delay-200 duration-400 ease-in-out"
+          className="pointer-events-none absolute left-[47%] top-[calc(40%-2.25rem+var(--pin-drop))] z-30 origin-bottom transition-[top] delay-200 duration-400 ease-in-out"
           style={{ "--pin-drop": pinDrop } as CSSProperties}
         >
           <Pushpin className="h-14 w-12 drop-shadow-[0_4px_4px_rgba(0,0,0,0.35)]" />
         </div>
 
-        {testimonials.map((testimonial, i) => {
-          const slot = (i - active + testimonials.length) % testimonials.length;
-          const isActive = slot === 0;
-          const shape = SHAPES[testimonial.shape];
-          const accent = ACCENTS[testimonial.accent];
-          const position = SLOTS[slot];
-          const width = position.w * shape.scale;
-
-          return (
-            <figure
-              key={testimonial.quote}
-              className="absolute left-[var(--x)] top-[var(--y)] aspect-[var(--ratio)] w-[var(--w)] transition-[left,top,width] ease-in-out"
-              style={
-                {
-                  "--x": `${position.cx - width / 2}%`,
-                  "--y": position.y,
-                  "--w": `${width}%`,
-                  "--ratio": shape.ratio,
-                  zIndex: position.z,
-                  transitionDuration: `${MOVE_MS}ms`,
-                } as CSSProperties
-              }
-            >
-              <svg
-                viewBox={shape.viewBox}
-                preserveAspectRatio="none"
-                className="absolute inset-0 h-full w-full overflow-visible"
-                aria-hidden="true"
-              >
-                <path
-                  d={shape.path}
-                  vectorEffect="non-scaling-stroke"
-                  strokeWidth={2}
-                  className="transition-[fill,stroke]"
-                  style={{
-                    fill: isActive ? accent.fill : testimonial.inactiveFill,
-                    stroke: isActive ? accent.stroke : "transparent",
-                    transitionDuration: `${MOVE_MS}ms`,
-                  }}
-                />
-              </svg>
-
-              <div
-                className={`absolute inset-x-0 top-[var(--top)] flex h-[var(--height)] items-center gap-[5%] ${shape.padding}`}
-                style={{ "--top": shape.top, "--height": shape.height } as CSSProperties}
-              >
-                <Avatar
-                  testimonial={testimonial}
-                  className={`aspect-square w-16 text-lg transition-[filter] duration-700 lg:w-[14%] lg:max-w-[84px] ${isActive ? "" : "grayscale"}`}
-                />
-                <div className="min-w-0">
-                  <blockquote
-                    className={`font-serif text-[15px] font-light leading-[1.3] transition-colors duration-700 lg:text-[clamp(14px,1.15vw,17px)] ${
-                      isActive ? "text-white" : "text-texto/40"
-                    }`}
-                  >
-                    “{testimonial.quote}”
-                  </blockquote>
-                  <figcaption
-                    className="font-script mt-2 text-[18px] leading-none transition-colors duration-700 lg:text-[clamp(16px,1.4vw,22px)]"
-                    style={{ color: isActive ? accent.author : "color-mix(in srgb, var(--color-texto) 35%, transparent)" }}
-                  >
-                    — {testimonial.author}
-                  </figcaption>
-                </div>
-              </div>
-
-              {!isActive && (
-                <button
-                  type="button"
-                  onClick={() => setActive(i)}
-                  aria-label={`Ver testimonio de ${testimonial.author}`}
-                  className="absolute inset-0 cursor-pointer"
-                />
-              )}
-            </figure>
-          );
-        })}
+        {testimonials.map((testimonial, i) => (
+          <DesktopBubble
+            key={i}
+            testimonial={testimonial}
+            slot={(i - active + testimonials.length) % testimonials.length}
+            onSelect={() => setActive(i)}
+          />
+        ))}
 
       </div>
     </section>
