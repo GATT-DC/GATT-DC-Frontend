@@ -26,19 +26,19 @@ export default async function EventPass({ event, holderName, origin }: { event: 
     <section aria-labelledby="pass-title" className="overflow-hidden rounded-[18px] bg-superficie shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
       <div className="flex flex-col sm:flex-row">
         <div className="min-w-0 flex-1 p-5 sm:p-6">
-          <p id="pass-title" className="font-ui text-[12px] uppercase tracking-[0.14em] text-verde">
+          <p id="pass-title" className="font-ui text-[16px] uppercase tracking-[0.14em] text-verde">
             Your pass
           </p>
           <p className="font-heading mt-2 text-[24px] leading-tight text-texto">{holderName}</p>
           <p className="mt-3 font-heading text-[17px] leading-snug text-texto/90">{plainText(event.name)}</p>
-          <p className="mt-1 font-ui text-[13px] text-texto/65">
+          <p className="mt-1 font-ui text-[16px] text-texto/65">
             {eventDate(event.startsAt)} · {eventHours(event.startsAt, event.endsAt)}
           </p>
-          <p className="mt-1 flex items-center gap-1 font-ui text-[12px] uppercase tracking-[0.1em] text-morado">
+          <p className="mt-1 flex items-center gap-1 font-ui text-[16px] uppercase tracking-[0.1em] text-morado">
             <PinIcon className="h-3 w-3" />
             {shortPlace(event)}
           </p>
-          <p className="mt-4 font-ui text-[12px] text-texto/55">Show this QR at the entrance. It opens this event with your pass.</p>
+          <p className="mt-4 font-ui text-[16px] text-texto/55">Show this QR at the entrance. It opens this event with your pass.</p>
         </div>
         {/* Borde perforado de boleto entre los datos y el QR. */}
         <div aria-hidden="true" className="relative hidden w-0 border-l-2 border-dashed border-texto/20 sm:block">

@@ -117,10 +117,10 @@ export default function WhatWeDoOverlay({
               Do
             </span>
           </h2>
-          <p className="font-heading text-[16px] text-[#262626] lg:text-[length:clamp(15px,2vh,19px)]">
+          <p className="font-heading text-[16px] text-[#262626] lg:text-[length:clamp(16px,2vh,19px)]">
             Connecting people | Sharing knowledge | Building community.
           </p>
-          <p className="mt-6 font-serif text-[16px] leading-[1.35] text-[#1f1f1f] lg:mt-[clamp(0.75rem,2vh,1.5rem)] lg:text-[length:clamp(14px,1.7vh,17px)]">
+          <p className="mt-6 font-serif text-[16px] leading-[1.35] text-[#1f1f1f] lg:mt-[clamp(0.75rem,2vh,1.5rem)] lg:text-[length:clamp(16px,1.7vh,18px)]">
             We bring together LGBTQ+ professionals and allies in
             international trade through conversations, professional
             connections, and opportunities to learn and grow. Our programs
@@ -131,10 +131,10 @@ export default function WhatWeDoOverlay({
           <ol className="mt-12 divide-y divide-neutral-400/70 lg:mt-[clamp(0.75rem,3vh,3rem)]">
             {PILLARS.map((pillar, i) => (
               <li key={pillar.title} className="py-6 first:pt-0 last:pb-0 lg:py-[clamp(0.5rem,1.6vh,1.5rem)]">
-                <h3 className="font-heading pl-1 text-[17px] text-[#262626] lg:text-[length:clamp(15px,2vh,19px)]">
+                <h3 className="font-heading pl-1 text-[17px] text-[#262626] lg:text-[length:clamp(16px,2vh,19px)]">
                   {i + 1}.&nbsp; {pillar.title}
                 </h3>
-                <p className="mt-2 font-serif text-[16px] leading-[1.35] text-[#1f1f1f] lg:text-[length:clamp(14px,1.7vh,17px)]">
+                <p className="mt-2 font-serif text-[16px] leading-[1.35] text-[#1f1f1f] lg:text-[length:clamp(16px,1.7vh,18px)]">
                   {pillar.text}
                 </p>
               </li>

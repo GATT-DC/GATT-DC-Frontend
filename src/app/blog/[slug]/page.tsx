@@ -80,14 +80,14 @@ export default async function BlogPostPage({
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/blog"
-          className="inline-flex items-center gap-2 rounded-full border border-texto/40 px-4 py-1.5 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06]"
+          className="inline-flex items-center gap-2 rounded-full border border-texto/40 px-4 py-1.5 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06]"
         >
           ← Blog Gallery
         </Link>
         {isAdmin && (
           <div className="flex items-center gap-3">
             {post.status === "draft" && (
-              <span className="rounded-full bg-texto px-3 py-0.5 font-ui text-[11px] uppercase tracking-wide text-fondo">
+              <span className="rounded-full bg-texto px-3 py-0.5 font-ui text-[16px] uppercase tracking-wide text-fondo">
                 Draft
               </span>
             )}

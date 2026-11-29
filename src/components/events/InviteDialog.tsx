@@ -19,7 +19,7 @@ function parseEmails(text: string) {
 }
 
 const FIELD =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-superficie px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-superficie px-3 py-2 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
 
 // Ventana para invitar por correo a un evento: la lista de correos, un
 // mensaje opcional, la vista previa del correo y enviar.
@@ -82,10 +82,10 @@ export default function InviteDialog({ eventId, eventName, onClose }: { eventId:
 
         {sent !== null ? (
           <>
-            <p className="mt-3 font-ui text-[15px] text-texto">
+            <p className="mt-3 font-ui text-[16px] text-texto">
               ✓ Invitation sent to {sent} {sent === 1 ? "person" : "people"}.
             </p>
-            <p className="mt-2 font-ui text-[13px] text-texto/60">
+            <p className="mt-2 font-ui text-[16px] text-texto/60">
               Email delivery isn&apos;t connected yet, so for now the invitations are only recorded by the server.
             </p>
             <div className="mt-6 flex justify-end gap-3">
@@ -95,20 +95,20 @@ export default function InviteDialog({ eventId, eventName, onClose }: { eventId:
                   setSent(null);
                   setEmails("");
                 }}
-                className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[14px] text-texto hover:bg-texto/[0.06]"
+                className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
               >
                 Invite more
               </button>
-              <button type="button" onClick={onClose} className="rounded-full bg-modulo px-5 py-2 font-ui text-[14px] font-medium text-modulo-texto hover:opacity-90">
+              <button type="button" onClick={onClose} className="rounded-full bg-modulo px-5 py-2 font-ui text-[16px] font-medium text-modulo-texto hover:opacity-90">
                 Done
               </button>
             </div>
           </>
         ) : (
           <>
-            <p className="mt-1 font-ui text-[13px] text-texto/60">Each person receives the “You&apos;re invited” email with a button to register.</p>
+            <p className="mt-1 font-ui text-[16px] text-texto/60">Each person receives the “You&apos;re invited” email with a button to register.</p>
             <label className="mt-5 block">
-              <span className="block font-ui text-[12px] uppercase tracking-wide text-texto/55">Emails</span>
+              <span className="block font-ui text-[16px] uppercase tracking-wide text-texto/55">Emails</span>
               <textarea
                 ref={firstRef}
                 value={emails}
@@ -117,19 +117,19 @@ export default function InviteDialog({ eventId, eventName, onClose }: { eventId:
                 placeholder={"ana@example.com, ben@example.com\nor one per line"}
                 className={FIELD}
               />
-              <span className="mt-1 block font-ui text-[12px] text-texto/50">
+              <span className="mt-1 block font-ui text-[16px] text-texto/50">
                 {valid.length} {valid.length === 1 ? "recipient" : "recipients"}
                 {valid.length > MAX_RECIPIENTS && <span className="text-rojo"> · up to {MAX_RECIPIENTS} at a time</span>}
               </span>
               {invalid.length > 0 && (
-                <span className="mt-1 block font-ui text-[12px] text-rojo">
+                <span className="mt-1 block font-ui text-[16px] text-rojo">
                   Not valid: {invalid.slice(0, 5).join(", ")}
                   {invalid.length > 5 && ` and ${invalid.length - 5} more`}
                 </span>
               )}
             </label>
             <label className="mt-4 block">
-              <span className="block font-ui text-[12px] uppercase tracking-wide text-texto/55">Message (optional)</span>
+              <span className="block font-ui text-[16px] uppercase tracking-wide text-texto/55">Message (optional)</span>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -139,9 +139,9 @@ export default function InviteDialog({ eventId, eventName, onClose }: { eventId:
                 className={FIELD}
               />
             </label>
-            {error && <p className="mt-3 font-ui text-[13px] text-rojo">{error}</p>}
+            {error && <p className="mt-3 font-ui text-[16px] text-rojo">{error}</p>}
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <a href={preview} target="_blank" rel="noopener noreferrer" className="font-ui text-[13px] text-primario underline-offset-2 hover:underline">
+              <a href={preview} target="_blank" rel="noopener noreferrer" className="font-ui text-[16px] text-primario underline-offset-2 hover:underline">
                 Preview email ↗
               </a>
               <div className="flex gap-3">
@@ -149,7 +149,7 @@ export default function InviteDialog({ eventId, eventName, onClose }: { eventId:
                   type="button"
                   onClick={onClose}
                   disabled={sending}
-                  className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[14px] text-texto hover:bg-texto/[0.06] disabled:opacity-50"
+                  className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[16px] text-texto hover:bg-texto/[0.06] disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -157,7 +157,7 @@ export default function InviteDialog({ eventId, eventName, onClose }: { eventId:
                   type="button"
                   onClick={send}
                   disabled={sending || valid.length === 0 || invalid.length > 0 || valid.length > MAX_RECIPIENTS}
-                  className="rounded-full bg-primario px-5 py-2 font-ui text-[14px] font-medium text-white hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full bg-primario px-5 py-2 font-ui text-[16px] font-medium text-white hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {sending ? "Sending…" : `Send ${valid.length > 0 ? valid.length : ""} invitation${valid.length === 1 ? "" : "s"}`}
                 </button>

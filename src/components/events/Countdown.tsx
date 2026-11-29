@@ -40,7 +40,7 @@ export default function Countdown({ to }: { to: string }) {
           <div className="flex aspect-square items-center justify-center rounded-[10px] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.12)] dark:bg-superficie dark:shadow-none">
             <span className="font-heading text-[30px] tabular-nums leading-none text-[#141414] dark:text-white sm:text-[36px]">{values[i]}</span>
           </div>
-          <span className="mt-1.5 block font-ui text-[11px] text-texto/70">{unit.label}</span>
+          <span className="mt-1.5 block font-ui text-[16px] text-texto/70">{unit.label}</span>
         </div>
       ))}
     </div>

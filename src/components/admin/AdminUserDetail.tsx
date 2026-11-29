@@ -25,14 +25,14 @@ import { formatDate, formatMoney, formatTimestamp, today } from "@/lib/format";
 
 const CARD = "rounded-[22px] bg-superficie p-5 sm:p-6";
 const CARD_TITLE = "font-heading text-[22px] leading-tight text-texto";
-const LABEL = "block font-ui text-[12px] uppercase tracking-wide text-texto/55";
+const LABEL = "block font-ui text-[16px] uppercase tracking-wide text-texto/55";
 const INPUT =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo disabled:opacity-50";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo disabled:opacity-50";
 const PRIMARY =
-  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const SECONDARY =
-  "inline-flex items-center rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
-const LINK_BUTTON = "font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline disabled:opacity-40";
+  "inline-flex items-center rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
+const LINK_BUTTON = "font-ui text-[16px] text-texto/70 underline-offset-2 hover:text-texto hover:underline disabled:opacity-40";
 
 const SOURCES: Record<string, string> = { gofundme: "GoFundMe", paypal: "PayPal", stripe: "Stripe (card)", manual: "Manual (cash, check…)" };
 
@@ -45,7 +45,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
     <label className="block">
       <span className={LABEL}>{label}</span>
       {children}
-      {hint && <span className="mt-1 block font-ui text-[12px] text-texto/45">{hint}</span>}
+      {hint && <span className="mt-1 block font-ui text-[16px] text-texto/45">{hint}</span>}
     </label>
   );
 }
@@ -178,10 +178,10 @@ function Contributions({ user, onChange }: { user: Detail; onChange: (next: Deta
           <h2 id="contributions-title" className={CARD_TITLE}>
             Contributions
           </h2>
-          <p className="mt-1 font-ui text-[13px] text-texto/55">The total is the sum of all contributions.</p>
+          <p className="mt-1 font-ui text-[16px] text-texto/55">The total is the sum of all contributions.</p>
         </div>
         <div className="text-right">
-          <p className="font-ui text-[12px] uppercase tracking-wide text-texto/55">Total donated</p>
+          <p className="font-ui text-[16px] uppercase tracking-wide text-texto/55">Total donated</p>
           <p className="font-heading text-[30px] leading-none tabular-nums text-amarillo">{formatMoney(user.totalContributed)}</p>
         </div>
       </div>
@@ -206,7 +206,7 @@ function Contributions({ user, onChange }: { user: Detail; onChange: (next: Deta
       )}
 
       {user.contributions.length === 0 ? (
-        <p className="mt-5 font-ui text-[14px] text-texto/55">No contributions recorded yet.</p>
+        <p className="mt-5 font-ui text-[16px] text-texto/55">No contributions recorded yet.</p>
       ) : (
         <ul className="mt-5 divide-y divide-texto/10">
           {user.contributions.map((c) =>
@@ -222,13 +222,13 @@ function Contributions({ user, onChange }: { user: Detail; onChange: (next: Deta
             ) : (
               <li key={c.id} className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2 py-3">
                 <div className="min-w-0">
-                  <p className="font-ui text-[15px] font-medium tabular-nums text-texto">{formatMoney(c.amount)}</p>
-                  <p className="font-ui text-[13px] text-texto/60">
+                  <p className="font-ui text-[16px] font-medium tabular-nums text-texto">{formatMoney(c.amount)}</p>
+                  <p className="font-ui text-[16px] text-texto/60">
                     {formatDate(c.paidAt)} · {SOURCES[c.source] ?? c.source}
                     {c.externalReference && <> · Ref. {c.externalReference}</>}
                   </p>
-                  {c.notes && <p className="mt-1 font-ui text-[13px] text-texto/75">{c.notes}</p>}
-                  {c.recordedBy && <p className="mt-1 font-ui text-[12px] text-texto/40">Recorded by {c.recordedBy.name}</p>}
+                  {c.notes && <p className="mt-1 font-ui text-[16px] text-texto/75">{c.notes}</p>}
+                  {c.recordedBy && <p className="mt-1 font-ui text-[16px] text-texto/40">Recorded by {c.recordedBy.name}</p>}
                 </div>
                 <div className="flex gap-4">
                   <button type="button" onClick={() => setEditing(c.id)} disabled={editing !== null} className={LINK_BUTTON}>
@@ -286,11 +286,11 @@ function Membership({ user, types, onChange }: { user: Detail; types: Membership
         Membership type
       </h2>
       {!user.profile ? (
-        <p className="mt-2 font-ui text-[14px] text-texto/60">Available once the user completes their profile.</p>
+        <p className="mt-2 font-ui text-[16px] text-texto/60">Available once the user completes their profile.</p>
       ) : (
         <>
           <p className="font-heading mt-2 text-[28px] leading-none text-texto">{user.profile.membershipType?.name}</p>
-          <ul className="mt-4 space-y-1 font-ui text-[13px]">
+          <ul className="mt-4 space-y-1 font-ui text-[16px]">
             {active.map((type) => (
               <li key={type.id} className={`flex justify-between ${type.id === current ? "font-medium text-amarillo" : "text-texto/55"}`}>
                 <span>{type.name}</span>
@@ -298,7 +298,7 @@ function Membership({ user, types, onChange }: { user: Detail; types: Membership
               </li>
             ))}
           </ul>
-          <p className="mt-4 font-ui text-[12px] leading-relaxed text-texto/50">
+          <p className="mt-4 font-ui text-[16px] leading-relaxed text-texto/50">
             It updates automatically when contributions change. You can set it by hand; the next contribution change recalculates it.
           </p>
           <div className="mt-4 flex gap-2">
@@ -407,8 +407,8 @@ function Access({ user, isSelf, onChange }: { user: Detail; isSelf: boolean; onC
         {rows.map((row) => (
           <li key={row.label} className="flex items-center justify-between gap-4 py-3">
             <div>
-              <p className="font-ui text-[14px] font-medium text-texto">{row.label}</p>
-              <p className="font-ui text-[12px] text-texto/55">{row.help}</p>
+              <p className="font-ui text-[16px] font-medium text-texto">{row.label}</p>
+              <p className="font-ui text-[16px] text-texto/55">{row.help}</p>
             </div>
             <Switch checked={row.checked} onChange={row.onToggle} disabled={row.disabled || saving} label={row.label} />
           </li>
@@ -439,7 +439,7 @@ function ProfileData({ user, onChange }: { user: Detail; onChange: (next: Detail
     return (
       <section className={CARD}>
         <h2 className={CARD_TITLE}>Profile</h2>
-        <p className="mt-2 font-ui text-[14px] text-texto/60">
+        <p className="mt-2 font-ui text-[16px] text-texto/60">
           This user hasn&apos;t completed their profile yet (they created an account but didn&apos;t finish registration).
         </p>
       </section>
@@ -543,7 +543,7 @@ export default function AdminUserDetail({
         <Avatar name={user.name} image={user.image} size={72} />
         <div className="min-w-0 flex-1">
           <h1 className="font-heading text-[30px] leading-tight text-texto sm:text-[36px]">{user.name}</h1>
-          <p className="truncate font-ui text-[14px] text-texto/60">{user.email}</p>
+          <p className="truncate font-ui text-[16px] text-texto/60">{user.email}</p>
           <div className="mt-2 flex flex-wrap items-center gap-3">
             <UserBadges
               isAdmin={user.isAdmin}
@@ -552,7 +552,7 @@ export default function AdminUserDetail({
               emailVerified={user.emailVerified}
               hasProfile={user.profile !== null}
             />
-            <span className="font-ui text-[12px] text-texto/45">Joined {formatTimestamp(user.createdAt)}</span>
+            <span className="font-ui text-[16px] text-texto/45">Joined {formatTimestamp(user.createdAt)}</span>
           </div>
         </div>
       </header>

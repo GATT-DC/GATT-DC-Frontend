@@ -107,7 +107,7 @@ export default function PhoneInput({
         />
       </div>
       {showError && (
-        <p className="mt-1.5 font-ui text-[13px] text-rojo" role="alert">
+        <p className="mt-1.5 font-ui text-[16px] text-rojo" role="alert">
           Enter a valid phone number for the selected country.
         </p>
       )}

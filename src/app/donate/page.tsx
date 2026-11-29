@@ -14,7 +14,7 @@ const CARD = "rounded-[22px] bg-superficie p-6 sm:p-8";
 
 function Soon() {
   return (
-    <span className="inline-flex cursor-default items-center rounded-full border border-texto/25 px-5 py-2 font-ui text-[14px] text-texto/55" title="The link will be added soon">
+    <span className="inline-flex cursor-default items-center rounded-full border border-texto/25 px-5 py-2 font-ui text-[16px] text-texto/55" title="The link will be added soon">
       Link coming soon
     </span>
   );
@@ -33,7 +33,7 @@ export default async function DonatePage() {
     <div className="min-h-svh bg-fondo">
       <MemberHeader name={name} signInNext="/donate">
         <div className="px-4 pb-12 pt-10 text-center sm:pb-16 lg:pt-16">
-          <p className="font-serif text-[15px] font-light text-white/85 sm:text-[17px]">GATT DC Member Fundraiser</p>
+          <p className="font-serif text-[16px] font-light text-white/85 sm:text-[17px]">GATT DC Member Fundraiser</p>
           <h1 className="font-heading mt-2 text-[44px] leading-none text-white sm:text-[64px]">
             Support <span className="font-script text-[1.2em]">our community</span>
           </h1>
@@ -49,7 +49,7 @@ export default async function DonatePage() {
         {/* Principal: GoFundMe. */}
         <section aria-labelledby="gofundme-title" className={`${CARD} mt-12 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between`}>
           <div className="max-w-xl">
-            <p className="font-ui text-[12px] uppercase tracking-[0.14em] text-verde">Recommended</p>
+            <p className="font-ui text-[16px] uppercase tracking-[0.14em] text-verde">Recommended</p>
             <h2 id="gofundme-title" className="font-heading mt-1 text-[30px] leading-tight text-texto">
               Donate on <span className="font-script text-[1.2em]">GoFundMe</span>
             </h2>
@@ -78,13 +78,13 @@ export default async function DonatePage() {
             <h3 id="paypal-title" className="font-heading text-[22px] text-texto">
               PayPal
             </h3>
-            <p className="mb-5 mt-1 font-serif text-[15px] text-texto/75">Choose the amount on PayPal. It opens in a new tab.</p>
+            <p className="mb-5 mt-1 font-serif text-[16px] text-texto/75">Choose the amount on PayPal. It opens in a new tab.</p>
             {paypal ? (
               <a
                 href={paypal}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-[#ffc439] px-5 py-2 font-ui text-[14px] font-semibold text-[#003087] transition-[filter] hover:brightness-95"
+                className="inline-flex items-center rounded-full bg-[#ffc439] px-5 py-2 font-ui text-[16px] font-semibold text-[#003087] transition-[filter] hover:brightness-95"
               >
                 Donate with PayPal
               </a>
@@ -96,13 +96,13 @@ export default async function DonatePage() {
             <h3 id="card-title" className="font-heading text-[22px] text-texto">
               Credit or debit card
             </h3>
-            <p className="mb-5 mt-1 font-serif text-[15px] text-texto/75">Secure payment with Stripe. You can also use Apple Pay or Google Pay.</p>
+            <p className="mb-5 mt-1 font-serif text-[16px] text-texto/75">Secure payment with Stripe. You can also use Apple Pay or Google Pay.</p>
             {STRIPE_DONATION_URL ? (
               <a
                 href={STRIPE_DONATION_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-full bg-[#635bff] px-5 py-2 font-ui text-[14px] font-semibold text-white transition-opacity hover:opacity-90"
+                className="inline-flex items-center rounded-full bg-[#635bff] px-5 py-2 font-ui text-[16px] font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Donate by card
               </a>
@@ -117,7 +117,7 @@ export default async function DonatePage() {
           <h2 id="tiers-title" className="font-heading text-[22px] text-texto">
             Sponsorship levels
           </h2>
-          <p className="mt-1 font-serif text-[15px] text-texto/70">Your total annual contribution sets your membership level.</p>
+          <p className="mt-1 font-serif text-[16px] text-texto/70">Your total annual contribution sets your membership level.</p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SPONSOR_TIERS.map((tier) => (
               <li key={tier.name} className="flex items-center gap-4 rounded-md bg-superficie-2 px-5 py-4">
@@ -126,14 +126,14 @@ export default async function DonatePage() {
                 </span>
                 <span className="leading-tight">
                   <span className="font-heading block text-[17px] text-texto">{formatMoney(tier.amount).replace(".00", "")}</span>
-                  <span className="block whitespace-nowrap font-serif text-[14px] font-light text-texto">Annual Contribution</span>
+                  <span className="block whitespace-nowrap font-serif text-[16px] font-light text-texto">Annual Contribution</span>
                 </span>
               </li>
             ))}
           </ul>
         </section>
 
-        <div className="mt-12 space-y-3 border-t border-texto/15 pt-8 font-serif text-[15px] leading-relaxed text-texto/75">
+        <div className="mt-12 space-y-3 border-t border-texto/15 pt-8 font-serif text-[16px] leading-relaxed text-texto/75">
           <p>All donations to GATT DC are tax deductible.</p>
           <p>
             {user

@@ -16,14 +16,14 @@ import { dcToIso, eventDate, eventHours, isoToDc } from "@/lib/event-time";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 const FIELD =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
-const LABEL = "block font-ui text-[12px] uppercase tracking-wide text-texto/55";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
+const LABEL = "block font-ui text-[16px] uppercase tracking-wide text-texto/55";
 const YELLOW =
-  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const OUTLINE =
-  "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[13px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[16px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50";
 const SMALL =
-  "inline-flex items-center rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
+  "inline-flex items-center rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
 
 type Form = {
   name: string;
@@ -121,7 +121,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
     <label className="block">
       <span className={LABEL}>{label}</span>
       {children}
-      {hint && <span className="mt-1 block font-ui text-[12px] text-texto/45">{hint}</span>}
+      {hint && <span className="mt-1 block font-ui text-[16px] text-texto/45">{hint}</span>}
     </label>
   );
 }
@@ -184,7 +184,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
     <div>
       {dialog}
       <div className="mb-6 flex items-center justify-between gap-4 rounded-[14px] bg-texto/[0.06] px-4 py-3">
-        <p className="font-ui text-[14px] text-texto/75">
+        <p className="font-ui text-[16px] text-texto/75">
           This is how the event page will look. Click the title or the text to change them, and the{" "}
           <ImageIcon className="inline-block h-4 w-4 align-[-3px]" /> button to set the photo. Wrap a word in <strong>*asterisks*</strong> to show
           it in <span className="font-script text-[1.3em]">script</span>. Press <strong>?</strong> for a step-by-step guide.
@@ -205,7 +205,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
         </div>
         {imageOpen && (
           <div className="absolute inset-x-3 top-14 z-10 rounded-[10px] bg-[#141414]/90 p-3 text-white sm:left-auto sm:w-96">
-            <label className="block font-ui text-[11px] uppercase tracking-wide text-white/70">
+            <label className="block font-ui text-[16px] uppercase tracking-wide text-white/70">
               Header photo: path in media storage
               <input
                 autoFocus
@@ -214,10 +214,10 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
                 onKeyDown={(e) => (e.key === "Enter" || e.key === "Escape") && setImageOpen(false)}
                 placeholder="events/monthly-mixer/hero.jpg"
                 maxLength={1000}
-                className="mt-1 block w-full border-b border-white/40 bg-transparent pb-1 font-ui text-[13px] normal-case tracking-normal text-white outline-none placeholder:text-white/40 focus:border-modulo"
+                className="mt-1 block w-full border-b border-white/40 bg-transparent pb-1 font-ui text-[16px] normal-case tracking-normal text-white outline-none placeholder:text-white/40 focus:border-modulo"
               />
             </label>
-            <p className="mt-2 font-ui text-[12px] text-white/60">Leave it empty to use the Capitol photo.</p>
+            <p className="mt-2 font-ui text-[16px] text-white/60">Leave it empty to use the Capitol photo.</p>
           </div>
         )}
         <div className="px-4 pb-10 pt-28 sm:pt-36">
@@ -248,7 +248,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
             className={FIELD}
           />
         </label>
-        <p className="font-ui text-[12px] text-texto/50 sm:max-w-xs">
+        <p className="font-ui text-[16px] text-texto/50 sm:max-w-xs">
           Path in media storage (S3). It&apos;s used in the header, the event cards and the home page. Without one, a placeholder is shown.
         </p>
       </div>
@@ -283,7 +283,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
                 <input type="time" value={form.endTime} onChange={(e) => set({ endTime: e.target.value })} className={FIELD} />
               </Field>
             </div>
-            <p className="mt-2 font-ui text-[12px] text-texto/50">Times are in Washington, D.C. time.</p>
+            <p className="mt-2 font-ui text-[16px] text-texto/50">Times are in Washington, D.C. time.</p>
             {startsAt && (
               <p className={`${EVENT.body} mt-3`}>
                 {eventDate(startsAt)}
@@ -298,7 +298,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
             <p className={`${EVENT.body} mt-4`}>
               If you have any questions or need further assistance, please contact us at <span className="underline">{CONTACT_EMAIL}</span>.
             </p>
-            <p className="mt-1 font-ui text-[12px] text-texto/45">This text is the same for every event.</p>
+            <p className="mt-1 font-ui text-[16px] text-texto/45">This text is the same for every event.</p>
           </section>
         </div>
 
@@ -334,10 +334,10 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
                 maxLength={300}
               />
             </div>
-            <p className="mt-2 font-ui text-[12px] text-texto/45">The map comes from the address. Leave both empty for an online event.</p>
+            <p className="mt-2 font-ui text-[16px] text-texto/45">The map comes from the address. Leave both empty for an online event.</p>
 
             <div data-tour="online" className="mt-6 rounded-[10px] bg-superficie p-4">
-              <label className="flex items-center gap-3 font-ui text-[14px] text-texto">
+              <label className="flex items-center gap-3 font-ui text-[16px] text-texto">
                 <input type="checkbox" checked={form.online} onChange={(e) => set({ online: e.target.checked })} className="h-4 w-4 accent-[var(--color-morado)]" />
                 {place ? "It can also be joined online" : "It's an online event"}
               </label>
@@ -371,7 +371,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
               />
             </Field>
             {event && (
-              <p className="mt-2 font-ui text-[12px] text-texto/50">
+              <p className="mt-2 font-ui text-[16px] text-texto/50">
                 {event.registeredCount} {event.registeredCount === 1 ? "person has" : "people have"} registered so far.
               </p>
             )}
@@ -396,7 +396,7 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
                 {saving === "draft" ? "Saving…" : status === "published" ? "Unpublish (move to drafts)" : "Save draft"}
               </button>
             )}
-            <Link href={event ? `/events/${event.slug}` : "/events"} className="font-ui text-[14px] text-texto/70 hover:underline">
+            <Link href={event ? `/events/${event.slug}` : "/events"} className="font-ui text-[16px] text-texto/70 hover:underline">
               Cancel
             </Link>
           </div>

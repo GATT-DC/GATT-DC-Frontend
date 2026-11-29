@@ -28,9 +28,9 @@ const MAX_SECTIONS = 30;
 const LINKEDIN_URL = /^https?:\/\/([a-z]{2,3}\.)?linkedin\.com\/\S+$/i;
 
 const SMALL_BUTTON =
-  "inline-flex items-center gap-1.5 rounded-full border border-texto/40 px-4 py-1.5 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06] disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex items-center gap-1.5 rounded-full border border-texto/40 px-4 py-1.5 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06] disabled:cursor-not-allowed disabled:opacity-40";
 const ADD_BUTTON =
-  "flex w-full items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-texto/25 px-4 py-4 font-ui text-[14px] text-texto/60 transition-colors hover:border-naranja hover:text-naranja disabled:cursor-not-allowed disabled:opacity-40";
+  "flex w-full items-center justify-center gap-2 rounded-[14px] border-2 border-dashed border-texto/25 px-4 py-4 font-ui text-[16px] text-texto/60 transition-colors hover:border-naranja hover:text-naranja disabled:cursor-not-allowed disabled:opacity-40";
 
 // Formulario: los textos vacios se guardan como "" y al enviar pasan a null.
 // Cada seccion y panelista lleva una clave local para React.
@@ -206,7 +206,7 @@ function PanelistEditor({
         </button>
       </ImageSlot>
       {editingLink && (
-        <label className="mx-1 mb-1 mt-2 block font-ui text-[11px] uppercase tracking-wide text-[#141414]/70">
+        <label className="mx-1 mb-1 mt-2 block font-ui text-[16px] uppercase tracking-wide text-[#141414]/70">
           LinkedIn link
           <input
             autoFocus
@@ -216,7 +216,7 @@ function PanelistEditor({
             onKeyDown={(e) => (e.key === "Enter" || e.key === "Escape") && setEditingLink(false)}
             placeholder="https://www.linkedin.com/in/…"
             maxLength={500}
-            className="mt-1 block w-full border-b border-[#141414]/40 bg-transparent pb-1 font-ui text-[13px] normal-case tracking-normal text-[#141414] outline-none placeholder:text-[#141414]/40 focus:border-[#141414]"
+            className="mt-1 block w-full border-b border-[#141414]/40 bg-transparent pb-1 font-ui text-[16px] normal-case tracking-normal text-[#141414] outline-none placeholder:text-[#141414]/40 focus:border-[#141414]"
           />
         </label>
       )}
@@ -300,7 +300,7 @@ export default function BlogEditor({ post }: { post?: BlogPost }) {
     <div>
       {dialog}
       <div className="mb-6 flex items-center justify-between gap-4 rounded-[14px] bg-texto/[0.06] px-4 py-3">
-        <p className="font-ui text-[14px] text-texto/75">
+        <p className="font-ui text-[16px] text-texto/75">
           This is how the post will look. Click any text to change it, and the <ImageIcon className="inline-block h-4 w-4 align-[-3px]" /> button
           to set an image. Wrap words in <strong>*asterisks*</strong> to show them in <span className="font-script text-[1.3em]">script</span>.
           Press <strong>?</strong> for a step-by-step guide.
@@ -323,7 +323,7 @@ export default function BlogEditor({ post }: { post?: BlogPost }) {
         </div>
         <div>
           <h2 className="font-heading text-[22px] text-texto">Card in the blog list</h2>
-          <p className="mt-2 max-w-md font-ui text-[14px] text-texto/65">
+          <p className="mt-2 max-w-md font-ui text-[16px] text-texto/65">
             Members see this card in <em>Our blogs</em>. Set its cover image here; the title and the subtitle come from the post below.
           </p>
         </div>
@@ -471,14 +471,14 @@ export default function BlogEditor({ post }: { post?: BlogPost }) {
                 return (
                   <section key="panelists" data-tour="panelists">
                     <div className="mb-2 flex items-center justify-between gap-3">
-                      <span className="font-ui text-[12px] uppercase tracking-wide text-texto/40">Panelists</span>
+                      <span className="font-ui text-[16px] uppercase tracking-wide text-texto/40">Panelists</span>
                       {tools("Our Panelists")}
                     </div>
                     <h2 className={BLOG.sectionTitle}>
                       Our <span className="font-script text-[1.2em]">Panelists</span>
                     </h2>
                     {form.panelists.length === 0 && (
-                      <p className="mt-1 font-ui text-[13px] text-texto/50">This section stays hidden until you add a panelist.</p>
+                      <p className="mt-1 font-ui text-[16px] text-texto/50">This section stays hidden until you add a panelist.</p>
                     )}
                     <ul className={`${BLOG.panelistGrid} mt-5`}>
                       {form.panelists.map((panelist, i) => (
@@ -513,7 +513,7 @@ export default function BlogEditor({ post }: { post?: BlogPost }) {
               return (
                 <section key={section.key} className={BLOG.textPanel}>
                   <div className="mb-2 flex items-center justify-between gap-3">
-                    <span className="font-ui text-[12px] uppercase tracking-wide text-texto/40">Section {i + 1}</span>
+                    <span className="font-ui text-[16px] uppercase tracking-wide text-texto/40">Section {i + 1}</span>
                     {tools(`section ${i + 1}`, () => removeSection(i))}
                   </div>
                   <EditableText
@@ -566,7 +566,7 @@ export default function BlogEditor({ post }: { post?: BlogPost }) {
             <button type="button" onClick={() => save("draft")} disabled={saving !== null} className={BLOG.buttonOutline}>
               {saving === "draft" ? "Saving…" : published ? "Unpublish (move to drafts)" : "Save draft"}
             </button>
-            <Link href={post ? `/blog/${post.slug}` : "/blog"} className="font-ui text-[14px] text-texto/70 hover:underline">
+            <Link href={post ? `/blog/${post.slug}` : "/blog"} className="font-ui text-[16px] text-texto/70 hover:underline">
               Cancel
             </Link>
           </div>

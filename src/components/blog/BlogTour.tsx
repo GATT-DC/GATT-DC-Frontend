@@ -7,7 +7,7 @@ import GuidedTour, { type TourStep } from "@/components/editor/GuidedTour";
 
 
 const SCRIPT_EXAMPLE = (
-  <span className="mt-2 block rounded-md bg-white/10 px-3 py-2 font-ui text-[13px]">
+  <span className="mt-2 block rounded-md bg-white/10 px-3 py-2 font-ui text-[16px]">
     The Future of *Tax* Policy → The Future of <span className="font-script text-[1.3em]">Tax</span> Policy
   </span>
 );

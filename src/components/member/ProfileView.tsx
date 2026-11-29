@@ -20,11 +20,11 @@ const MEDIA_URL = process.env.NEXT_PUBLIC_MEDIA_URL;
 
 const CARD = "rounded-[22px] bg-superficie";
 const SMALL_BUTTON =
-  "inline-flex items-center gap-1.5 rounded-full border border-texto/40 px-4 py-1 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
+  "inline-flex items-center gap-1.5 rounded-full border border-texto/40 px-4 py-1 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
 const PRIMARY_BUTTON =
-  "inline-flex items-center rounded-full bg-naranja px-5 py-1.5 font-ui text-[13px] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full bg-naranja px-5 py-1.5 font-ui text-[16px] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const INPUT =
-  "mt-1 w-full border-b border-texto/25 bg-transparent pb-1.5 font-serif text-[15px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-naranja";
+  "mt-1 w-full border-b border-texto/25 bg-transparent pb-1.5 font-serif text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-naranja";
 
 function updateFrom(profile: Profile, overrides: Partial<ProfileUpdate> = {}): ProfileUpdate {
   return {
@@ -99,7 +99,7 @@ function Badge({ tone, children }: { tone: "green" | "purple"; children: ReactNo
   const style =
     tone === "green" ? "bg-verde/15 text-verde" : "bg-morado/20 text-morado";
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-ui text-[12px] ${style}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-ui text-[16px] ${style}`}>
       {children}
     </span>
   );
@@ -108,8 +108,8 @@ function Badge({ tone, children }: { tone: "green" | "purple"; children: ReactNo
 function ReadField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="font-ui text-[12px] text-texto/60">{label}</dt>
-      <dd className="mt-0.5 border-b border-texto/20 pb-1.5 font-serif text-[15px] text-texto [overflow-wrap:anywhere]">
+      <dt className="font-ui text-[16px] text-texto/60">{label}</dt>
+      <dd className="mt-0.5 border-b border-texto/20 pb-1.5 font-serif text-[16px] text-texto [overflow-wrap:anywhere]">
         {children || <span className="text-texto/40">Not added yet</span>}
       </dd>
     </div>
@@ -128,7 +128,7 @@ function EditField({
   const id = useId();
   return (
     <div className={`min-w-0 ${className}`}>
-      <label htmlFor={id} className="font-ui text-[12px] text-texto/60">
+      <label htmlFor={id} className="font-ui text-[16px] text-texto/60">
         {label}
       </label>
       {children(id)}
@@ -386,9 +386,9 @@ function Biography({
             rows={8}
             autoFocus
             placeholder="Share your background, your areas of focus in international trade and what you're looking for in the network."
-            className="w-full resize-y rounded-2xl border border-texto/20 bg-transparent p-4 font-serif text-[15px] leading-[1.5] text-texto outline-none placeholder:text-texto/40 focus:border-naranja"
+            className="w-full resize-y rounded-2xl border border-texto/20 bg-transparent p-4 font-serif text-[16px] leading-[1.5] text-texto outline-none placeholder:text-texto/40 focus:border-naranja"
           />
-          <p className="mt-1 text-right font-ui text-[12px] text-texto/50">
+          <p className="mt-1 text-right font-ui text-[16px] text-texto/50">
             {text.length} / {BIO_MAX}
           </p>
           {error && (
@@ -406,7 +406,7 @@ function Biography({
           </div>
         </form>
       ) : profile.biography ? (
-        <div className="mt-4 space-y-3 font-serif text-[15px] font-light leading-[1.55] text-texto/90">
+        <div className="mt-4 space-y-3 font-serif text-[16px] font-light leading-[1.55] text-texto/90">
           {profile.biography.split(/\n{2,}/).map((paragraph) => (
             <p key={paragraph.slice(0, 40)} className="whitespace-pre-line">
               {paragraph}
@@ -419,7 +419,7 @@ function Biography({
             <PencilIcon className="h-4 w-4" />
           </span>
           <p className="font-heading mt-4 text-[17px] text-texto">Tell the community about yourself</p>
-          <p className="mt-2 max-w-[440px] font-serif text-[14px] font-light leading-snug text-texto/75">
+          <p className="mt-2 max-w-[440px] font-serif text-[16px] font-light leading-snug text-texto/75">
             Share your background, your areas of focus in international trade and what you&apos;re
             looking for in the network. It&apos;s the last step to complete your profile.
           </p>
@@ -476,7 +476,7 @@ function Completion({ profile }: { profile: Profile }) {
         {steps.map((step) => (
           <li
             key={step.label}
-            className={`flex items-center gap-3 font-serif text-[14px] ${step.done ? "text-texto" : "text-texto/45"}`}
+            className={`flex items-center gap-3 font-serif text-[16px] ${step.done ? "text-texto" : "text-texto/45"}`}
           >
             <span aria-hidden="true" className="w-4 text-center">{step.done ? "✓" : "✕"}</span>
             {step.label}
@@ -531,7 +531,7 @@ export default function ProfileView({
                   {profile.firstName} {profile.lastName}
                 </h2>
                 {subtitle.length > 0 && (
-                  <p className="mt-1 font-serif text-[15px] text-texto/85">{subtitle.join("  •  ")}</p>
+                  <p className="mt-1 font-serif text-[16px] text-texto/85">{subtitle.join("  •  ")}</p>
                 )}
                 <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
                   <Badge tone="green">
@@ -542,7 +542,7 @@ export default function ProfileView({
                 </div>
               </div>
             </div>
-            <p className="mt-4 font-ui text-[11px] text-texto/50">
+            <p className="mt-4 font-ui text-[16px] text-texto/50">
               Recommendation: Picture size 800 x 800 px · PNG or JPG
             </p>
           </div>

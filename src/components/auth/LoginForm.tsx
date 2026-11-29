@@ -45,7 +45,7 @@ export default function LoginForm({
             role="tab"
             aria-selected={method === option}
             onClick={() => setMethod(option)}
-            className={`rounded-full py-1.5 font-ui text-[14px] transition-colors ${
+            className={`rounded-full py-1.5 font-ui text-[16px] transition-colors ${
               method === option ? "bg-primario text-white" : "text-texto/70 hover:text-texto"
             }`}
           >
@@ -58,7 +58,7 @@ export default function LoginForm({
 
       <div className="pt-6">
         <SocialOptions next={next} />
-        <p className="mt-7 text-center font-ui text-[14px] text-texto/55">
+        <p className="mt-7 text-center font-ui text-[16px] text-texto/55">
           Don&apos;t have an Account?{" "}
           <Link href="/register" className="ml-2 text-primario underline">
             Create one
@@ -127,7 +127,7 @@ function EmailLoginForm({ next, notice }: { next: string; notice?: string }) {
         <Field
           label="Password"
           aside={
-            <Link href="/forgot-password" className="font-ui text-[13px] text-primario underline">
+            <Link href="/forgot-password" className="font-ui text-[16px] text-primario underline">
               Forgot your password?
             </Link>
           }

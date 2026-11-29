@@ -130,7 +130,7 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
         style={cardStyle}
       >
         <div className="flex items-start justify-between gap-4">
-          <p className="font-ui text-[12px] uppercase tracking-wide text-modulo">
+          <p className="font-ui text-[16px] uppercase tracking-wide text-modulo">
             Step {step + 1} of {steps.length}
           </p>
           <button type="button" onClick={close} className="-mr-1 -mt-1 rounded-full p-1 text-white/70 hover:text-white" aria-label="Close the guide">
@@ -140,7 +140,7 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
         <h2 id="blog-tour-title" className="font-heading mt-1 text-[20px] leading-tight">
           {current.title}
         </h2>
-        <div className="mt-2 font-ui text-[14px] leading-relaxed text-white/85">{current.body}</div>
+        <div className="mt-2 font-ui text-[16px] leading-relaxed text-white/85">{current.body}</div>
         <div className="mt-4 flex items-center justify-between">
           <div className="flex gap-1.5" aria-hidden="true">
             {steps.map((_, i) => (
@@ -158,7 +158,7 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
               ←
             </button>
             {last ? (
-              <button type="button" onClick={close} className="rounded-full bg-modulo px-4 font-ui text-[13px] font-medium text-modulo-texto hover:opacity-90">
+              <button type="button" onClick={close} className="rounded-full bg-modulo px-4 font-ui text-[16px] font-medium text-modulo-texto hover:opacity-90">
                 Got it
               </button>
             ) : (

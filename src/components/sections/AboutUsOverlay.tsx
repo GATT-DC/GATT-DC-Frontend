@@ -424,7 +424,7 @@ export default function AboutUsOverlay({
             {PREVIEW}
           </p>
         </div>
-        <span className="absolute bottom-4 right-6 font-ui text-[15px] text-white/90">
+        <span className="absolute bottom-4 right-6 font-ui text-[16px] text-white/90">
           Learn More →
         </span>
       </div>

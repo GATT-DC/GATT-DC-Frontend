@@ -114,7 +114,7 @@ function ArrowCircle() {
   );
 }
 
-const APPLY = "inline-flex items-center gap-2 rounded-full bg-modulo py-1 pl-4 pr-1.5 font-ui text-[13px] text-modulo-texto";
+const APPLY = "inline-flex items-center gap-2 rounded-full bg-modulo py-1 pl-4 pr-1.5 font-ui text-[16px] text-modulo-texto";
 
 // Logo de la organizacion, o sus iniciales sobre un recuadro claro.
 function JobLogo({ job }: { job: Job }) {
@@ -153,11 +153,11 @@ export function JobRow({ job, isAdmin, preview = false }: { job: Job; isAdmin: b
           <h3 className="flex flex-wrap items-center gap-2 font-serif text-[19px] leading-tight text-texto lg:text-[21px]">
             {job.title}
             {job.status === "draft" && (
-              <span className="rounded-full bg-amarillo px-2.5 py-0.5 font-ui text-[11px] font-medium text-[#141414]">Draft</span>
+              <span className="rounded-full bg-amarillo px-2.5 py-0.5 font-ui text-[16px] font-medium text-[#141414]">Draft</span>
             )}
           </h3>
-          <p className="mt-0.5 font-ui text-[13px] text-texto/60">{job.organization}</p>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-6 gap-y-1 font-ui text-[13px] text-texto/85">
+          <p className="mt-0.5 font-ui text-[16px] text-texto/60">{job.organization}</p>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-6 gap-y-1 font-ui text-[16px] text-texto/85">
             <span className="flex items-center gap-1">
               <PinIcon />
               {job.location}
@@ -172,7 +172,7 @@ export function JobRow({ job, isAdmin, preview = false }: { job: Job; isAdmin: b
       </div>
       <div className="flex items-center gap-3 self-end sm:self-auto">
         {isAdmin && (
-          <Link href={`/jobs/${job.id}/edit`} className="font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
+          <Link href={`/jobs/${job.id}/edit`} className="font-ui text-[16px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
             Edit
           </Link>
         )}

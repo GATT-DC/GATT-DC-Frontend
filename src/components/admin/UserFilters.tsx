@@ -13,7 +13,7 @@ export type UserFilterValues = {
 };
 
 const SELECT =
-  "h-10 rounded-full border border-texto/20 bg-superficie px-4 pr-9 font-ui text-[13px] text-texto outline-none transition-colors focus:border-modulo";
+  "h-10 rounded-full border border-texto/20 bg-superficie px-4 pr-9 font-ui text-[16px] text-texto outline-none transition-colors focus:border-modulo";
 
 // Filtros del listado de usuarios. Viven en la URL (se pueden compartir o
 // recargar); al cambiar uno se vuelve a la primera pagina.
@@ -54,7 +54,7 @@ export default function UserFilters({ values, types }: { values: UserFilterValue
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, email or organization"
-          className="h-10 w-full rounded-full border border-texto/20 bg-superficie pl-10 pr-4 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/40 focus:border-modulo"
+          className="h-10 w-full rounded-full border border-texto/20 bg-superficie pl-10 pr-4 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/40 focus:border-modulo"
         />
       </label>
       <div className="flex flex-wrap gap-2">
@@ -89,7 +89,7 @@ export default function UserFilters({ values, types }: { values: UserFilterValue
               setSearch("");
               apply({ search: "", membershipTypeId: "", role: "", status: "" });
             }}
-            className="h-10 rounded-full px-4 font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline"
+            className="h-10 rounded-full px-4 font-ui text-[16px] text-texto/70 underline-offset-2 hover:text-texto hover:underline"
           >
             Clear filters
           </button>

@@ -8,7 +8,7 @@ import ThemeToggle from "@/components/layout/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
 
 const PRIMARY_BUTTON =
-  "flex items-center gap-2 whitespace-nowrap rounded-full bg-primario px-3 py-2 font-ui text-[13px] text-white transition-colors hover:bg-primario-hover sm:px-5 sm:py-2.5 sm:text-[16px]";
+  "flex items-center gap-2 whitespace-nowrap rounded-full bg-primario px-3 py-2 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover sm:px-5 sm:py-2.5 sm:text-[16px]";
 
 function PersonIcon() {
   return (
@@ -94,7 +94,7 @@ export default function Navbar({ onMedia }: { onMedia?: boolean }) {
           <>
             <Link
               href="/login"
-              className={`whitespace-nowrap rounded-full border border-current px-2.5 py-[7px] font-ui text-[13px] transition-colors hover:bg-current/10 sm:px-5 sm:py-[9px] sm:text-[16px] ${iconColor}`}
+              className={`whitespace-nowrap rounded-full border border-current px-2.5 py-[7px] font-ui text-[16px] transition-colors hover:bg-current/10 sm:px-5 sm:py-[9px] sm:text-[16px] ${iconColor}`}
             >
               Sign In
             </Link>

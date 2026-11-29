@@ -257,7 +257,7 @@ function MobileBubble({
               <span className="font-heading block text-[22px] leading-tight text-white">
                 {testimonial.author}
               </span>
-              <span className="mt-1.5 flex items-center gap-1.5 font-ui text-[13px] text-white/80">
+              <span className="mt-1.5 flex items-center gap-1.5 font-ui text-[16px] text-white/80">
                 Tap to read
                 <svg
                   viewBox="0 0 24 24"
@@ -276,7 +276,7 @@ function MobileBubble({
           </div>
         </BubbleFace>
         <BubbleFace testimonial={testimonial} back>
-          <blockquote className={`max-h-full w-full font-serif text-[14px] font-light leading-[1.3] text-white ${SCROLL_TEXT}`}>
+          <blockquote className={`max-h-full w-full font-serif text-[16px] font-light leading-[1.3] text-white ${SCROLL_TEXT}`}>
             “{bareQuote(testimonial.quote)}”
           </blockquote>
         </BubbleFace>
@@ -344,7 +344,7 @@ function DesktopBubble({
         />
         <div className="flex max-h-full min-w-0 flex-col">
           <blockquote
-            className={`font-serif text-[15px] font-light leading-[1.3] transition-colors duration-700 lg:text-[clamp(15px,1.3vw,19px)] ${
+            className={`font-serif text-[16px] font-light leading-[1.3] transition-colors duration-700 lg:text-[clamp(16px,1.3vw,19px)] ${
               isActive ? `text-white ${SCROLL_TEXT}` : "min-h-0 overflow-hidden text-texto/40"
             }`}
           >

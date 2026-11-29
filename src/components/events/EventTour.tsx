@@ -10,7 +10,7 @@ const STEPS: TourStep[] = [
     body: (
       <>
         Click the title to edit it. Wrap a word in <strong>*asterisks*</strong> to show it in script on its own line:
-        <span className="mt-2 block rounded-md bg-white/10 px-3 py-2 font-ui text-[13px]">
+        <span className="mt-2 block rounded-md bg-white/10 px-3 py-2 font-ui text-[16px]">
           Monthly Networking *mixer* → Monthly Networking <span className="font-script text-[1.3em]">mixer</span>
         </span>
       </>

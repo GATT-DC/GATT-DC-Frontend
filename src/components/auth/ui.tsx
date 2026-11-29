@@ -11,7 +11,7 @@ import { HOME_AFTER_LOGIN } from "@/lib/redirects";
 // pantallas de cuenta, para que todas se vean igual.
 
 export const INPUT_CLASS =
-  "mt-1 w-full border-b border-texto/20 bg-transparent pb-1.5 font-ui text-[15px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-primario";
+  "mt-1 w-full border-b border-texto/20 bg-transparent pb-1.5 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-primario";
 
 // Tarjeta blanca centrada con titulo y texto de introduccion.
 export function AuthCard({
@@ -33,7 +33,7 @@ export function AuthCard({
         {title}
       </h1>
       {intro && (
-        <p className="mt-2.5 font-serif text-[15px] font-light leading-[1.35] text-texto">
+        <p className="mt-2.5 font-serif text-[16px] font-light leading-[1.35] text-texto">
           {intro}
         </p>
       )}
@@ -64,7 +64,7 @@ export function Field({
         {aside}
       </div>
       {children(id)}
-      {hint && <p className="mt-1.5 font-ui text-[13px] text-texto/55">{hint}</p>}
+      {hint && <p className="mt-1.5 font-ui text-[16px] text-texto/55">{hint}</p>}
     </div>
   );
 }
@@ -120,7 +120,7 @@ function Requirement({
   const state: RequirementState = ok ? "ok" : checked ? "bad" : "idle";
   return (
     <li
-      className={`flex items-center gap-2.5 font-ui text-[14px] transition-colors duration-300 ${REQUIREMENT_STYLE[state].text}`}
+      className={`flex items-center gap-2.5 font-ui text-[16px] transition-colors duration-300 ${REQUIREMENT_STYLE[state].text}`}
     >
       <CheckIcon state={state} />
       {children}
@@ -166,7 +166,7 @@ export function PrimaryButton({
       type="submit"
       disabled={disabled || pending}
       aria-busy={pending}
-      className="w-full rounded-full bg-primario py-2 font-ui text-[15px] text-white transition-[background-color,opacity] hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-primario"
+      className="w-full rounded-full bg-primario py-2 font-ui text-[16px] text-white transition-[background-color,opacity] hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-primario"
     >
       {pending ? "Please wait…" : children}
     </button>
@@ -194,7 +194,7 @@ export function SocialButton({
     <button
       type="button"
       onClick={onClick}
-      className="relative flex w-full items-center justify-center rounded-full bg-texto/[0.06] py-3 font-ui text-[15px] text-texto transition-colors hover:bg-texto/10"
+      className="relative flex w-full items-center justify-center rounded-full bg-texto/[0.06] py-3 font-ui text-[16px] text-texto transition-colors hover:bg-texto/10"
     >
       <span className={`absolute inset-y-0 left-0 flex aspect-square items-center justify-center overflow-hidden rounded-full shadow-[0_1px_3px_rgba(0,0,0,0.18)] ${SOCIAL_ICON[icon].circle}`}>
         <Image
@@ -232,7 +232,7 @@ export function SocialOptions({ next = HOME_AFTER_LOGIN }: { next?: string }) {
 
   return (
     <>
-      <div className="flex items-center gap-6 font-ui text-[14px] text-texto">
+      <div className="flex items-center gap-6 font-ui text-[16px] text-texto">
         <span className="h-px flex-1 bg-texto/70" />
         Or
         <span className="h-px flex-1 bg-texto/70" />
@@ -264,7 +264,7 @@ export function Checkbox({
   children: ReactNode;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-3 font-ui text-[13px] leading-snug text-texto">
+    <label className="flex cursor-pointer items-start gap-3 font-ui text-[16px] leading-snug text-texto">
       <input
         type="checkbox"
         checked={checked}
@@ -280,7 +280,7 @@ export function Checkbox({
 export function FormError({ children }: { children: ReactNode }) {
   if (!children) return null;
   return (
-    <p role="alert" className="rounded-2xl bg-rojo/10 px-4 py-2.5 font-ui text-[14px] text-rojo">
+    <p role="alert" className="rounded-2xl bg-rojo/10 px-4 py-2.5 font-ui text-[16px] text-rojo">
       {children}
     </p>
   );
@@ -290,7 +290,7 @@ export function FormError({ children }: { children: ReactNode }) {
 export function FormNotice({ children }: { children: ReactNode }) {
   if (!children) return null;
   return (
-    <p role="status" className="rounded-2xl bg-verde/10 px-4 py-2.5 font-ui text-[14px] text-texto">
+    <p role="status" className="rounded-2xl bg-verde/10 px-4 py-2.5 font-ui text-[16px] text-texto">
       {children}
     </p>
   );

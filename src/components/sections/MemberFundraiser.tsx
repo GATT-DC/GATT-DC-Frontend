@@ -149,7 +149,7 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
             filled ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
           }`}
         >
-          <p className="font-serif text-[14px] font-light text-texto sm:text-[16px]">
+          <p className="font-serif text-[16px] font-light text-texto sm:text-[16px]">
             GATT DC Member Fundraiser
           </p>
           <h2 className="font-heading mt-3 text-[30px] font-normal leading-none text-texto sm:text-[44px]">
@@ -160,7 +160,7 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
           </h2>
           <a
             href="/donate"
-            className="mt-4 rounded-full bg-gradient-to-b from-[#bbff00] to-[#4fd400] px-6 py-2 font-ui text-[14px] font-medium text-[#102000] transition-[filter] hover:brightness-110 sm:text-[15px]"
+            className="mt-4 rounded-full bg-gradient-to-b from-[#bbff00] to-[#4fd400] px-6 py-2 font-ui text-[16px] font-medium text-[#102000] transition-[filter] hover:brightness-110 sm:text-[16px]"
           >
             Donate Now
           </a>
@@ -194,7 +194,7 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
                 <span className="font-heading block text-[17px] text-texto">
                   {formatMoney(tier.amount).replace(".00", "")}
                 </span>
-                <span className="block whitespace-nowrap font-serif text-[14px] font-light text-texto">
+                <span className="block whitespace-nowrap font-serif text-[16px] font-light text-texto">
                   Annual Contribution
                 </span>
               </span>

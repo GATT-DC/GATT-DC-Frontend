@@ -65,7 +65,7 @@ function Fallback() {
           Monthly Networking
           <span className="font-script block pl-1 text-[1.3em] leading-[1.05]">mixer</span>
         </h2>
-        <p className="mt-6 pl-1 font-ui text-[14px] uppercase tracking-[0.12em] text-verde lg:mt-8">Washington D.C.</p>
+        <p className="mt-6 pl-1 font-ui text-[16px] uppercase tracking-[0.12em] text-verde lg:mt-8">Washington D.C.</p>
         <p className="mt-6 max-w-[480px] font-serif text-[17px] font-light leading-[1.3] text-texto lg:mt-8 lg:text-[19px]">
           Join GATT DC this September for an evening of networking, conversation, and connection with professionals across the international
           trade community.

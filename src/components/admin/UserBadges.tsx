@@ -1,6 +1,6 @@
 // Etiquetas del estado de un usuario en el panel de admin.
 
-const BADGE = "inline-flex items-center rounded-full px-2.5 py-0.5 font-ui text-[11px] font-medium leading-5 whitespace-nowrap";
+const BADGE = "inline-flex items-center rounded-full px-2.5 py-0.5 font-ui text-[16px] font-medium leading-5 whitespace-nowrap";
 
 export function Badge({ tone, children }: { tone: "admin" | "board" | "suspended" | "warning" | "muted"; children: string }) {
   const tones = {

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 const rise = (i: number) => ({ "--blog-delay": `${i * 80}ms` }) as CSSProperties;
 
 function Badge({ className, children }: { className: string; children: string }) {
-  return <span className={`rounded-full px-2.5 py-0.5 font-ui text-[11px] font-medium ${className}`}>{children}</span>;
+  return <span className={`rounded-full px-2.5 py-0.5 font-ui text-[16px] font-medium ${className}`}>{children}</span>;
 }
 
 function badges(event: GattEvent) {
@@ -44,7 +44,7 @@ function SectionTitle({ children, action }: { children: ReactNode; action?: Reac
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-[18px] bg-superficie p-6 font-serif text-[15px] text-texto/65">{children}</p>;
+  return <p className="rounded-[18px] bg-superficie p-6 font-serif text-[16px] text-texto/65">{children}</p>;
 }
 
 // Tarjeta tipo poster para "My Events": la foto grande y debajo la fecha.
@@ -62,13 +62,13 @@ function MyEventCard({ event }: { event: GattEvent }) {
         )}
         <span className="absolute left-2 top-2 flex w-11 flex-col items-center rounded-[3px] bg-[#141414]/70 py-1 text-white backdrop-blur-sm">
           <span className="font-serif text-[20px] font-semibold leading-none">{day}</span>
-          <span className="font-ui text-[10px] leading-tight">{month}</span>
+          <span className="font-ui text-[16px] leading-tight">{month}</span>
         </span>
       </div>
       <div className="px-1 pb-1 pt-3">
         <p className="font-heading text-[16px] leading-tight text-texto">{plainText(event.name)}</p>
-        <p className="mt-1 font-ui text-[12px] text-texto/60">{eventHours(event.startsAt, event.endsAt)}</p>
-        <p className="mt-1 flex items-center gap-1 font-ui text-[11px] uppercase tracking-[0.1em] text-morado">
+        <p className="mt-1 font-ui text-[16px] text-texto/60">{eventHours(event.startsAt, event.endsAt)}</p>
+        <p className="mt-1 flex items-center gap-1 font-ui text-[16px] uppercase tracking-[0.1em] text-morado">
           <PinIcon className="h-3 w-3" />
           {shortPlace(event)}
         </p>
@@ -104,10 +104,10 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
       </h1>
       {isAdmin && (
         <div className="flex flex-wrap items-center gap-3">
-          <Link href="/events?view=drafts" className="font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
+          <Link href="/events?view=drafts" className="font-ui text-[16px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
             Drafts
           </Link>
-          <Link href="/events/new" className="inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto hover:opacity-90">
+          <Link href="/events/new" className="inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] font-medium text-modulo-texto hover:opacity-90">
             + New event
           </Link>
         </div>
@@ -121,7 +121,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
     return (
       <MemberShell name={name} current="/events" isAdmin={isAdmin}>
         {heading}
-        <SectionTitle action={<Link href="/events" className="font-ui text-[13px] text-primario hover:underline">← All events</Link>}>
+        <SectionTitle action={<Link href="/events" className="font-ui text-[16px] text-primario hover:underline">← All events</Link>}>
           {view === "past" ? "Past events" : "Drafts"}
         </SectionTitle>
         {events.length === 0 ? (
@@ -183,7 +183,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
       )}
 
       <div className="mt-12 flex justify-end">
-        <Link href="/events?view=past" className="font-ui text-[14px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
+        <Link href="/events?view=past" className="font-ui text-[16px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
           See past events →
         </Link>
       </div>

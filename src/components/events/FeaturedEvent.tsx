@@ -38,7 +38,7 @@ export default function FeaturedEvent({
         <h2 className={`font-heading font-normal leading-none text-texto ${large ? "text-[40px] lg:text-[52px]" : "text-[34px] lg:text-[44px]"}`}>
           <ScriptText text={event.name} className="font-script block pl-1 text-[1.3em] leading-[1.05]" />
         </h2>
-        <p className={`flex items-center gap-1.5 pl-1 font-ui uppercase tracking-[0.12em] ${large ? "mt-6 text-[14px] text-verde lg:mt-8" : "mt-4 text-[13px] text-morado"}`}>
+        <p className={`flex items-center gap-1.5 pl-1 font-ui uppercase tracking-[0.12em] ${large ? "mt-6 text-[16px] text-verde lg:mt-8" : "mt-4 text-[16px] text-morado"}`}>
           <PinIcon />
           {shortPlace(event)}
         </p>
@@ -53,7 +53,7 @@ export default function FeaturedEvent({
           <Link
             href={`/events/${event.slug}`}
             className={`inline-flex items-center gap-2 rounded-full bg-primario text-white transition-colors hover:bg-primario-hover ${
-              large ? "px-5 py-2.5 font-ui text-[16px]" : "px-4 py-1.5 font-ui text-[14px]"
+              large ? "px-5 py-2.5 font-ui text-[16px]" : "px-4 py-1.5 font-ui text-[16px]"
             }`}
           >
             {cta}
@@ -75,7 +75,7 @@ export default function FeaturedEvent({
         )}
         <div className="absolute right-[3%] top-[34px] flex w-11 flex-col items-center rounded-[3px] bg-white/35 py-1 text-white backdrop-blur-sm">
           <span className="font-serif text-[22px] font-semibold leading-none">{day}</span>
-          <span className="font-ui text-[11px] leading-tight">{month}</span>
+          <span className="font-ui text-[16px] leading-tight">{month}</span>
         </div>
       </Link>
     </div>

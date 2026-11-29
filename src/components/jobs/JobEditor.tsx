@@ -11,12 +11,12 @@ import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { ApiError, createJob, deleteJob, updateJob, type Job, type JobCategory, type JobInput, type JobStatus, type JobWorkplace } from "@/lib/api";
 
 const FIELD =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
-const LABEL = "block font-ui text-[12px] uppercase tracking-wide text-texto/55";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
+const LABEL = "block font-ui text-[16px] uppercase tracking-wide text-texto/55";
 const PRIMARY =
-  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const OUTLINE =
-  "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[13px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[16px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50";
 
 type Form = {
   title: string;
@@ -82,7 +82,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
     <label className="block">
       <span className={LABEL}>{label}</span>
       {children}
-      {hint && <span className="mt-1 block font-ui text-[12px] text-texto/45">{hint}</span>}
+      {hint && <span className="mt-1 block font-ui text-[16px] text-texto/45">{hint}</span>}
     </label>
   );
 }
@@ -206,7 +206,7 @@ export default function JobEditor({ job }: { job?: Job }) {
         <ul className="mt-2 border-t border-texto/15">
           <JobRow job={preview} isAdmin={false} preview />
         </ul>
-        <p className="mt-2 font-ui text-[12px] text-texto/45">Salary is optional; leave both empty to hide it.</p>
+        <p className="mt-2 font-ui text-[16px] text-texto/45">Salary is optional; leave both empty to hide it.</p>
       </section>
 
       <div className="sticky bottom-0 z-10 mt-10 border-t border-texto/10 bg-fondo/95 py-4 backdrop-blur">
@@ -223,7 +223,7 @@ export default function JobEditor({ job }: { job?: Job }) {
             <button type="button" onClick={() => save("draft")} disabled={saving !== null} className={OUTLINE}>
               {saving === "draft" ? "Saving…" : status === "published" ? "Unpublish (move to drafts)" : "Save draft"}
             </button>
-            <Link href="/jobs#jobs" className="font-ui text-[14px] text-texto/70 hover:underline">
+            <Link href="/jobs#jobs" className="font-ui text-[16px] text-texto/70 hover:underline">
               Cancel
             </Link>
           </div>
@@ -232,7 +232,7 @@ export default function JobEditor({ job }: { job?: Job }) {
               type="button"
               onClick={remove}
               disabled={saving !== null}
-              className="inline-flex items-center rounded-full border border-rojo/60 px-4 py-1.5 font-ui text-[13px] text-rojo transition-colors hover:bg-rojo/10 disabled:opacity-50"
+              className="inline-flex items-center rounded-full border border-rojo/60 px-4 py-1.5 font-ui text-[16px] text-rojo transition-colors hover:bg-rojo/10 disabled:opacity-50"
             >
               {saving === "delete" ? "Deleting…" : "Delete"}
             </button>

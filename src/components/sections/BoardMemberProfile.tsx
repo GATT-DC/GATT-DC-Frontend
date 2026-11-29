@@ -66,7 +66,7 @@ function Section({ number, title, children }: { number: number; title: string; c
   );
 }
 
-const PARAGRAPH = "font-serif text-[15px] font-light leading-[1.45] text-texto/90 lg:text-[16px]";
+const PARAGRAPH = "font-serif text-[16px] font-light leading-[1.45] text-texto/90 lg:text-[16px]";
 
 // Vista de un miembro dentro de The GATT DC Board: foto y datos de contacto a la
 // izquierda, y su perfil por secciones a la derecha.
@@ -133,7 +133,7 @@ export default function BoardMemberProfile({
           {profile.expertise.map((area) => (
             <li
               key={area}
-              className="rounded-full border px-4 py-1.5 text-center font-serif text-[14px] font-light text-texto lg:text-[15px]"
+              className="rounded-full border px-4 py-1.5 text-center font-serif text-[16px] font-light text-texto lg:text-[16px]"
               style={{ borderColor: `color-mix(in srgb, ${frame} 55%, transparent)` }}
             >
               {area}
@@ -215,7 +215,7 @@ export default function BoardMemberProfile({
         </div>
 
         <div data-profile-enter>
-        <p className="mt-4 font-serif text-[14px]" style={{ color: frame }}>
+        <p className="mt-4 font-serif text-[16px]" style={{ color: frame }}>
           {profile.title}
         </p>
         <h3 className="font-heading text-[28px] font-normal uppercase leading-none text-texto lg:text-[32px]">
@@ -223,7 +223,7 @@ export default function BoardMemberProfile({
         </h3>
 
         <hr className="my-4 border-texto/25" />
-        <p className="font-serif text-[15px] font-light leading-snug text-texto/90">
+        <p className="font-serif text-[16px] font-light leading-snug text-texto/90">
           {profile.position}
         </p>
         <div className="mt-4 flex items-center gap-3">
@@ -232,7 +232,7 @@ export default function BoardMemberProfile({
             <p className="font-serif text-[16px] leading-tight text-texto">
               {profile.organization.name}
             </p>
-            <p className="font-serif text-[12px] font-light text-texto/60">
+            <p className="font-serif text-[16px] font-light text-texto/60">
               {profile.organization.caption ?? "current role"}
             </p>
           </div>
@@ -240,7 +240,7 @@ export default function BoardMemberProfile({
 
         <hr className="my-4 border-texto/25" />
         <div className="flex items-center justify-between gap-4">
-          <p className="font-serif text-[15px] text-texto">Connect with {firstName}</p>
+          <p className="font-serif text-[16px] text-texto">Connect with {firstName}</p>
           <div className="flex items-center gap-3 text-texto">
             <a
               href={linkedin}
@@ -267,7 +267,7 @@ export default function BoardMemberProfile({
 
       {/* Perfil por secciones. */}
       <div className="space-y-6">
-        <p data-profile-enter className="font-serif text-[13px]" style={{ color: frame }}>
+        <p data-profile-enter className="font-serif text-[16px]" style={{ color: frame }}>
           Meet the Board
         </p>
         {sections.map((section, i) => (

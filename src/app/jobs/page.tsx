@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const FEATURED = 6;
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-[18px] bg-superficie p-6 font-serif text-[15px] text-texto/65">{children}</p>;
+  return <p className="rounded-[18px] bg-superficie p-6 font-serif text-[16px] text-texto/65">{children}</p>;
 }
 
 function JobList({ jobs, isAdmin }: { jobs: Job[]; isAdmin: boolean }) {
@@ -73,7 +73,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
         <JobsHero />
 
         <section id="jobs" className="mx-auto max-w-[1280px] scroll-mt-6 px-4 pb-20 sm:px-6 lg:px-8">
-          <p className="font-ui text-[13px] text-texto/60">Our Categories</p>
+          <p className="font-ui text-[16px] text-texto/60">Our Categories</p>
           <div className="mt-3 flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between">
             <ul className="flex flex-wrap gap-x-5 gap-y-4">
               {JOB_CATEGORIES.map((c) => {
@@ -88,7 +88,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-naranja/25 text-naranja">{c.icon}</span>
                       <span>
                         <span className="block font-serif text-[18px] leading-tight text-texto lg:text-[20px]">{c.label}</span>
-                        <span className="block font-ui text-[12px] text-texto/60">
+                        <span className="block font-ui text-[16px] text-texto/60">
                           {countOf(c.value)} Open {countOf(c.value) === 1 ? "Position" : "Positions"}
                         </span>
                       </span>
@@ -108,9 +108,9 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
                 defaultValue={search}
                 maxLength={100}
                 placeholder="Title, organization or city"
-                className="h-10 min-w-0 flex-1 rounded-full border border-texto/15 bg-superficie px-4 font-ui text-[14px] text-texto outline-none placeholder:text-texto/40 focus:border-modulo"
+                className="h-10 min-w-0 flex-1 rounded-full border border-texto/15 bg-superficie px-4 font-ui text-[16px] text-texto outline-none placeholder:text-texto/40 focus:border-modulo"
               />
-              <button type="submit" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-modulo px-5 font-ui text-[14px] text-modulo-texto transition-opacity hover:opacity-90">
+              <button type="submit" className="inline-flex h-10 items-center gap-1.5 rounded-full bg-modulo px-5 font-ui text-[16px] text-modulo-texto transition-opacity hover:opacity-90">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" className="h-3.5 w-3.5" aria-hidden="true">
                   <circle cx="11" cy="11" r="7" />
                   <path d="m20 20-3.5-3.5" />
@@ -126,22 +126,22 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
               {isAdmin && (
                 <>
                   {view !== "drafts" && (
-                    <Link href="/jobs?view=drafts#jobs" className="font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
+                    <Link href="/jobs?view=drafts#jobs" className="font-ui text-[16px] text-texto/70 underline-offset-2 hover:text-texto hover:underline">
                       Drafts
                     </Link>
                   )}
-                  <Link href="/jobs/new" className="inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto hover:opacity-90">
+                  <Link href="/jobs/new" className="inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] font-medium text-modulo-texto hover:opacity-90">
                     + New job
                   </Link>
                 </>
               )}
               {filtered || view !== "featured" ? (
-                <Link href="/jobs#jobs" className="font-ui text-[13px] text-texto underline underline-offset-2 hover:text-texto/75">
+                <Link href="/jobs#jobs" className="font-ui text-[16px] text-texto underline underline-offset-2 hover:text-texto/75">
                   {filtered ? "Clear filters" : "← Featured jobs"}
                 </Link>
               ) : (
                 jobs.length > FEATURED && (
-                  <Link href="/jobs?view=all#jobs" className="flex items-center gap-1.5 font-ui text-[13px] text-texto underline underline-offset-2 hover:text-texto/75">
+                  <Link href="/jobs?view=all#jobs" className="flex items-center gap-1.5 font-ui text-[16px] text-texto underline underline-offset-2 hover:text-texto/75">
                     View All Jobs <span aria-hidden="true">→</span>
                   </Link>
                 )

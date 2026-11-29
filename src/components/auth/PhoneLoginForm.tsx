@@ -81,7 +81,7 @@ export default function PhoneLoginForm({ next }: { next: string }) {
             Sign In
           </PrimaryButton>
         </div>
-        <div className="mt-5 flex justify-center gap-6 font-ui text-[14px]">
+        <div className="mt-5 flex justify-center gap-6 font-ui text-[16px]">
           <button type="button" onClick={() => sendCode(target)} disabled={pending} className="text-primario underline disabled:opacity-50">
             Send a new code
           </button>

@@ -10,9 +10,9 @@ import { authClient } from "@/lib/auth-client";
 import { formatPhone, phoneErrorMessage } from "@/lib/phone";
 
 const SMALL_BUTTON =
-  "rounded-full bg-texto/[0.06] px-4 py-1.5 font-ui text-[14px] text-texto transition-colors hover:bg-texto/10 disabled:cursor-not-allowed disabled:opacity-40";
+  "rounded-full bg-texto/[0.06] px-4 py-1.5 font-ui text-[16px] text-texto transition-colors hover:bg-texto/10 disabled:cursor-not-allowed disabled:opacity-40";
 const SMALL_PRIMARY =
-  "rounded-full bg-primario px-4 py-1.5 font-ui text-[14px] text-white transition-[background-color,opacity] hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-40";
+  "rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-[background-color,opacity] hover:bg-primario-hover disabled:cursor-not-allowed disabled:opacity-40";
 
 // Telefono de la cuenta. Para poder entrar con un codigo por SMS hay que
 // verificarlo: se envia un codigo al numero y la persona lo escribe aqui.
@@ -81,23 +81,23 @@ export default function PhoneSection({
 
   return (
     <div className="border-b border-texto/10 pb-3">
-      <p className="font-ui text-[13px] text-texto/55">{label}</p>
+      <p className="font-ui text-[16px] text-texto/55">{label}</p>
 
       {mode === "view" && (
         <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
           {verifiedPhone ? (
-            <span className="flex items-center gap-2 font-ui text-[15px] text-texto">
+            <span className="flex items-center gap-2 font-ui text-[16px] text-texto">
               {formatPhone(verifiedPhone)}
               <CheckIcon state="ok" />
-              <span className="text-[13px] text-verde">Verified</span>
+              <span className="text-[16px] text-verde">Verified</span>
             </span>
           ) : pendingPhone ? (
-            <span className="font-ui text-[15px] text-texto">
+            <span className="font-ui text-[16px] text-texto">
               {formatPhone(pendingPhone)}
-              <span className="ml-2 text-[13px] text-texto/55">Not verified</span>
+              <span className="ml-2 text-[16px] text-texto/55">Not verified</span>
             </span>
           ) : (
-            <span className="font-ui text-[15px] text-texto/55">No phone number yet</span>
+            <span className="font-ui text-[16px] text-texto/55">No phone number yet</span>
           )}
           <div className="flex gap-2">
             {!verifiedPhone && pendingPhone && (

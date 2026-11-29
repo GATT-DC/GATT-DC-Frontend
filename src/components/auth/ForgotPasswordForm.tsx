@@ -41,7 +41,7 @@ export default function ForgotPasswordForm() {
           If there&apos;s an account for {email.trim()}, we sent it a link to choose a new password.
           The link expires in 1 hour.
         </FormNotice>
-        <p className="text-center font-ui text-[14px] text-texto/55">
+        <p className="text-center font-ui text-[16px] text-texto/55">
           <Link href="/login" className="text-primario underline">
             Back to Sign In
           </Link>
@@ -75,7 +75,7 @@ export default function ForgotPasswordForm() {
           Send link
         </PrimaryButton>
       </div>
-      <p className="mt-7 text-center font-ui text-[14px] text-texto/55">
+      <p className="mt-7 text-center font-ui text-[16px] text-texto/55">
         Remembered it?{" "}
         <Link href="/login" className="ml-2 text-primario underline">
           Sign In

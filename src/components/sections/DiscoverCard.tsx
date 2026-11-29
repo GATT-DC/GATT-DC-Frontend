@@ -127,7 +127,7 @@ export default function DiscoverCard({
       <h3 className="font-heading mt-4 text-center text-[28px] font-normal leading-none text-texto">
         {title}
       </h3>
-      <p className="mt-1.5 text-center font-serif text-[15px] font-light text-texto/60">
+      <p className="mt-1.5 text-center font-serif text-[16px] font-light text-texto/60">
         {tagline}
       </p>
     </article>

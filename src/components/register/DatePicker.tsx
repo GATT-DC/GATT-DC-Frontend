@@ -209,7 +209,7 @@ export default function DatePicker({
                   }));
                   setChoosingYear(false);
                 }}
-                className={`rounded-full py-1.5 font-ui text-[14px] transition-colors ${
+                className={`rounded-full py-1.5 font-ui text-[16px] transition-colors ${
                   year === view.year
                     ? "bg-primario text-white"
                     : "text-texto hover:bg-texto/[0.07]"
@@ -221,7 +221,7 @@ export default function DatePicker({
           </div>
         ) : (
           <>
-            <div className="mt-3 grid grid-cols-7 text-center font-ui text-[12px] text-texto/45">
+            <div className="mt-3 grid grid-cols-7 text-center font-ui text-[16px] text-texto/45">
               {WEEKDAYS.map((d) => (
                 <span key={d} className="py-1">
                   {d}
@@ -247,7 +247,7 @@ export default function DatePicker({
                     disabled={disabled}
                     onClick={() => pick(view.year, view.month, day)}
                     aria-pressed={isSelected}
-                    className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full font-ui text-[14px] transition-colors ${
+                    className={`mx-auto flex h-9 w-9 items-center justify-center rounded-full font-ui text-[16px] transition-colors ${
                       isSelected
                         ? "bg-primario text-white"
                         : disabled
@@ -267,7 +267,7 @@ export default function DatePicker({
           <button
             type="button"
             onClick={() => pick(today.year, today.month, today.day)}
-            className="rounded-full px-3 py-1 font-ui text-[13px] text-primario transition-colors hover:bg-primario/10"
+            className="rounded-full px-3 py-1 font-ui text-[16px] text-primario transition-colors hover:bg-primario/10"
           >
             Today
           </button>

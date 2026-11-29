@@ -81,7 +81,7 @@ function AccountStep({
           )}
         </Field>
         {showEmailError && (
-          <p className="-mt-5 font-ui text-[13px] text-rojo" role="alert">
+          <p className="-mt-5 font-ui text-[16px] text-rojo" role="alert">
             Enter a valid email address (e.g. name@example.com).
           </p>
         )}
@@ -127,7 +127,7 @@ function AccountStep({
       <Collapse open={!usingEmail}>
         <div className="pt-6">
           <SocialOptions />
-          <p className="mt-7 text-center font-ui text-[14px] text-texto/55">
+          <p className="mt-7 text-center font-ui text-[16px] text-texto/55">
             Already have an Account?{" "}
             <Link href="/login" className="ml-2 text-primario underline">
               Sign In
@@ -147,7 +147,7 @@ function ConfirmedEmail({ email }: { email: string }) {
       <p className="font-ui text-[16px] text-texto">Email Address</p>
       <div className="mt-1.5 flex items-center gap-3 rounded-full bg-verde/10 py-2 pl-2 pr-4">
         <CheckIcon state="ok" />
-        <span className="min-w-0 flex-1 truncate font-ui text-[15px] text-texto">{email}</span>
+        <span className="min-w-0 flex-1 truncate font-ui text-[16px] text-texto">{email}</span>
       </div>
     </div>
   );
@@ -158,7 +158,7 @@ function GoBackButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="-ml-2 mb-3 flex items-center gap-1.5 rounded-full px-2 py-1 font-ui text-[14px] text-texto/70 transition-colors hover:bg-texto/[0.06] hover:text-texto"
+      className="-ml-2 mb-3 flex items-center gap-1.5 rounded-full px-2 py-1 font-ui text-[16px] text-texto/70 transition-colors hover:bg-texto/[0.06] hover:text-texto"
     >
       <svg
         viewBox="0 0 24 24"
@@ -226,7 +226,7 @@ export default function RegisterForm({
         />
       )}
 
-      <p className="mt-6 text-center font-ui text-[14px]">
+      <p className="mt-6 text-center font-ui text-[16px]">
         <Link href="/privacy-policy" className="text-primario underline">
           Privacy Policy
         </Link>

@@ -75,7 +75,7 @@ export default function IntroSplash() {
       <button
         type="button"
         onClick={() => setPhase("leaving")}
-        className="absolute bottom-6 right-6 rounded-full px-4 py-1.5 font-ui text-[14px] text-white/60 transition-colors hover:bg-white/10 hover:text-white"
+        className="absolute bottom-6 right-6 rounded-full px-4 py-1.5 font-ui text-[16px] text-white/60 transition-colors hover:bg-white/10 hover:text-white"
       >
         Skip
       </button>

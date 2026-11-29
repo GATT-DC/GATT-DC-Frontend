@@ -57,7 +57,7 @@ function UserMenu({ name }: { name: string }) {
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex max-w-[150px] items-center gap-2 rounded-full bg-primario px-3.5 py-2 font-ui text-[13px] text-white transition-colors hover:bg-primario-hover sm:max-w-[260px] sm:px-5 sm:text-[14px]"
+        className="flex max-w-[150px] items-center gap-2 rounded-full bg-primario px-3.5 py-2 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover sm:max-w-[260px] sm:px-5 sm:text-[16px]"
       >
         <PersonIcon />
         <span className="truncate">{name}</span>
@@ -71,7 +71,7 @@ function UserMenu({ name }: { name: string }) {
             role="menuitem"
             href="/profile"
             onClick={() => setOpen(false)}
-            className="block px-4 py-2 font-ui text-[14px] text-texto hover:bg-texto/[0.06]"
+            className="block px-4 py-2 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
           >
             My profile
           </Link>
@@ -80,7 +80,7 @@ function UserMenu({ name }: { name: string }) {
             type="button"
             onClick={signOut}
             disabled={signingOut}
-            className="block w-full px-4 py-2 text-left font-ui text-[14px] text-rojo hover:bg-texto/[0.06] disabled:opacity-50"
+            className="block w-full px-4 py-2 text-left font-ui text-[16px] text-rojo hover:bg-texto/[0.06] disabled:opacity-50"
           >
             {signingOut ? "Signing out…" : "Sign out"}
           </button>
@@ -133,22 +133,22 @@ export default function MemberHeader({
           />
         </Link>
         <nav aria-label="Members" className="flex min-w-0 items-center gap-2 sm:gap-6">
-          <Link href="/" className="hidden font-ui text-[14px] text-white hover:underline md:block">
+          <Link href="/" className="hidden font-ui text-[16px] text-white hover:underline md:block">
             Home
           </Link>
           {UPCOMING.map((item) => (
             <span
               key={item}
               title="Coming soon"
-              className="hidden cursor-default font-ui text-[14px] text-white/70 md:block"
+              className="hidden cursor-default font-ui text-[16px] text-white/70 md:block"
             >
               {item}
             </span>
           ))}
-          <Link href="/jobs" className="hidden font-ui text-[14px] text-white hover:underline md:block">
+          <Link href="/jobs" className="hidden font-ui text-[16px] text-white hover:underline md:block">
             Job Board
           </Link>
-          <Link href="/donate" className="hidden font-ui text-[14px] text-white hover:underline md:block">
+          <Link href="/donate" className="hidden font-ui text-[16px] text-white hover:underline md:block">
             Donations
           </Link>
           <ThemeToggle className="text-white" />
@@ -158,13 +158,13 @@ export default function MemberHeader({
             <>
               <Link
                 href={signInNext ? `/login?${new URLSearchParams({ next: signInNext })}` : "/login"}
-                className="whitespace-nowrap font-ui text-[14px] text-white hover:underline"
+                className="whitespace-nowrap font-ui text-[16px] text-white hover:underline"
               >
                 Sign in
               </Link>
               <Link
                 href="/register"
-                className="whitespace-nowrap rounded-full bg-primario px-4 py-1.5 font-ui text-[14px] text-white transition-colors hover:bg-primario-hover"
+                className="whitespace-nowrap rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover"
               >
                 Become a member
               </Link>

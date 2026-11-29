@@ -7,10 +7,10 @@ import { WORKPLACES } from "@/components/jobs/JobParts";
 import { ApiError, submitJobOpening, type JobWorkplace } from "@/lib/api";
 
 const FIELD =
-  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[14px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
-const LABEL = "block font-ui text-[12px] uppercase tracking-wide text-texto/55";
+  "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
+const LABEL = "block font-ui text-[16px] uppercase tracking-wide text-texto/55";
 const WHITE_BUTTON =
-  "whitespace-nowrap rounded-full bg-texto px-5 py-2 font-ui text-[14px] text-fondo shadow-sm transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
+  "whitespace-nowrap rounded-full bg-texto px-5 py-2 font-ui text-[16px] text-fondo shadow-sm transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50";
 
 type Form = {
   title: string;
@@ -98,7 +98,7 @@ export default function ShareOpportunity() {
       </div>
 
       {sent && (
-        <p role="status" className="mt-8 rounded-[14px] bg-verde/15 px-5 py-3 font-ui text-[14px] text-texto">
+        <p role="status" className="mt-8 rounded-[14px] bg-verde/15 px-5 py-3 font-ui text-[16px] text-texto">
           Thanks for sharing! We sent it to the GATT DC team. They&apos;ll review it and add it to the Job Board.
         </p>
       )}
@@ -157,10 +157,10 @@ export default function ShareOpportunity() {
             </div>
           )}
           <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button type="submit" disabled={sending} className="inline-flex items-center rounded-full bg-modulo px-5 py-2 font-ui text-[14px] text-modulo-texto transition-opacity hover:opacity-90 disabled:opacity-50">
+            <button type="submit" disabled={sending} className="inline-flex items-center rounded-full bg-modulo px-5 py-2 font-ui text-[16px] text-modulo-texto transition-opacity hover:opacity-90 disabled:opacity-50">
               {sending ? "Sending…" : "Send to GATT DC"}
             </button>
-            <p className="font-ui text-[12px] text-texto/50">The GATT DC team receives it by email with your name and email, and can reply to you.</p>
+            <p className="font-ui text-[16px] text-texto/50">The GATT DC team receives it by email with your name and email, and can reply to you.</p>
           </div>
         </form>
       )}

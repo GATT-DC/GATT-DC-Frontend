@@ -83,7 +83,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel =
               {title}
             </h2>
             {message && (
-              <div id={messageId} className="mt-2 font-ui text-[14px] leading-relaxed text-texto/70">
+              <div id={messageId} className="mt-2 font-ui text-[16px] leading-relaxed text-texto/70">
                 {message}
               </div>
             )}
@@ -94,7 +94,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel =
             ref={cancelRef}
             type="button"
             onClick={() => onClose(false)}
-            className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[14px] text-texto transition-colors hover:bg-texto/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-modulo"
+            className="rounded-full border border-texto/30 px-5 py-2 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-modulo"
           >
             {cancelLabel}
           </button>
@@ -102,7 +102,7 @@ function ConfirmDialog({ title, message, confirmLabel = "Confirm", cancelLabel =
             ref={confirmRef}
             type="button"
             onClick={() => onClose(true)}
-            className={`rounded-full px-5 py-2 font-ui text-[14px] font-medium transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-modulo ${
+            className={`rounded-full px-5 py-2 font-ui text-[16px] font-medium transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-modulo ${
               tone === "danger" ? "bg-rojo text-white" : "bg-modulo text-modulo-texto"
             }`}
           >

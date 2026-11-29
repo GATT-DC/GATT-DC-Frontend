@@ -102,7 +102,7 @@ function CommunityLabel({ className = "" }: { className?: string }) {
 function Pill({ children, className = "" }: { children: string; className?: string }) {
   return (
     <span
-      className={`whitespace-nowrap rounded-full px-3 py-1 font-serif text-[12px] text-white shadow-[0_2px_6px_rgba(0,0,0,0.3)] sm:px-4 sm:text-[13px] lg:px-5 lg:text-[16px] ${className}`}
+      className={`whitespace-nowrap rounded-full px-3 py-1 font-serif text-[16px] text-white shadow-[0_2px_6px_rgba(0,0,0,0.3)] sm:px-4 sm:text-[16px] lg:px-5 lg:text-[16px] ${className}`}
       style={{ backgroundColor: LABEL_RED }}
     >
       {children}
@@ -269,7 +269,7 @@ export default function CommunityOverlay({
               <h3 className="font-heading text-[22px] font-normal leading-[1.05] text-white sm:text-[17px] lg:text-[length:clamp(20px,1.9vw,28px)]">
                 {benefit.title}
               </h3>
-              <p className="mt-3 font-serif text-[14px] font-light leading-[1.3] text-white sm:mt-2 sm:text-[12px] lg:mt-4 lg:text-[length:clamp(13px,1.1vw,16px)]">
+              <p className="mt-3 font-serif text-[16px] font-light leading-[1.3] text-white sm:mt-2 sm:text-[16px] lg:mt-4 lg:text-[length:clamp(16px,1.1vw,18px)]">
                 {benefit.text}
               </p>
             </li>
@@ -322,7 +322,7 @@ export default function CommunityOverlay({
 
           <Link
             href="/register"
-            className="mt-8 inline-flex rounded-full bg-primario px-5 py-2 font-ui text-[14px] text-white transition-colors hover:bg-primario-hover lg:mt-10 lg:text-[15px]"
+            className="mt-8 inline-flex rounded-full bg-primario px-5 py-2 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover lg:mt-10 lg:text-[16px]"
           >
             Become a Member
           </Link>

@@ -26,11 +26,11 @@ export default async function EmailTemplatesPage({ searchParams }: PageProps<"/a
         <h1 className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[48px]">
           <span className="font-script mr-4 text-[1.15em] text-modulo">Email</span>templates
         </h1>
-        <Link href="/admin/users" className="font-ui text-[13px] text-primario hover:underline">
+        <Link href="/admin/users" className="font-ui text-[16px] text-primario hover:underline">
           ← Manage members
         </Link>
       </div>
-      <p className="mb-8 max-w-3xl font-ui text-[14px] text-texto/65">
+      <p className="mb-8 max-w-3xl font-ui text-[16px] text-texto/65">
         These are the emails GATT DC sends. Email delivery isn&apos;t connected yet: for now they&apos;re recorded by the server, and here
         you can see exactly how they&apos;ll look.
       </p>
@@ -47,8 +47,8 @@ export default async function EmailTemplatesPage({ searchParams }: PageProps<"/a
                     template.name === selected?.name ? "bg-modulo/15 ring-1 ring-modulo" : "bg-superficie hover:bg-texto/[0.08]"
                   }`}
                 >
-                  <span className="block font-ui text-[14px] font-medium text-texto">{template.subject}</span>
-                  <span className="mt-1 block font-ui text-[12px] text-texto/60">{template.description}</span>
+                  <span className="block font-ui text-[16px] font-medium text-texto">{template.subject}</span>
+                  <span className="mt-1 block font-ui text-[16px] text-texto/60">{template.description}</span>
                 </Link>
               </li>
             ))}
@@ -58,21 +58,21 @@ export default async function EmailTemplatesPage({ searchParams }: PageProps<"/a
         {selected && (
           <section aria-label={`Preview: ${selected.subject}`} className="min-w-0 rounded-[22px] bg-superficie p-4 sm:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <p className="font-ui text-[13px] text-texto/70">
+              <p className="font-ui text-[16px] text-texto/70">
                 <span className="text-texto/45">Subject:</span> {selected.subject}
               </p>
               <div className="flex items-center gap-2">
                 <Link
                   href={href(selected.name, "")}
                   aria-current={!mobile ? "true" : undefined}
-                  className={`rounded-full px-3 py-1 font-ui text-[12px] ${!mobile ? "bg-texto text-fondo" : "text-texto/70 hover:text-texto"}`}
+                  className={`rounded-full px-3 py-1 font-ui text-[16px] ${!mobile ? "bg-texto text-fondo" : "text-texto/70 hover:text-texto"}`}
                 >
                   Desktop
                 </Link>
                 <Link
                   href={href(selected.name, "mobile")}
                   aria-current={mobile ? "true" : undefined}
-                  className={`rounded-full px-3 py-1 font-ui text-[12px] ${mobile ? "bg-texto text-fondo" : "text-texto/70 hover:text-texto"}`}
+                  className={`rounded-full px-3 py-1 font-ui text-[16px] ${mobile ? "bg-texto text-fondo" : "text-texto/70 hover:text-texto"}`}
                 >
                   Mobile
                 </Link>
@@ -80,7 +80,7 @@ export default async function EmailTemplatesPage({ searchParams }: PageProps<"/a
                   href={emailPreviewUrl(selected.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ml-2 font-ui text-[12px] text-primario hover:underline"
+                  className="ml-2 font-ui text-[16px] text-primario hover:underline"
                 >
                   Open ↗
                 </a>

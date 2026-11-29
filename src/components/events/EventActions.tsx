@@ -26,8 +26,8 @@ function HeartIcon({ filled }: { filled: boolean }) {
   );
 }
 
-const GREEN = "inline-flex items-center gap-2 rounded-full bg-verde px-5 py-1.5 font-ui text-[13px] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
-const MUTED = "inline-flex items-center gap-2 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto/70";
+const GREEN = "inline-flex items-center gap-2 rounded-full bg-verde px-5 py-1.5 font-ui text-[16px] font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
+const MUTED = "inline-flex items-center gap-2 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto/70";
 
 // Barra bajo la cabecera del evento: volver, favorito e inscripcion (y
 // "Edit" para los admins).
@@ -76,7 +76,7 @@ export default function EventActions({ event, signedIn, isAdmin }: { event: Gatt
   } else if (event.isRegistered) {
     registration = (
       <span className="flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center gap-2 rounded-full bg-verde/15 px-4 py-1.5 font-ui text-[13px] font-medium text-verde">✓ You&apos;re registered</span>
+        <span className="inline-flex items-center gap-2 rounded-full bg-verde/15 px-4 py-1.5 font-ui text-[16px] font-medium text-verde">✓ You&apos;re registered</span>
         {!closed && (
           <button
             type="button"
@@ -91,7 +91,7 @@ export default function EventActions({ event, signedIn, isAdmin }: { event: Gatt
               });
               if (ok) void run(() => cancelEventRegistration(event.id));
             }}
-            className="font-ui text-[13px] text-texto/70 underline-offset-2 hover:text-texto hover:underline disabled:opacity-50"
+            className="font-ui text-[16px] text-texto/70 underline-offset-2 hover:text-texto hover:underline disabled:opacity-50"
           >
             Cancel registration
           </button>
@@ -137,7 +137,7 @@ export default function EventActions({ event, signedIn, isAdmin }: { event: Gatt
             <button
               type="button"
               onClick={() => setInviting(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto hover:bg-texto/[0.06]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -147,7 +147,7 @@ export default function EventActions({ event, signedIn, isAdmin }: { event: Gatt
             </button>
           )}
           {isAdmin && (
-            <Link href={`/events/${event.slug}/edit`} className="inline-flex items-center rounded-full bg-modulo px-4 py-1.5 font-ui text-[13px] font-medium text-modulo-texto hover:opacity-90">
+            <Link href={`/events/${event.slug}/edit`} className="inline-flex items-center rounded-full bg-modulo px-4 py-1.5 font-ui text-[16px] font-medium text-modulo-texto hover:opacity-90">
               Edit
             </Link>
           )}
@@ -167,11 +167,11 @@ export default function EventActions({ event, signedIn, isAdmin }: { event: Gatt
         </div>
       </div>
       {event.spotsLeft !== null && event.status === "published" && phase === "upcoming" && !event.isRegistered && event.spotsLeft > 0 && (
-        <p className="mt-2 text-right font-ui text-[12px] text-texto/55">
+        <p className="mt-2 text-right font-ui text-[16px] text-texto/55">
           {event.spotsLeft} {event.spotsLeft === 1 ? "spot" : "spots"} left
         </p>
       )}
-      {error && <p className="mt-2 text-right font-ui text-[13px] text-rojo">{error}</p>}
+      {error && <p className="mt-2 text-right font-ui text-[16px] text-rojo">{error}</p>}
     </div>
   );
 }

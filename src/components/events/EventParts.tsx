@@ -12,7 +12,7 @@ export const EVENT = {
   // Titulos de seccion: oscuros en modo claro, morados en modo oscuro.
   heading: "font-heading text-[24px] leading-tight text-texto dark:text-morado 2xl:text-[28px]",
   // break-words: los textos pegados con espacios que no cortan no se salen.
-  body: "font-serif text-[15px] leading-relaxed text-texto/85 break-words [overflow-wrap:anywhere] xl:text-[16px] 2xl:text-[17px]",
+  body: "font-serif text-[16px] leading-relaxed text-texto/85 break-words [overflow-wrap:anywhere] xl:text-[16px] 2xl:text-[17px]",
   // Titulo sobre la foto de cabecera.
   heroTitle: "font-heading text-[46px] leading-[1.02] text-white sm:text-[68px] lg:text-[88px]",
 };
@@ -54,7 +54,7 @@ export function DateBadge({ value, className = "" }: { value: string; className?
   return (
     <div className={`flex w-12 flex-col items-center rounded-[3px] py-1 text-white ${className}`}>
       <span className="font-serif text-[22px] font-semibold leading-none">{day}</span>
-      <span className="font-ui text-[11px] leading-tight">{month}</span>
+      <span className="font-ui text-[16px] leading-tight">{month}</span>
     </div>
   );
 }
@@ -103,7 +103,7 @@ export function EventCard({ event, badges }: { event: GattEvent; badges?: ReactN
           <span className={`block font-heading text-[18px] leading-tight ${photo ? "text-white" : "text-texto"}`}>
             {plainText(event.name)}
           </span>
-          <span className={`mt-1 flex items-center gap-1 truncate pl-1 font-ui text-[11px] uppercase tracking-[0.12em] ${photo ? "text-white/85" : "text-texto/85"}`}>
+          <span className={`mt-1 flex items-center gap-1 truncate pl-1 font-ui text-[16px] uppercase tracking-[0.12em] ${photo ? "text-white/85" : "text-texto/85"}`}>
             <PinIcon className="h-3 w-3 shrink-0" />
             {shortPlace(event)}
           </span>

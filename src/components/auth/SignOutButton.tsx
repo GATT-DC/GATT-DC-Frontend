@@ -20,7 +20,7 @@ export default function SignOutButton() {
       type="button"
       onClick={signOut}
       disabled={pending}
-      className="w-full rounded-full bg-texto/[0.06] py-2 font-ui text-[15px] text-texto transition-colors hover:bg-texto/10 disabled:opacity-50"
+      className="w-full rounded-full bg-texto/[0.06] py-2 font-ui text-[16px] text-texto transition-colors hover:bg-texto/10 disabled:opacity-50"
     >
       {pending ? "Signing out…" : "Sign Out"}
     </button>

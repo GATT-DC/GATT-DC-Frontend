@@ -153,10 +153,10 @@ function MemberCard({
       {member.decoration === "clip" && (
         <Paperclip className="pointer-events-none absolute -right-4 -top-5 z-10 h-20 w-7 rotate-[8deg]" />
       )}
-      <p className="font-heading mt-2 text-[14px] uppercase leading-tight text-texto lg:mt-2.5 lg:text-[18px]">
+      <p className="font-heading mt-2 text-[16px] uppercase leading-tight text-texto lg:mt-2.5 lg:text-[18px]">
         {member.name}
       </p>
-      <p className="mt-1 w-full px-1 font-serif text-[13px] font-light leading-snug text-texto/90 lg:text-[16px] [overflow-wrap:anywhere]">
+      <p className="mt-1 w-full px-1 font-serif text-[16px] font-light leading-snug text-texto/90 lg:text-[16px] [overflow-wrap:anywhere]">
         {member.role}
       </p>
     </li>
@@ -245,7 +245,7 @@ function BoardContent() {
               Board
             </span>
           </h2>
-          <p className="font-serif text-[15px] font-light text-texto lg:-mt-1 lg:text-[17px]">2026</p>
+          <p className="font-serif text-[16px] font-light text-texto lg:-mt-1 lg:text-[17px]">2026</p>
         </div>
 
         <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 lg:mt-8 lg:grid-cols-4 lg:gap-x-[var(--gap)] lg:gap-y-8">

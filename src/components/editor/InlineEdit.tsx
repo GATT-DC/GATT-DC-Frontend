@@ -10,8 +10,8 @@ import ScriptText from "@/components/blog/ScriptText";
 
 // Botones redondos sobre las imagenes y tarjetas.
 export const ROUND_BUTTON =
-  "flex h-8 w-8 items-center justify-center rounded-full bg-[#141414]/85 font-ui text-[13px] text-white shadow transition-colors hover:bg-naranja disabled:opacity-30 disabled:hover:bg-[#141414]/85";
-export const SMALL_ROUND = ROUND_BUTTON.replace("h-8 w-8", "h-6 w-6").replace("text-[13px]", "text-[11px]");
+  "flex h-8 w-8 items-center justify-center rounded-full bg-[#141414]/85 font-ui text-[16px] text-white shadow transition-colors hover:bg-naranja disabled:opacity-30 disabled:hover:bg-[#141414]/85";
+export const SMALL_ROUND = ROUND_BUTTON.replace("h-8 w-8", "h-6 w-6").replace("text-[16px]", "text-[16px]");
 
 // Quita la barra inicial que se cuela al copiar rutas del bucket.
 export const cleanPath = (value: string) => value.trim().replace(/^\/+/, "");
@@ -177,7 +177,7 @@ export function ImageSlot({
       </div>
       {open && (
         <div className={`absolute rounded-[10px] bg-[#141414]/90 text-white shadow-lg ${compact ? "inset-x-1 bottom-1 p-2" : "inset-x-2 bottom-2 p-2.5"}`}>
-          <label className="block font-ui text-[11px] uppercase tracking-wide text-white/70">
+          <label className="block font-ui text-[16px] uppercase tracking-wide text-white/70">
             {compact ? "Image path" : `${label}: path in media storage`}
             <input
               autoFocus
@@ -186,10 +186,10 @@ export function ImageSlot({
               onKeyDown={(e) => (e.key === "Enter" || e.key === "Escape") && setOpen(false)}
               placeholder="blogs/event-name/photo.jpg"
               maxLength={500}
-              className="mt-1 block w-full border-b border-white/40 bg-transparent pb-1 font-ui text-[13px] normal-case tracking-normal text-white outline-none placeholder:text-white/40 focus:border-naranja"
+              className="mt-1 block w-full border-b border-white/40 bg-transparent pb-1 font-ui text-[16px] normal-case tracking-normal text-white outline-none placeholder:text-white/40 focus:border-naranja"
             />
           </label>
-          <button type="button" onClick={() => setOpen(false)} className="mt-2 font-ui text-[12px] text-white/80 hover:text-white">
+          <button type="button" onClick={() => setOpen(false)} className="mt-2 font-ui text-[16px] text-white/80 hover:text-white">
             Done
           </button>
         </div>

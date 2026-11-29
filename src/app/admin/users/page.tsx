@@ -39,18 +39,18 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
           <span className="font-script mr-4 text-[1.15em] text-modulo">Manage</span>members
         </h1>
         <div className="flex items-center gap-4">
-          <p className="font-ui text-[14px] text-texto/60">
+          <p className="font-ui text-[16px] text-texto/60">
             {result.total} {result.total === 1 ? "account" : "accounts"}
           </p>
           <Link
             href="/admin/landing"
-            className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto hover:bg-texto/[0.06]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
           >
             Landing content
           </Link>
           <Link
             href="/admin/emails"
-            className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[13px] text-texto hover:bg-texto/[0.06]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
           >
             Email templates
           </Link>
@@ -69,7 +69,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
           <div className="mt-6 hidden overflow-hidden rounded-[22px] bg-superficie md:block">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-texto/10 font-ui text-[12px] uppercase tracking-wide text-texto/50">
+                <tr className="border-b border-texto/10 font-ui text-[16px] uppercase tracking-wide text-texto/50">
                   <th scope="col" className="px-5 py-3 font-medium">Member</th>
                   <th scope="col" className="px-4 py-3 font-medium">Organization</th>
                   <th scope="col" className="px-4 py-3 font-medium">Type</th>
@@ -86,16 +86,16 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
                         <Avatar name={user.name} image={user.image} />
                         <div className="min-w-0">
                           {/* El enlace cubre toda la fila. */}
-                          <Link href={`/admin/users/${user.id}`} className="font-ui text-[14px] font-medium text-texto after:absolute after:inset-0 group-hover:underline">
+                          <Link href={`/admin/users/${user.id}`} className="font-ui text-[16px] font-medium text-texto after:absolute after:inset-0 group-hover:underline">
                             {user.name}
                           </Link>
-                          <p className="truncate font-ui text-[13px] text-texto/55">{user.email}</p>
+                          <p className="truncate font-ui text-[16px] text-texto/55">{user.email}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-ui text-[13px] text-texto/75">{user.organization ?? "—"}</td>
-                    <td className="px-4 py-3 font-ui text-[13px] text-texto">{user.membershipType?.name ?? "—"}</td>
-                    <td className="px-4 py-3 text-right font-ui text-[14px] tabular-nums text-texto">{formatMoney(user.totalContributed)}</td>
+                    <td className="px-4 py-3 font-ui text-[16px] text-texto/75">{user.organization ?? "—"}</td>
+                    <td className="px-4 py-3 font-ui text-[16px] text-texto">{user.membershipType?.name ?? "—"}</td>
+                    <td className="px-4 py-3 text-right font-ui text-[16px] tabular-nums text-texto">{formatMoney(user.totalContributed)}</td>
                     <td className="px-4 py-3">
                       <UserBadges
                         isAdmin={user.isAdmin}
@@ -105,7 +105,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
                         hasProfile={user.profileId !== null}
                       />
                     </td>
-                    <td className="whitespace-nowrap px-5 py-3 font-ui text-[13px] text-texto/60">{formatTimestamp(user.createdAt)}</td>
+                    <td className="whitespace-nowrap px-5 py-3 font-ui text-[16px] text-texto/60">{formatTimestamp(user.createdAt)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -120,12 +120,12 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
                   <div className="flex items-center gap-3">
                     <Avatar name={user.name} image={user.image} />
                     <div className="min-w-0 flex-1">
-                      <p className="font-ui text-[15px] font-medium text-texto">{user.name}</p>
-                      <p className="truncate font-ui text-[13px] text-texto/55">{user.email}</p>
+                      <p className="font-ui text-[16px] font-medium text-texto">{user.name}</p>
+                      <p className="truncate font-ui text-[16px] text-texto/55">{user.email}</p>
                     </div>
-                    <span className="font-ui text-[14px] tabular-nums text-texto">{formatMoney(user.totalContributed)}</span>
+                    <span className="font-ui text-[16px] tabular-nums text-texto">{formatMoney(user.totalContributed)}</span>
                   </div>
-                  <div className="mt-3 flex flex-wrap items-center gap-2 font-ui text-[12px] text-texto/60">
+                  <div className="mt-3 flex flex-wrap items-center gap-2 font-ui text-[16px] text-texto/60">
                     <span>{user.membershipType?.name ?? "No type"}</span>
                     <UserBadges
                       isAdmin={user.isAdmin}
@@ -141,7 +141,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
           </ul>
 
           {pages > 1 && (
-            <nav aria-label="Pages" className="mt-6 flex items-center justify-between font-ui text-[14px]">
+            <nav aria-label="Pages" className="mt-6 flex items-center justify-between font-ui text-[16px]">
               {page > 1 ? (
                 <Link href={pageHref(page - 1)} className="rounded-full border border-texto/30 px-4 py-1.5 text-texto hover:bg-texto/[0.06]">
                   ← Previous

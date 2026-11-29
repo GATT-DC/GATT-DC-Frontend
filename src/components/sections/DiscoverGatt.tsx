@@ -522,7 +522,7 @@ export default function DiscoverGatt() {
                 <button
                   type="button"
                   onClick={() => setOpenFolder("about")}
-                  className={`absolute bottom-4 right-6 flex items-center gap-1.5 font-ui text-[15px] text-white/90 transition-[color,opacity] duration-300 hover:text-white ${
+                  className={`absolute bottom-4 right-6 flex items-center gap-1.5 font-ui text-[16px] text-white/90 transition-[color,opacity] duration-300 hover:text-white ${
                     aboutDimmed ? "pointer-events-none opacity-0" : ""
                   }`}
                 >

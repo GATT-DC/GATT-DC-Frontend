@@ -22,15 +22,15 @@ export default async function LandingContentPage() {
           <span className="font-script mr-4 text-[1.15em] text-modulo">Landing</span>content
         </h1>
         <div className="flex items-center gap-4">
-          <Link href="/" target="_blank" className="font-ui text-[13px] text-primario hover:underline">
+          <Link href="/" target="_blank" className="font-ui text-[16px] text-primario hover:underline">
             View home page ↗
           </Link>
-          <Link href="/admin/users" className="font-ui text-[13px] text-primario hover:underline">
+          <Link href="/admin/users" className="font-ui text-[16px] text-primario hover:underline">
             ← Manage members
           </Link>
         </div>
       </div>
-      <p className="mb-8 max-w-3xl font-ui text-[14px] text-texto/65">
+      <p className="mb-8 max-w-3xl font-ui text-[16px] text-texto/65">
         What visitors see on the home page. Changes show up there as soon as you save.
       </p>
       <LandingEditor content={content} />

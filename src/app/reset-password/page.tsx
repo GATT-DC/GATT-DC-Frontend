@@ -22,7 +22,7 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
         ) : (
           <div className="space-y-5">
             <FormError>This link is invalid or expired.</FormError>
-            <p className="text-center font-ui text-[14px] text-texto/55">
+            <p className="text-center font-ui text-[16px] text-texto/55">
               <Link href="/forgot-password" className="text-primario underline">
                 Ask for a new link
               </Link>

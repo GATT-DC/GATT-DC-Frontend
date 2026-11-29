@@ -86,7 +86,7 @@ export default function JobsHero() {
               className="relative h-full w-full rounded-[10px] object-cover grayscale"
             />
             {photo.label && (
-              <span className={`absolute whitespace-nowrap rounded-full bg-white px-4 py-1.5 font-serif text-[13px] text-[#141414] shadow-[0_2px_8px_rgba(0,0,0,0.18)] dark:bg-[#3a3a3a] dark:text-white/90 dark:shadow-none ${photo.label.className}`}>
+              <span className={`absolute whitespace-nowrap rounded-full bg-white px-4 py-1.5 font-serif text-[16px] text-[#141414] shadow-[0_2px_8px_rgba(0,0,0,0.18)] dark:bg-[#3a3a3a] dark:text-white/90 dark:shadow-none ${photo.label.className}`}>
                 {photo.label.text}
               </span>
             )}
@@ -96,7 +96,7 @@ export default function JobsHero() {
 
       <div className="relative mx-auto flex max-w-[560px] flex-col items-center text-center">
         <Rings />
-        <p className="relative font-serif text-[15px] text-verde">Welcome</p>
+        <p className="relative font-serif text-[16px] text-verde">Welcome</p>
         <h1 className="relative mt-4 font-heading text-[44px] font-normal leading-[1.05] text-texto sm:text-[56px] lg:text-[64px]">
           Find Your Next
           <br />
@@ -108,7 +108,7 @@ export default function JobsHero() {
         </p>
         <a
           href="#jobs"
-          className="relative mt-10 rounded-full bg-texto px-5 py-2 font-ui text-[14px] text-fondo shadow-sm transition-opacity hover:opacity-85"
+          className="relative mt-10 rounded-full bg-texto px-5 py-2 font-ui text-[16px] text-fondo shadow-sm transition-opacity hover:opacity-85"
         >
           Find your Next Job
         </a>

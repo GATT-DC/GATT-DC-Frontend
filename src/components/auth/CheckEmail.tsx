@@ -18,13 +18,13 @@ export default function CheckEmail({ email }: { email: string }) {
 
   return (
     <div className="animate-[register-in_0.5s_cubic-bezier(0.22,1,0.36,1)_both] space-y-5">
-      <p className="font-ui text-[15px] leading-relaxed text-texto">
+      <p className="font-ui text-[16px] leading-relaxed text-texto">
         We sent a confirmation link to <span className="font-semibold">{email}</span>. Open it to
         activate your account. The link expires in 1 hour.
       </p>
       {status === "sent" && <FormNotice>We sent you a new link.</FormNotice>}
       {status === "error" && <FormError>We couldn&apos;t send the email. Try again in a moment.</FormError>}
-      <p className="font-ui text-[14px] text-texto/55">
+      <p className="font-ui text-[16px] text-texto/55">
         Didn&apos;t get it? Check your spam folder or{" "}
         <button
           type="button"
@@ -36,7 +36,7 @@ export default function CheckEmail({ email }: { email: string }) {
         </button>
         .
       </p>
-      <p className="text-center font-ui text-[14px] text-texto/55">
+      <p className="text-center font-ui text-[16px] text-texto/55">
         Already confirmed?
         <Link href="/login" className="ml-2 text-primario underline">
           Sign In

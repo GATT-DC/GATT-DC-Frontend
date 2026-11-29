@@ -50,7 +50,7 @@ export default function Footer() {
       />
 
       <div className="grid grid-cols-1 items-center gap-6 px-6 pb-8 pt-10 text-center sm:grid-cols-3 sm:px-8 sm:text-left lg:pt-14">
-        <p className="order-3 font-ui text-[12px] text-texto sm:order-none">
+        <p className="order-3 font-ui text-[16px] text-texto sm:order-none">
           © GATT DC 2026 |{" "}
           <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-texto/80">
             Privacy Policy

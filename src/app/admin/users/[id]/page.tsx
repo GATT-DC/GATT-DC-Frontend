@@ -21,7 +21,7 @@ export default async function AdminUserPage({ params }: PageProps<"/admin/users/
     <MemberShell name={name} current="/admin/users" isAdmin>
       <Link
         href="/admin/users"
-        className="mb-5 inline-flex items-center gap-2 rounded-full border border-texto/40 px-4 py-1.5 font-ui text-[13px] text-texto transition-colors hover:bg-texto/[0.06]"
+        className="mb-5 inline-flex items-center gap-2 rounded-full border border-texto/40 px-4 py-1.5 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06]"
       >
         ← All members
       </Link>

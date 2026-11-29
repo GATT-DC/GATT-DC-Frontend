@@ -103,7 +103,7 @@ function LeaveDialog({
         </h2>
         <p
           id="leave-description"
-          className="mt-2 font-serif text-[15px] font-light leading-[1.4] text-texto/80"
+          className="mt-2 font-serif text-[16px] font-light leading-[1.4] text-texto/80"
         >
           Your progress will be lost. If you leave now, you&apos;ll need to fill
           in your information again.
@@ -112,7 +112,7 @@ function LeaveDialog({
           <button
             type="button"
             onClick={onLeave}
-            className="rounded-full px-5 py-2 font-ui text-[15px] text-rojo transition-colors hover:bg-rojo/10"
+            className="rounded-full px-5 py-2 font-ui text-[16px] text-rojo transition-colors hover:bg-rojo/10"
           >
             Leave
           </button>
@@ -120,7 +120,7 @@ function LeaveDialog({
             ref={stayRef}
             type="button"
             onClick={onStay}
-            className="rounded-full bg-primario px-5 py-2 font-ui text-[15px] text-white transition-colors hover:bg-primario-hover"
+            className="rounded-full bg-primario px-5 py-2 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover"
           >
             Stay and continue
           </button>

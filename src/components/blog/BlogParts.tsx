@@ -5,7 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 // que el admin edita se vea igual a lo que se publica.
 
 export const BLOG = {
-  eyebrow: "font-ui text-[15px] text-amarillo text-center sm:text-[17px]",
+  eyebrow: "font-ui text-[16px] text-amarillo text-center sm:text-[17px]",
   title: "text-center font-heading text-[36px] leading-[1.05] text-texto sm:text-[48px] lg:text-[58px]",
   subtitle: "text-center font-heading text-[28px] leading-tight text-texto sm:text-[38px] lg:text-[44px]",
   meta: "font-ui text-[16px] text-amarillo sm:text-[18px]",
@@ -21,15 +21,15 @@ export const BLOG = {
   panelistShade: "pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-white/90 via-white/50 to-transparent",
   panelistText: "absolute inset-x-3 bottom-2.5 sm:inset-x-4 sm:bottom-3.5",
   panelistName: "font-heading text-[17px] leading-tight text-[#141414] sm:text-[22px]",
-  panelistRole: "font-serif text-[13px] text-[#141414]/85 sm:text-[16px]",
+  panelistRole: "font-serif text-[16px] text-[#141414]/85 sm:text-[16px]",
   // Los textos van sobre un bloque liso; la cuadricula se ve entre bloques.
   textPanel: "-mx-3 bg-papel-blog px-3 py-5 sm:-mx-5 sm:px-5",
   byLabel: "font-script text-[22px] leading-tight text-texto sm:text-[24px]",
   // Botones de accion del blog (Edit, New post, Publish): color del modulo.
   button:
-    "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[13px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
   buttonOutline:
-    "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[13px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[16px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50",
 };
 
 // Hoja cuadriculada sobre la que va el blog: borde recto y una fila de
@@ -197,14 +197,14 @@ export function StampCard({
         <div className="flex min-h-[112px] flex-col px-1.5 pb-3 pt-2">
           <div className="flex items-start justify-between gap-2">
             {draft ? (
-              <span className="rounded-full bg-[#141414] px-2.5 py-0.5 font-ui text-[10px] uppercase tracking-wide text-white">Draft</span>
+              <span className="rounded-full bg-[#141414] px-2.5 py-0.5 font-ui text-[16px] uppercase tracking-wide text-white">Draft</span>
             ) : (
               <span />
             )}
             <span className="font-heading text-[18px] leading-none">{String(number).padStart(2, "0")}</span>
           </div>
           <h2 className="font-heading mt-auto pt-3 text-[16px] leading-tight">{title || "Untitled post"}</h2>
-          {subtitle && <p className="mt-1 line-clamp-2 font-ui text-[12px] leading-snug text-[#141414]/70">{subtitle}</p>}
+          {subtitle && <p className="mt-1 line-clamp-2 font-ui text-[16px] leading-snug text-[#141414]/70">{subtitle}</p>}
         </div>
         <div className="relative aspect-square overflow-hidden grayscale transition-[filter] duration-300 group-hover:grayscale-0">{cover}</div>
       </article>

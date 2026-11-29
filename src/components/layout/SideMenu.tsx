@@ -109,7 +109,7 @@ export default function SideMenu({
         </div>
 
         <nav aria-labelledby={titleId} className="mt-8 px-6 sm:px-12">
-          <p id={titleId} className="border-b border-texto/20 pb-2 font-serif text-[15px] text-texto/80">
+          <p id={titleId} className="border-b border-texto/20 pb-2 font-serif text-[16px] text-texto/80">
             Menu
           </p>
           <ul>
@@ -150,15 +150,15 @@ export default function SideMenu({
         </nav>
 
         {/* Contacto, redes y politica de privacidad, al fondo del panel. */}
-        <div className="mt-auto grid grid-cols-2 gap-6 px-6 pb-8 pt-16 font-serif text-[15px] sm:px-8">
+        <div className="mt-auto grid grid-cols-2 gap-6 px-6 pb-8 pt-16 font-serif text-[16px] sm:px-8">
           <div>
-            <p className="font-ui text-[12px] text-texto/60">Contact Info</p>
+            <p className="font-ui text-[16px] text-texto/60">Contact Info</p>
             <p className="mt-1 select-all">{CONTACT_EMAIL}</p>
             {/* Inactivo por ahora: falta definir a donde lleva (formulario,
                 correo...). */}
             <span
               aria-disabled="true"
-              className="mt-6 inline-flex cursor-default items-center gap-1.5 font-ui text-[13px] underline underline-offset-2"
+              className="mt-6 inline-flex cursor-default items-center gap-1.5 font-ui text-[16px] underline underline-offset-2"
             >
               Inquiries
               <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
@@ -167,7 +167,7 @@ export default function SideMenu({
             </span>
           </div>
           <div className="flex flex-col">
-            <p className="font-ui text-[12px] text-texto/60">Socials</p>
+            <p className="font-ui text-[16px] text-texto/60">Socials</p>
             <ul className="mt-1 space-y-1">
               {SOCIAL_LINKS.map((social) => (
                 <li key={social.name}>
@@ -184,7 +184,7 @@ export default function SideMenu({
             {link(
               "/privacy-policy",
               "Privacy Policy",
-              "mt-6 self-end font-ui text-[13px] underline underline-offset-2 hover:text-texto/70",
+              "mt-6 self-end font-ui text-[16px] underline underline-offset-2 hover:text-texto/70",
             )}
           </div>
         </div>

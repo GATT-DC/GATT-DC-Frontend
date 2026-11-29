@@ -37,7 +37,7 @@ function Location({ event }: { event: GattEvent }) {
           </div>
           {event.venueName && <p className="font-heading mt-4 text-[22px] leading-tight text-texto dark:text-morado">{event.venueName}</p>}
           {event.location && <p className={`${EVENT.body} mt-1 whitespace-pre-line`}>{event.location}</p>}
-          <a href={mapsLink(place)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-ui text-[13px] text-primario underline-offset-2 hover:underline">
+          <a href={mapsLink(place)} target="_blank" rel="noopener noreferrer" className="mt-2 inline-block font-ui text-[16px] text-primario underline-offset-2 hover:underline">
             Open in Google Maps →
           </a>
         </>
@@ -50,7 +50,7 @@ function Location({ event }: { event: GattEvent }) {
               href={event.meetingUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-2 rounded-full bg-primario px-4 py-1.5 font-ui text-[13px] text-white hover:bg-primario-hover"
+              className="mt-3 inline-flex items-center gap-2 rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white hover:bg-primario-hover"
             >
               Join the meeting →
             </a>
@@ -118,12 +118,12 @@ export default async function EventPage({ params, searchParams }: PageProps<"/ev
 
       <main className="member-area mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-[6%] xl:py-10">
         {event.status === "draft" && (
-          <p className="mb-4 rounded-[12px] bg-amarillo/15 px-4 py-2 font-ui text-[13px] text-texto">Draft — only admins can see this event.</p>
+          <p className="mb-4 rounded-[12px] bg-amarillo/15 px-4 py-2 font-ui text-[16px] text-texto">Draft — only admins can see this event.</p>
         )}
         {ticket !== undefined && (
           <p
             role="status"
-            className={`mb-5 flex flex-wrap items-center gap-2 rounded-[14px] px-5 py-3 font-ui text-[14px] ${
+            className={`mb-5 flex flex-wrap items-center gap-2 rounded-[14px] px-5 py-3 font-ui text-[16px] ${
               ticket?.status === "registered" ? "bg-verde/15 text-texto" : "bg-rojo/15 text-texto"
             }`}
           >
@@ -195,17 +195,17 @@ export default async function EventPage({ params, searchParams }: PageProps<"/ev
                   Registrations ({attendees.length}
                   {event.capacity !== null && ` of ${event.capacity}`})
                 </h2>
-                <p className="font-ui text-[12px] text-texto/50">Only admins see this list.</p>
+                <p className="font-ui text-[16px] text-texto/50">Only admins see this list.</p>
                 {attendees.length === 0 ? (
-                  <p className="mt-3 font-ui text-[14px] text-texto/60">Nobody has registered yet.</p>
+                  <p className="mt-3 font-ui text-[16px] text-texto/60">Nobody has registered yet.</p>
                 ) : (
                   <ul className="mt-3 divide-y divide-texto/10">
                     {attendees.map((attendee) => (
                       <li key={attendee.userId} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2">
-                        <span className="font-ui text-[14px] text-texto">
+                        <span className="font-ui text-[16px] text-texto">
                           {attendee.name} <span className="text-texto/55">· {attendee.email}</span>
                         </span>
-                        <span className="font-ui text-[12px] text-texto/45">{formatTimestamp(attendee.registeredAt)}</span>
+                        <span className="font-ui text-[16px] text-texto/45">{formatTimestamp(attendee.registeredAt)}</span>
                       </li>
                     ))}
                   </ul>

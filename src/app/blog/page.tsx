@@ -27,7 +27,7 @@ function Featured({ post }: { post: BlogPost }) {
           <div className="flex justify-end">
             <Link
               href={href}
-              className="inline-flex items-center gap-2 rounded-full bg-[#141414] px-4 py-1.5 font-ui text-[13px] text-white transition-opacity hover:opacity-85 dark:bg-white dark:text-[#141414]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#141414] px-4 py-1.5 font-ui text-[16px] text-white transition-opacity hover:opacity-85 dark:bg-white dark:text-[#141414]"
             >
               Read the blog <span aria-hidden="true">→</span>
             </Link>
@@ -94,7 +94,7 @@ export default async function BlogListPage({ searchParams }: PageProps<"/blog">)
   const [featured, ...archive] = published;
 
   const tab = (active: boolean) =>
-    `rounded-full px-4 py-1.5 font-ui text-[13px] transition-colors ${active ? "bg-modulo text-modulo-texto" : "text-texto/70 hover:text-texto"}`;
+    `rounded-full px-4 py-1.5 font-ui text-[16px] transition-colors ${active ? "bg-modulo text-modulo-texto" : "text-texto/70 hover:text-texto"}`;
 
   return (
     <MemberShell name={name} current="/blog" isAdmin={isAdmin}>
@@ -124,7 +124,7 @@ export default async function BlogListPage({ searchParams }: PageProps<"/blog">)
           <Empty>There are no drafts. Posts saved with “Save draft” appear here.</Empty>
         ) : (
           <>
-            <p className="mb-6 font-ui text-[14px] text-texto/60">Only admins can see drafts. Open one to finish and publish it.</p>
+            <p className="mb-6 font-ui text-[16px] text-texto/60">Only admins can see drafts. Open one to finish and publish it.</p>
             <Stamps posts={drafts} />
           </>
         )
