@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InlineScript } from "@/components/layout/InlineScript";
-import { fraunces, pinyon, radioGrotesk } from "@/lib/fonts";
+import { fraunces, inter, pinyon, radioGrotesk } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="dark"
       // El script de abajo puede cambiar data-theme antes de hidratar.
       suppressHydrationWarning
-      className={`${fraunces.variable} ${pinyon.variable} ${radioGrotesk.variable}`}
+      className={`${fraunces.variable} ${inter.variable} ${pinyon.variable} ${radioGrotesk.variable}`}
     >
       <head>
         <InlineScript html={THEME_SCRIPT} />

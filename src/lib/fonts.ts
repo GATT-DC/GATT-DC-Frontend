@@ -1,9 +1,15 @@
-import { Fraunces } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import localFont from "next/font/local";
 
 export const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
+});
+
+// Botones, menus, formularios y textos de interfaz (font-ui).
+export const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
 });
 
 export const pinyon = localFont({
