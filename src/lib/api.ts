@@ -351,3 +351,62 @@ export function updateFundraiser(raised: string, goal: string) {
 export function updateTestimonials(testimonials: TestimonialInput[]) {
   return request<LandingContent>("/admin/landing/testimonials", { method: "PUT", body: JSON.stringify({ testimonials }) });
 }
+
+// ---- Job Board ----
+
+export type JobCategory = "law-compliance" | "business-operations" | "policy-research";
+export type JobWorkplace = "on-site" | "hybrid" | "remote";
+export type JobStatus = "draft" | "published";
+
+// Lo que envia el editor de ofertas. Salarios anuales en USD.
+export type JobInput = {
+  title: string;
+  organization: string;
+  // Ruta relativa en S3 del logo de la organizacion.
+  logoUrl: string | null;
+  category: JobCategory;
+  location: string;
+  workplace: JobWorkplace;
+  salaryMin: number | null;
+  salaryMax: number | null;
+  // Enlace de la oferta (a donde lleva "Apply Now").
+  applyUrl: string;
+  status: JobStatus;
+};
+
+export type Job = JobInput & { id: string; isSaved: boolean; createdAt: string; updatedAt: string };
+
+export type JobCategoryCount = { category: JobCategory; count: number };
+
+export function createJob(job: JobInput) {
+  return request<Job>("/jobs", { method: "POST", body: JSON.stringify(job) });
+}
+
+export function updateJob(id: string, job: JobInput) {
+  return request<Job>(`/jobs/${id}`, { method: "PUT", body: JSON.stringify(job) });
+}
+
+export function deleteJob(id: string) {
+  return request<void>(`/jobs/${id}`, { method: "DELETE" });
+}
+
+export function setJobSaved(id: string, saved: boolean) {
+  return request<void>(`/jobs/${id}/saved`, { method: saved ? "PUT" : "DELETE" });
+}
+
+// Oferta que un miembro comparte con GATT DC ("Share an Opportunity"). No
+// se publica: llega por correo y un admin la revisa.
+export type JobSubmissionInput = {
+  title: string;
+  organization: string;
+  location: string;
+  workplace: JobWorkplace;
+  // Texto libre, p. ej. "$95k - 110k".
+  salary: string | null;
+  applyUrl: string;
+  notes: string | null;
+};
+
+export function submitJobOpening(submission: JobSubmissionInput) {
+  return request<void>("/jobs/submissions", { method: "POST", body: JSON.stringify(submission) });
+}

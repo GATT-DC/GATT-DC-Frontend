@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import type { AdminUserDetail, AdminUserPage, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, LandingContent, MembershipType, Profile } from "@/lib/api";
+import type { AdminUserDetail, AdminUserPage, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, Job, JobCategoryCount, LandingContent, MembershipType, Profile } from "@/lib/api";
 import { BACKEND_URL } from "@/lib/backend";
 
 // Lectura de la sesion desde componentes de servidor: se le pregunta al
@@ -129,4 +129,31 @@ export async function getLandingAdminContent(): Promise<LandingContent> {
   const response = await backendGet("/api/v1/landing");
   if (!response.ok) throw new Error(`Could not load the landing content (${response.status})`);
   return (await response.json()) as LandingContent;
+}
+
+// ---- Job Board ----
+
+// Ofertas del Job Board (category, search, mine=saved, includeDrafts=true
+// para admins, limit). Cada una dice si el miembro la guardo.
+export async function getJobs(filters: Record<string, string> = {}): Promise<Job[]> {
+  const query = new URLSearchParams(filters).toString();
+  const response = await backendGet(`/api/v1/jobs${query ? `?${query}` : ""}`);
+  if (!response.ok) throw new Error(`Could not load the jobs (${response.status})`);
+  return (await response.json()) as Job[];
+}
+
+// Ofertas publicadas por categoria.
+export async function getJobCategories(): Promise<JobCategoryCount[]> {
+  const response = await backendGet("/api/v1/jobs/categories");
+  if (!response.ok) throw new Error(`Could not load the job categories (${response.status})`);
+  return (await response.json()) as JobCategoryCount[];
+}
+
+// Una oferta por id, o null si no existe (o es un borrador y no es admin).
+export async function getJob(id: string): Promise<Job | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const response = await backendGet(`/api/v1/jobs/${id}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Could not load the job (${response.status})`);
+  return (await response.json()) as Job;
 }
