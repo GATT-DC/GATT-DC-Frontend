@@ -29,6 +29,8 @@ function PersonIcon() {
 export default function Navbar({ onMedia }: { onMedia?: boolean }) {
   const [overMedia, setOverMedia] = useState(onMedia ?? true);
   const iconColor = (onMedia ?? overMedia) ? "text-white" : "text-texto";
+  // Solo en la landing (sin onMedia) y ya fuera del Hero.
+  const darkLogo = onMedia === undefined && !overMedia;
   const { data: session } = authClient.useSession();
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
@@ -58,15 +60,26 @@ export default function Navbar({ onMedia }: { onMedia?: boolean }) {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 px-4 py-3 sm:px-10 sm:py-4">
-      <Link href="/" className="pointer-events-auto shrink-0">
+      <Link href="/" className="pointer-events-auto flex h-9 shrink-0 items-center sm:h-16">
         <Image
           src="/images/landing/hero/Logo-gatt.png"
           alt="GATT DC"
           width={213}
           height={64}
           priority
-          className="h-9 w-auto sm:h-16"
+          className={`h-9 w-auto sm:h-16 ${darkLogo ? "dark:hidden" : ""}`}
         />
+        {/* En la landing, al bajar del Hero en modo oscuro: el logo blanco
+            sin fondo, que se ve mejor sobre el fondo negro. */}
+        {darkLogo && (
+          <Image
+            src="/images/landing/hero/Logo-gatt-dark.png"
+            alt="GATT DC"
+            width={3840}
+            height={887}
+            className="hidden h-[25px] w-auto sm:h-[40px] dark:block"
+          />
+        )}
       </Link>
 
       <div className="pointer-events-auto flex items-center gap-0.5 sm:gap-4">
