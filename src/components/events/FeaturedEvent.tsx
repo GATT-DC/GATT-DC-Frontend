@@ -64,7 +64,8 @@ export default function FeaturedEvent({
         </div>
       </div>
 
-      <Link href={`/events/${event.slug}`} className="relative block aspect-[16/9] w-full overflow-hidden" style={{ clipPath: FOLDER_CLIP }}>
+      <Link href={`/events/${event.slug}`} className={`relative block aspect-[16/9] w-full overflow-hidden ${large ? "lg:max-w-[620px] lg:justify-self-end" : ""}`}
+        style={{ clipPath: FOLDER_CLIP }}>
         {photo ? (
           // Foto del bucket de S3: sin optimizar.
           // eslint-disable-next-line @next/next/no-img-element
