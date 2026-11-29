@@ -10,7 +10,7 @@ export default function JobEditorShell({ name, verb, children }: { name: string;
     <div className="min-h-svh bg-fondo">
       <ModuleColor current="/jobs" />
       <MemberHeader name={name} />
-      <main className="mx-auto max-w-[960px] px-4 py-10 sm:px-6 lg:py-14">
+      <main className="member-area mx-auto max-w-[960px] px-4 py-10 sm:px-6 lg:py-14">
         <Link href="/jobs#jobs" className="font-ui text-[13px] text-texto/70 hover:text-texto hover:underline">
           ← Job Board
         </Link>

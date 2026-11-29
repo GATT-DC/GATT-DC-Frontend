@@ -25,7 +25,7 @@ export default function MemberShell({
     <div className="min-h-svh bg-fondo">
       <ModuleColor current={current} />
       <MemberHeader name={name} />
-      <main className="mx-auto grid max-w-[1920px] grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[120px_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-12">
+      <main className="member-area mx-auto grid max-w-[1920px] grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[120px_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-12">
         <div className="lg:pt-24">
           <MemberSidebar current={current} isAdmin={isAdmin} />
         </div>

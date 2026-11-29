@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import type { CSSProperties, ReactNode } from "react";
 
 // Recorrido guiado de un editor: resalta cada parte (marcada con
@@ -103,9 +104,10 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
     cardStyle = { top, left, width };
   }
 
-  return (
+  // El resaltado y la tarjeta van en <body>: asi sus coordenadas (las de
+  // getBoundingClientRect) no se escalan con el zoom del area de miembros.
+  const overlay = (
     <>
-      {start}
       {rect && (
         <div
           aria-hidden="true"
@@ -172,6 +174,13 @@ export default function GuidedTour({ steps, storageKey }: { steps: TourStep[]; s
           </div>
         </div>
       </div>
+    </>
+  );
+
+  return (
+    <>
+      {start}
+      {typeof document === "undefined" ? null : createPortal(overlay, document.body)}
     </>
   );
 }

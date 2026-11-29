@@ -40,7 +40,7 @@ export default async function DonatePage() {
         </div>
       </MemberHeader>
 
-      <main className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <main className="member-area mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <p className="mx-auto max-w-3xl text-center font-serif text-[17px] font-light leading-[1.4] text-texto lg:text-[19px]">
           Donations to GATT DC go toward supporting our mission of providing educational, networking, and career advancement opportunities
           to LGBTQ+ and allied professionals in international trade and development.

@@ -159,3 +159,13 @@ body {
     animation: none !important;
   }
 }
+
+/* Area de miembros (perfil, eventos, blog, Job Board, admin): todo el
+   contenido un poco mas grande en tablet y desktop. Los tamaños estan en px,
+   asi que se escala con zoom (texto, espacios y carpetas por igual). Los
+   modales y el tour guiado van en <body>, fuera de este zoom. */
+@media (min-width: 768px) {
+  .member-area {
+    zoom: 1.1;
+  }
+}

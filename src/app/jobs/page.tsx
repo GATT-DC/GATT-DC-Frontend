@@ -69,7 +69,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
       <ModuleColor current="/jobs" />
       <MemberHeader name={name} />
 
-      <main>
+      <main className="member-area">
         <JobsHero />
 
         <section id="jobs" className="mx-auto max-w-[1280px] scroll-mt-6 px-4 pb-20 sm:px-6 lg:px-8">

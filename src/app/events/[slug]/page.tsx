@@ -116,7 +116,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/ev
         </div>
       </MemberHeader>
 
-      <main className="mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-[6%] xl:py-10">
+      <main className="member-area mx-auto max-w-[1600px] px-4 py-6 sm:px-6 lg:px-[6%] xl:py-10">
         {event.status === "draft" && (
           <p className="mb-4 rounded-[12px] bg-amarillo/15 px-4 py-2 font-ui text-[13px] text-texto">Draft — only admins can see this event.</p>
         )}
