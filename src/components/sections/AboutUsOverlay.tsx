@@ -233,8 +233,8 @@ export default function AboutUsOverlay({
         {
           el: photoClone,
           keyframes: [
-            { transform: `translate(${dx}px, ${dy}px) rotate(-12deg) ${photoScale}`, opacity: 1, easing: "ease-out" },
-            { transform: `translate(${dx}px, ${dy - LIFT_PX * 2}px) rotate(-8deg) ${photoScale}`, opacity: 1, offset: 0.25, easing: FOLDER_EASE },
+            { transform: `translate(${dx}px, ${dy}px) rotate(0deg) ${photoScale}`, opacity: 1, easing: "ease-out" },
+            { transform: `translate(${dx}px, ${dy - LIFT_PX * 2}px) rotate(2deg) ${photoScale}`, opacity: 1, offset: 0.25, easing: FOLDER_EASE },
             { transform: "none", opacity: 1, offset: 0.98 },
             { transform: "none", opacity: 0 },
           ],

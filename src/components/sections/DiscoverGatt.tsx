@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useCallback, useMemo, useRef, useState } from "react";
-import type { FocusEvent, RefObject } from "react";
+import type { FocusEvent, ReactNode, RefObject } from "react";
+import Tape from "@/components/layout/Tape";
 import FolderTab from "@/components/layout/FolderTab";
 import Paperclip from "@/components/layout/Paperclip";
 import PaperTexture, { type FolderTexture } from "@/components/layout/PaperTexture";
@@ -31,9 +32,9 @@ type BackFolder = {
   texture: FolderTexture;
   // Inicio del contenido, que se muestra en la carpeta al resaltarla.
   preview?: string;
-  // Imagen guardada en la carpeta que asoma por su borde superior al
-  // resaltarla.
-  peek?: { src: string; width: number; height: number; className: string };
+  // Lo que hay guardado en la carpeta (fotos, clips...): asoma por su borde
+  // superior al resaltarla. className: posicion, ancho y giro.
+  peek?: { className: string; content: ReactNode };
 };
 
 // About us cuando se resalta otra carpeta: cuerpo y pestaña oscuros como las
@@ -50,18 +51,55 @@ const BACK_FOLDERS: BackFolder[] = [
   {
     id: "community", lead: "Our", accent: "Community", color: "var(--color-rojo)", shade: "var(--color-carpeta-1)", offset: "12px", texture: "community",
     preview: COMMUNITY_PREVIEW,
-    peek: { src: "/images/landing/community/rooftop-friends.png", width: 1470, height: 1216, className: "left-[76%] w-[13%] min-w-[120px] rotate-[4deg]" },
+    peek: {
+      className: "left-[59%] w-[29%] min-w-[230px]",
+      content: (
+        <div className="relative">
+          <div className="w-[56%] -rotate-2 bg-white p-[3%] shadow-lg">
+            <Image src="/images/landing/community/community-award-straight.jpg" alt="" width={900} height={616} sizes="(min-width: 1024px) 16vw, 140px" className="h-auto w-full" />
+          </div>
+          <div className="absolute left-[50%] top-[-14%] w-[46%] rotate-[8deg] bg-white p-[3%] shadow-lg">
+            <Image src="/images/landing/community/holiday-party-straight.jpg" alt="" width={900} height={1162} sizes="(min-width: 1024px) 13vw, 110px" className="aspect-[4/3] h-auto w-full object-cover" />
+          </div>
+          <Paperclip className="absolute -left-1 -top-7 h-16 w-6 -rotate-6" />
+        </div>
+      ),
+    },
   },
-  { id: "board", lead: "The GATT DC", accent: "Board", color: "var(--color-naranja)", shade: "var(--color-carpeta-2)", offset: "10%", texture: "board" },
+  {
+    id: "board", lead: "The GATT DC", accent: "Board", color: "var(--color-naranja)", shade: "var(--color-carpeta-2)", offset: "10%", texture: "board",
+    peek: {
+      className: "left-[44%] w-[7%] min-w-[60px]",
+      content: (
+        <Image src="/images/landing/discover-gatt/binder-clip.png" alt="" width={360} height={328} sizes="(min-width: 1024px) 7vw, 60px" className="h-auto w-full translate-y-[44px] drop-shadow-[0_4px_5px_rgba(0,0,0,0.45)]" />
+      ),
+    },
+  },
   {
     id: "mission", lead: "Our", accent: "Mission", color: "var(--color-verde)", shade: "var(--color-carpeta-3)", offset: "12px", texture: "about-us",
     preview: "To bring together LGBTQ+ professionals and allies in international trade, fostering a community built on meaningful connections, professional development, and the exchange of knowledge.",
-    peek: { src: "our-mission-meeting-tall.jpg", width: 800, height: 987, className: "left-[76%] w-[11%] min-w-[100px] -rotate-[4deg] rounded-md" },
+    peek: {
+      className: "left-[59%] w-[15%] min-w-[150px] rotate-[3deg]",
+      content: (
+        <div className="relative bg-white p-[4%] shadow-lg">
+          <Image src="/images/landing/discover-gatt/our-mission-meeting.jpg" alt="" width={1600} height={1067} sizes="(min-width: 1024px) 15vw, 150px" className="h-auto w-full" />
+          <Tape className="absolute -right-3 top-[28%] h-[44%] w-6 rotate-[4deg]" />
+        </div>
+      ),
+    },
   },
   {
     id: "what-we-do", lead: "What We", accent: "Do", color: "var(--color-amarillo)", shade: "var(--color-carpeta-4)", offset: "14%", texture: "what-we-do",
     preview: "We bring together LGBTQ+ professionals and allies in international trade through conversations, professional connections, and opportunities to learn and grow. Our programs create space to exchange ideas, advance careers, and build lasting relationships across Washington’s trade community.",
-    peek: { src: "whoweare.png", width: 1152, height: 3020, className: "left-[76%] w-[12%] min-w-[110px] rotate-[5deg]" },
+    peek: {
+      className: "left-[36%] w-[10%] min-w-[95px] -rotate-[8deg]",
+      content: (
+        <div className="relative">
+          <Image src="/images/landing/discover-gatt/what-we-do-card.png" alt="" width={1152} height={3020} sizes="(min-width: 1024px) 10vw, 95px" className="h-auto w-full" />
+          <Image src="/images/landing/discover-gatt/clipboard-clip.png" alt="" width={132} height={86} className="absolute -right-[30%] top-[10%] h-auto w-[52%] rotate-90 drop-shadow-[0_3px_3px_rgba(0,0,0,0.3)]" />
+        </div>
+      ),
+    },
   },
 ];
 
@@ -111,6 +149,20 @@ function CardTitle({
       </span>
       {trail && <> {trail}</>}
     </>
+  );
+}
+
+// Hoja de papel dentro de la carpeta, entre su fondo (con la pestaña) y su
+// hoja del frente. Solo asoma en la carpeta resaltada.
+function FolderPaper({ left, right, visible }: { left: string; right: string; visible: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute top-2 h-10 rounded-t-[6px] bg-[var(--color-hoja-carpeta)] shadow-[0_-1px_4px_rgba(0,0,0,0.18)] transition-[opacity,translate] duration-300 ease-out ${
+        visible ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+      }`}
+      style={{ left, right }}
+    />
   );
 }
 
@@ -336,7 +388,7 @@ export default function DiscoverGatt() {
                   clipPath: "inset(-400px -80px 0 -80px)",
                 }}
               >
-                <div className="relative" style={{ paddingLeft: folder.offset }}>
+                <div className="relative z-[1]" style={{ paddingLeft: folder.offset }}>
                   {openable ? (
                     <button
                       ref={tabRefs[openable]}
@@ -364,41 +416,33 @@ export default function DiscoverGatt() {
                   }`}
                   style={{ backgroundColor: lit ? folder.color : folder.shade }}
                 >
+                  {/* Hoja de papel metida en la carpeta: asoma por arriba, detras de la
+                      pestaña y de la hoja del frente. */}
+                  <FolderPaper left={i % 2 ? "4%" : "2%"} right={i % 2 ? "2%" : "5%"} visible={lit} />
                   {/* Imagen guardada en la carpeta: entre el fondo y la hoja del
                       frente; al resaltarla sube y asoma por el borde superior. */}
                   {folder.peek && (
                     <div
                       aria-hidden="true"
-                      className={`absolute -top-24 overflow-hidden shadow-lg transition-[translate,opacity] ${folder.peek.className} ${
+                      className={`absolute -top-24 transition-[translate,opacity] ${folder.peek.className} ${
                         isOpen
-                          ? "translate-y-[120px] opacity-0 ease-in [transition-duration:400ms,150ms]"
+                          ? "translate-y-[240px] opacity-0 ease-in [transition-duration:400ms,150ms]"
                           : lit
                             ? "translate-y-0 duration-500 ease-out"
-                            : "translate-y-[120px] duration-400 ease-in"
+                            : "translate-y-[240px] duration-400 ease-in"
                       }`}
                       // Mientras la carpeta esta abierta (oculta en el stack) la
                       // imagen sigue visible para guardarse con transicion, y se
                       // desvanece rapido: sin la hoja del frente se veria al bajar.
                       style={{ visibility: "visible" }}
                     >
-                      <Image
-                        src={
-                          folder.peek.src.startsWith("/")
-                            ? folder.peek.src
-                            : `/images/landing/discover-gatt/${folder.peek.src}`
-                        }
-                        alt=""
-                        width={folder.peek.width}
-                        height={folder.peek.height}
-                        sizes="(min-width: 1024px) 12vw, 110px"
-                        className="h-auto w-full"
-                      />
+                      {folder.peek.content}
                     </div>
                   )}
                   {/* Hoja del frente: al resaltarla se aclara y deja ver el borde
                       mas oscuro del fondo de la carpeta, como en About us. */}
                   <div
-                    className="absolute inset-x-0 bottom-0 top-3 overflow-hidden transition-colors duration-300"
+                    className="absolute inset-x-0 bottom-0 top-[26px] overflow-hidden transition-colors duration-300"
                     style={{ backgroundColor: lit ? folder.color : folder.shade }}
                   >
                     <div
@@ -443,7 +487,7 @@ export default function DiscoverGatt() {
               opacity: open ? 0 : undefined,
             }}
           >
-            <div className="pl-[1%]">
+            <div className="relative z-[1] pl-[1%]">
               <button
                 ref={openerRef}
                 type="button"
@@ -475,13 +519,16 @@ export default function DiscoverGatt() {
                 clipPath: "inset(-400px -80px 0 -80px)",
               }}
             >
+              {/* Hoja de papel metida en la carpeta: asoma por arriba, detras de la
+                  pestaña y de la hoja del frente. */}
+              <FolderPaper left="3%" right="3%" visible={!aboutDimmed} />
               {/* Foto metida en la carpeta: queda detras de la hoja. */}
               <div
                 ref={photoRef}
-                className={`absolute left-[62%] top-[-120px] w-[17%] min-w-[115px] shadow-lg transition-[opacity,translate,rotate] sm:left-[52%] sm:min-w-[140px] lg:left-[42%] ${
+                className={`absolute left-[58%] top-[-96px] w-[16%] min-w-[130px] bg-white p-[0.7%] shadow-lg transition-[opacity,translate] sm:left-[66%] sm:min-w-[150px] lg:left-[71%] ${
                   photoTucked
-                    ? "translate-y-[150px] -rotate-12 opacity-0 duration-400 ease-in"
-                    : "-rotate-12 opacity-100 duration-600 ease-out"
+                    ? "translate-y-[150px] opacity-0 duration-400 ease-in"
+                    : "opacity-100 duration-600 ease-out"
                 }`}
               >
                 <AboutUsPhoto
@@ -492,7 +539,7 @@ export default function DiscoverGatt() {
 
               <div
                 ref={sheetRef}
-                className="absolute inset-x-0 bottom-0 top-3 z-10 overflow-hidden rounded-b-md"
+                className="absolute inset-x-0 bottom-0 top-[26px] z-10 overflow-hidden rounded-b-md"
                 style={{ background: SHEET_BACKGROUND }}
               >
                 <PaperTexture texture="about-us" />
@@ -547,7 +594,7 @@ export default function DiscoverGatt() {
                   foto se guarda dentro (baja detras de la hoja) para no quedar
                   encima, y al cerrarla vuelve a salir y el clip se engancha. */}
               <Paperclip
-                className={`absolute left-[calc(62%+80px)] top-[-34px] z-20 h-24 w-8 rotate-6 transition-[opacity,translate] sm:left-[calc(52%+100px)] lg:left-[calc(42%+min(12%,180px))] ${
+                className={`absolute left-[calc(58%-12px)] top-[-34px] z-20 h-24 w-8 -rotate-6 transition-[opacity,translate] sm:left-[calc(66%-12px)] lg:left-[calc(71%-12px)] ${
                   photoTucked
                     ? "translate-y-6 opacity-0 duration-200 ease-in"
                     : "opacity-100 delay-350 duration-300 ease-out"
