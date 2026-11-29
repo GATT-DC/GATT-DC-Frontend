@@ -66,9 +66,14 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
       id="member-fundraiser"
       className="relative bg-fondo px-6 py-24 sm:px-10 lg:px-[8%] lg:py-32"
     >
+      {/* En movil el centro del anillo es angosto: el subtitulo va arriba. */}
+      <p className="mb-6 text-center font-serif text-[16px] font-light text-texto sm:hidden">
+        GATT DC Member Fundraiser
+      </p>
+      {/* @container: el titulo se escala con el tamano del anillo (cqw). */}
       <div
         ref={ringRef}
-        className="relative mx-auto aspect-square w-full max-w-[600px] lg:max-w-[820px]"
+        className="@container relative mx-auto aspect-square w-full max-w-[600px] lg:max-w-[820px]"
       >
         <svg
           viewBox={`0 0 ${SIZE} ${SIZE}`}
@@ -149,10 +154,10 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
             filled ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
           }`}
         >
-          <p className="font-serif text-[16px] font-light text-texto sm:text-[18px] lg:text-[20px]">
+          <p className="hidden font-serif text-[16px] font-light text-texto sm:block sm:text-[18px] lg:text-[20px]">
             GATT DC Member Fundraiser
           </p>
-          <h2 className="font-heading mt-3 text-[34px] font-normal leading-none text-texto sm:text-[48px] lg:text-[62px]">
+          <h2 className="font-heading text-[clamp(24px,7.5cqw,62px)] font-normal leading-none text-texto sm:mt-3">
             Shape the Next
             <span className="font-script block text-[1.3em] leading-[1.05]">
               chapter
@@ -160,7 +165,7 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
           </h2>
           <a
             href="/donate"
-            className="mt-5 rounded-full bg-gradient-to-b from-[#bbff00] to-[#4fd400] px-7 py-2.5 font-ui text-[16px] font-medium text-[#102000] transition-[filter] hover:brightness-110 lg:mt-7 lg:px-9 lg:py-3 lg:text-[18px]"
+            className="mt-3 rounded-full bg-gradient-to-b from-[#bbff00] to-[#4fd400] px-5 py-2 font-ui text-[16px] font-medium text-[#102000] transition-[filter] hover:brightness-110 sm:mt-5 sm:px-7 sm:py-2.5 lg:mt-7 lg:px-9 lg:py-3 lg:text-[18px]"
           >
             Donate Now
           </a>
