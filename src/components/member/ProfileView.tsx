@@ -55,7 +55,7 @@ function PencilIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 
 // Foto del miembro: la suya (S3), la de Google o LinkedIn, o sus iniciales.
 // El boton de la camara sube una foto nueva a S3 y la guarda en el perfil.
-function Avatar({ profile, user }: { profile: Profile; user: SessionUser }) {
+function Avatar({ profile, user, onSaved }: { profile: Profile; user: SessionUser; onSaved: (profile: Profile) => void }) {
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -66,7 +66,8 @@ function Avatar({ profile, user }: { profile: Profile; user: SessionUser }) {
     setUploading(true);
     setUploadError(null);
     try {
-      await updateMyPhoto(await uploadImage(file, "profile"));
+      // La foto se ve al instante; refresh actualiza lo demas que la muestre.
+      onSaved(await updateMyPhoto(await uploadImage(file, "profile")));
       router.refresh();
     } catch (err) {
       setUploadError(errorMessage(err));
@@ -561,7 +562,7 @@ export default function ProfileView({
           {/* Foto, nombre y estado del miembro. */}
           <div className="px-5 pb-5 pt-7 sm:px-8">
             <div className="flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
-              <Avatar profile={profile} user={user} />
+              <Avatar profile={profile} user={user} onSaved={setProfile} />
               <div className="min-w-0">
                 <h2 className="font-heading text-[24px] font-normal leading-tight text-texto sm:text-[26px]">
                   {profile.firstName} {profile.lastName}
