@@ -12,6 +12,7 @@ import { CAPITOL_ASPECT } from "@/components/layout/CapitolPhoto";
 import DiscoverCard from "@/components/sections/DiscoverCard";
 import AboutUsOverlay from "@/components/sections/AboutUsOverlay";
 import type { BackFolderOrigin } from "@/components/layout/BackFolderOverlay";
+import type { BoardMember } from "@/lib/api";
 import BoardOverlay from "@/components/sections/BoardOverlay";
 import CommunityOverlay, { COMMUNITY_PREVIEW } from "@/components/sections/CommunityOverlay";
 import MissionOverlay from "@/components/sections/MissionOverlay";
@@ -166,7 +167,8 @@ function FolderPaper({ left, right, visible }: { left: string; right: string; vi
   );
 }
 
-export default function DiscoverGatt() {
+// board: integrantes de The GATT DC Board (los carga la pagina de inicio).
+export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) {
   const [openFolder, setOpenFolder] = useState<
     "about" | "what-we-do" | "board" | "mission" | "community" | null
   >(null);
@@ -708,6 +710,7 @@ export default function DiscoverGatt() {
         aboutDimmed={aboutDimmed}
       />
       <BoardOverlay
+        members={board}
         open={openFolder === "board"}
         onClose={close}
         origin={fromCards ? cardBoardOrigin : boardOrigin}

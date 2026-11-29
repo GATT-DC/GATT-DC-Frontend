@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import type { AdminUserDetail, AdminUserPage, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, Job, JobCategoryCount, LandingContent, MembershipType, Profile } from "@/lib/api";
+import type { AdminUserDetail, AdminUserPage, BoardMember, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, Job, JobCategoryCount, LandingContent, MembershipType, Profile } from "@/lib/api";
 import { BACKEND_URL } from "@/lib/backend";
 
 // Lectura de la sesion desde componentes de servidor: se le pregunta al
@@ -156,4 +156,11 @@ export async function getJob(id: string): Promise<Job | null> {
   if (response.status === 404) return null;
   if (!response.ok) throw new Error(`Could not load the job (${response.status})`);
   return (await response.json()) as Job;
+}
+
+// Todos los integrantes del Board, tambien los ocultos (solo admins).
+export async function getAdminBoardMembers(): Promise<BoardMember[]> {
+  const response = await backendGet("/api/v1/admin/board-members");
+  if (!response.ok) throw new Error(`Could not load the board (${response.status})`);
+  return (await response.json()) as BoardMember[];
 }

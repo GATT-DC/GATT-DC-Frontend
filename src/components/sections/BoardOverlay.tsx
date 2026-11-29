@@ -4,7 +4,8 @@ import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import BoardMemberProfile from "@/components/sections/BoardMemberProfile";
-import { BOARD_PROFILES } from "@/components/sections/board-profiles";
+import { BoardPhoto, FRAME_COLORS } from "@/components/sections/board-ui";
+import type { BoardMember } from "@/lib/api";
 import {
   MEMBER_PHOTO_SIZES,
   flyFrom,
@@ -23,31 +24,8 @@ const IMAGE_DIR = "/images/landing/discover-gatt";
 // Interior oscuro de la carpeta abierta y tapa naranja (segun el mockup).
 const INTERIOR_COLOR = "var(--color-carpeta-interior)";
 const COVER_COLOR = "var(--color-naranja)";
-// Pestañas de las juntas anteriores (aun sin contenido).
+// Pestañas de las juntas anteriores (una por periodo).
 const PAST_BOARD_COLOR = "#f8a47e";
-const PAST_BOARDS = ["2025-2020", "2020-2010", "2010-2000", "2000-1970", "1948-1970"];
-
-type Member = {
-  name: string;
-  role: string;
-  photo: string;
-  frame: string;
-  linkedin: string;
-  // Adorno sobre la tarjeta (chinche o clip), como en el mockup.
-  decoration?: "pin" | "clip";
-};
-
-const BOARD: Member[] = [
-  { name: "Alexa Burr", linkedin: "https://www.linkedin.com/in/alexa-burr/", role: "Chair", photo: "Alexa.png", frame: "var(--color-morado)", decoration: "pin" },
-  { name: "Ryan Migeed", linkedin: "https://www.linkedin.com/in/ryanmigeed/", role: "Director of Financial Affairs", photo: "Ryan.png", frame: "var(--color-rojo)" },
-  { name: "Jordan Strickler", linkedin: "https://www.linkedin.com/in/jordan-s-147092134/", role: "Director of External Relations", photo: "Jordan.png", frame: "var(--color-azul)" },
-  { name: "Santiago Gomez", linkedin: "https://www.linkedin.com/in/santiago1gomez/", role: "Director of Event Planning", photo: "Santiago.png", frame: "var(--color-amarillo)" },
-];
-
-const ADVISORS: Member[] = [
-  { name: "Thomas Abrams", linkedin: "https://www.linkedin.com/in/thomas-abrams/", role: "Senior Advisor", photo: "Thomas.png", frame: "#ffffff" },
-  { name: "Zachary Simmons", linkedin: "https://www.linkedin.com/in/zachary-simmons-69a30753/", role: "Senior Advisor", photo: "ZACHARY.png", frame: "#ffffff" },
-];
 
 // En desktop la junta llena el ancho de la carpeta en 4 columnas (los
 // asesores usan las mismas) y la carpeta se desplaza a lo alto.
@@ -92,12 +70,13 @@ function MemberCard({
   advisor = false,
   onSelect,
 }: {
-  member: Member;
+  member: BoardMember;
   delay: number;
   advisor?: boolean;
   // Abre el perfil del miembro (solo si tiene).
   onSelect?: () => void;
 }) {
+  const frame = FRAME_COLORS[member.frameColor];
   return (
     <li
       data-folder-enter="rise"
@@ -106,7 +85,7 @@ function MemberCard({
     >
       <div
         className="group relative w-full rounded-[16px] p-[5px]"
-        style={{ backgroundColor: member.frame }}
+        style={{ backgroundColor: frame }}
       >
         {/* Toda la foto abre el perfil; el enlace de LinkedIn queda encima. */}
         {onSelect && (
@@ -120,32 +99,28 @@ function MemberCard({
         )}
         <div
           className="relative aspect-[984/1264] overflow-hidden rounded-[11px]"
-          style={{ backgroundColor: member.frame }}
+          style={{ backgroundColor: frame }}
         >
-          <Image
-            src={`${IMAGE_DIR}/${member.photo}`}
-            alt={`Portrait of ${member.name}`}
-            fill
-            sizes={MEMBER_PHOTO_SIZES}
-            className="object-cover"
-          />
+          <BoardPhoto path={member.photoUrl} alt={`Portrait of ${member.name}`} sizes={MEMBER_PHOTO_SIZES} />
         </div>
-        <ArrowBadge color={advisor ? "#111111" : member.frame} />
-        <a
-          href={member.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`LinkedIn de ${member.name}`}
-          className="absolute bottom-2 right-2 z-[2] flex h-7 w-7 items-center justify-center rounded transition-transform hover:scale-110 focus-visible:scale-110"
-        >
-          <Image
-            src={`${IMAGE_DIR}/linkedin.png`}
-            alt=""
-            width={20}
-            height={20}
-            className="h-5 w-5"
-          />
-        </a>
+        {onSelect && <ArrowBadge color={advisor ? "#111111" : frame} />}
+        {member.linkedinUrl && (
+          <a
+            href={member.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${member.name} on LinkedIn`}
+            className="absolute bottom-2 right-2 z-[2] flex h-7 w-7 items-center justify-center rounded transition-transform hover:scale-110 focus-visible:scale-110"
+          >
+            <Image
+              src={`${IMAGE_DIR}/linkedin.png`}
+              alt=""
+              width={20}
+              height={20}
+              className="h-5 w-5"
+            />
+          </a>
+        )}
       </div>
       {member.decoration === "pin" && (
         <Pushpin className="pointer-events-none absolute -left-3 -top-6 z-10 h-10 w-9 -rotate-12 drop-shadow-[0_3px_3px_rgba(0,0,0,0.4)]" />
@@ -163,18 +138,32 @@ function MemberCard({
   );
 }
 
-// Contenido de la carpeta: la junta y los asesores, o el perfil del miembro
-// elegido. Se desmonta al cerrar la carpeta, asi que al volver a abrirla
-// siempre arranca en la junta.
-function BoardContent() {
+// Contenido de la carpeta: la junta y los asesores (o una junta anterior,
+// segun la pestaña elegida), o el perfil del miembro elegido. Se desmonta al
+// cerrar la carpeta, asi que al volver a abrirla siempre arranca en la junta.
+function BoardContent({
+  members,
+  period,
+  onShowCurrent,
+}: {
+  members: BoardMember[];
+  // Junta anterior elegida en las pestañas; null es la actual.
+  period: string | null;
+  onShowCurrent: () => void;
+}) {
   // Miembro abierto y donde estaba la foto de su tarjeta al tocarla.
-  const [selected, setSelected] = useState<{ member: Member; from: DOMRect | null } | null>(null);
+  const [selected, setSelected] = useState<{ member: BoardMember; from: DOMRect | null } | null>(null);
   // Miembro del que se volvio y donde estaba su foto en el perfil: la foto
   // regresa a su tarjeta y la tarjeta recupera el foco.
   const returnTo = useRef<{ name: string; from: DOMRect } | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
   const member = selected?.member;
-  const profile = member ? BOARD_PROFILES[member.name] : undefined;
+  const profile = member?.profile ?? null;
+  const board = period
+    ? members.filter((m) => m.group === "past" && m.period === period)
+    : members.filter((m) => m.group === "board");
+  const advisors = period ? [] : members.filter((m) => m.group === "advisor");
+
 
   // Marco de la foto de una tarjeta (el padre de su boton).
   const cardFrame = (name: string) =>
@@ -200,8 +189,8 @@ function BoardContent() {
     riseIn(others, 120, 25);
   }, [selected]);
 
-  const select = (member: Member) =>
-    BOARD_PROFILES[member.name]
+  const select = (member: BoardMember) =>
+    member.profile
       ? () =>
           setSelected({
             member,
@@ -217,10 +206,7 @@ function BoardContent() {
           The GATT DC Board
         </h2>
         <BoardMemberProfile
-          name={member.name}
-          photo={member.photo}
-          frame={member.frame}
-          linkedin={member.linkedin}
+          member={member}
           profile={profile}
           fromRect={selected?.from ?? null}
           onBack={(photoRect) => {
@@ -245,13 +231,24 @@ function BoardContent() {
               Board
             </span>
           </h2>
-          <p className="font-serif text-[16px] font-light text-texto lg:-mt-1 lg:text-[17px]">2026</p>
+          <p className="font-serif text-[16px] font-light text-texto lg:-mt-1 lg:text-[17px]">
+            {period ?? new Date().getFullYear()}
+          </p>
+          {period && (
+            <button
+              type="button"
+              onClick={onShowCurrent}
+              className="mt-3 font-ui text-[16px] text-texto/70 underline underline-offset-2 hover:text-texto"
+            >
+              ← Current board
+            </button>
+          )}
         </div>
 
         <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 lg:mt-8 lg:grid-cols-4 lg:gap-x-[var(--gap)] lg:gap-y-8">
-          {BOARD.map((member, i) => (
+          {board.map((member, i) => (
             <MemberCard
-              key={member.name}
+              key={member.id}
               member={member}
               delay={80 + i * 60}
               onSelect={select(member)}
@@ -259,6 +256,8 @@ function BoardContent() {
           ))}
         </ul>
 
+        {advisors.length > 0 && (
+          <>
         <hr
           data-folder-enter="rise"
           data-folder-delay={300}
@@ -277,9 +276,9 @@ function BoardContent() {
         </h3>
 
         <ul className="mt-5 grid grid-cols-2 gap-x-5 gap-y-6 lg:mt-6 lg:grid-cols-4 lg:gap-x-[var(--gap)] lg:gap-y-8">
-          {ADVISORS.map((member, i) => (
+          {advisors.map((member, i) => (
             <MemberCard
-              key={member.name}
+              key={member.id}
               member={member}
               delay={380 + i * 60}
               advisor
@@ -287,26 +286,39 @@ function BoardContent() {
             />
           ))}
         </ul>
+          </>
+        )}
       </div>
     </div>
   );
 }
 
 export default function BoardOverlay({
+  members,
   open,
   onClose,
   origin,
   highlighted,
 }: {
+  members: BoardMember[];
   open: boolean;
   onClose: () => void;
   origin: BackFolderOrigin;
   highlighted: boolean;
 }) {
+  // Junta anterior elegida en las pestañas (null: la actual).
+  const [period, setPeriod] = useState<string | null>(null);
+  const periods = [...new Set(members.filter((m) => m.group === "past" && m.period).map((m) => m.period!))];
+  // Al cerrar la carpeta vuelve a la junta actual.
+  const close = () => {
+    setPeriod(null);
+    onClose();
+  };
+
   return (
     <BackFolderOverlay
       open={open}
-      onClose={onClose}
+      onClose={close}
       origin={origin}
       highlighted={highlighted}
       titleId="board-title"
@@ -329,29 +341,34 @@ export default function BoardOverlay({
       }
       scroll
       sideTabs={
-        <div aria-hidden="true">
-          {PAST_BOARDS.map((years, i) => (
-            <span
+        <div>
+          {periods.map((years, i) => (
+            <button
               key={years}
-              className="absolute left-full h-14"
+              type="button"
+              onClick={() => setPeriod(period === years ? null : years)}
+              aria-pressed={period === years}
+              aria-label={`Board ${years}`}
+              className="absolute left-full h-14 transition-transform hover:translate-x-1"
               style={{ top: `calc(3% + 20rem + ${i} * 11.5rem)` }}
             >
               <span
                 className="block origin-top-left"
                 style={{ transform: "rotate(90deg) translateY(-100%)" }}
               >
-                <FolderTab fill={PAST_BOARD_COLOR} size="lg">
+                <FolderTab fill={period === years ? "var(--color-naranja)" : PAST_BOARD_COLOR} size="lg">
                   <span className="font-heading text-[22px] text-white">
                     {years}
                   </span>
                 </FolderTab>
               </span>
-            </span>
+            </button>
           ))}
         </div>
       }
     >
-      <BoardContent />
+      {/* Se vuelve a montar al cambiar de junta (cierra el perfil abierto). */}
+      <BoardContent key={period ?? "current"} members={members} period={period} onShowCurrent={() => setPeriod(null)} />
     </BackFolderOverlay>
   );
 }

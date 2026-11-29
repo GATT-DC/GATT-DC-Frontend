@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useLayoutEffect, useRef } from "react";
 import type { ReactNode } from "react";
-import type { MemberProfile, ProfileLogo } from "@/components/sections/board-profiles";
+import { BoardPhoto, FRAME_COLORS, boardImageUrl, isLightFrame } from "@/components/sections/board-ui";
+import type { BoardMember, BoardProfile } from "@/lib/api";
 import {
   MEMBER_PHOTO_SIZES,
   flyFrom,
@@ -11,22 +11,13 @@ import {
   riseIn,
 } from "@/components/sections/board-transition";
 
-const IMAGE_DIR = "/images/landing/discover-gatt";
-// Marcos claros (amarillo, blanco): la flecha de volver va oscura para leerse.
-const LIGHT_FRAMES = new Set(["var(--color-amarillo)", "#ffffff"]);
-
 // Logo de la organizacion o universidad; sin logo, su inicial en un circulo.
-function Logo({ name, logo }: { name: string; logo?: ProfileLogo }) {
-  if (logo) {
-    return (
-      <Image
-        src={logo.src}
-        alt=""
-        width={logo.width}
-        height={logo.height}
-        className="h-10 w-10 shrink-0 object-contain"
-      />
-    );
+function Logo({ name, path }: { name: string; path: string | null }) {
+  const src = boardImageUrl(path);
+  if (src) {
+    // Logos de /public o de S3: sin optimizar.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={src} alt="" className="h-10 w-10 shrink-0 object-contain" />;
   }
   return (
     <span
@@ -71,19 +62,13 @@ const PARAGRAPH = "font-serif text-[16px] font-light leading-[1.45] text-texto/9
 // Vista de un miembro dentro de The GATT DC Board: foto y datos de contacto a la
 // izquierda, y su perfil por secciones a la derecha.
 export default function BoardMemberProfile({
-  name,
-  photo,
-  frame,
-  linkedin,
+  member,
   profile,
   fromRect,
   onBack,
 }: {
-  name: string;
-  photo: string;
-  frame: string;
-  linkedin: string;
-  profile: MemberProfile;
+  member: BoardMember;
+  profile: BoardProfile;
   // Donde estaba la foto en la tarjeta: desde ahi viaja hasta el perfil.
   fromRect: DOMRect | null;
   // Recibe donde esta la foto en el perfil, para que vuelva a su tarjeta.
@@ -92,6 +77,8 @@ export default function BoardMemberProfile({
   const rootRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
+  const { name, linkedinUrl: linkedin } = member;
+  const frame = FRAME_COLORS[member.frameColor];
   const firstName = name.split(" ")[0];
 
   // Al abrir el perfil (antes de pintarlo): la carpeta vuelve al principio,
@@ -113,7 +100,8 @@ export default function BoardMemberProfile({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const sections: { title: string; content: ReactNode }[] = [
+  const sections: { title: string; content: ReactNode }[] = [];
+  if (profile.background.length > 0) sections.push(
     {
       title: "Professional Background",
       content: (
@@ -125,7 +113,8 @@ export default function BoardMemberProfile({
           ))}
         </div>
       ),
-    },
+    });
+  if (profile.expertise.length > 0) sections.push(
     {
       title: "Areas of Expertise",
       content: (
@@ -141,8 +130,7 @@ export default function BoardMemberProfile({
           ))}
         </ul>
       ),
-    },
-  ];
+    });
   if (profile.education.length > 0) {
     sections.push({
       title: "Education",
@@ -150,7 +138,7 @@ export default function BoardMemberProfile({
         <ul className="space-y-4">
           {profile.education.map((school) => (
             <li key={school.school} className="flex items-start gap-3">
-              <Logo name={school.school} logo={school.logo} />
+              <Logo name={school.school} path={school.logoUrl} />
               <div className={PARAGRAPH}>
                 <p>{school.school}</p>
                 {school.degrees.map((degree) => (
@@ -189,13 +177,7 @@ export default function BoardMemberProfile({
           style={{ backgroundColor: frame }}
         >
           <div className="relative aspect-[984/1264] overflow-hidden rounded-[11px]">
-            <Image
-              src={`${IMAGE_DIR}/${photo}`}
-              alt={`Portrait of ${name}`}
-              fill
-              sizes={MEMBER_PHOTO_SIZES}
-              className="object-cover"
-            />
+            <BoardPhoto path={member.photoUrl} alt={`Portrait of ${name}`} sizes={MEMBER_PHOTO_SIZES} />
           </div>
           <button
             ref={backRef}
@@ -206,7 +188,7 @@ export default function BoardMemberProfile({
             }}
             aria-label="Back to the board"
             className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full shadow-md transition-transform hover:scale-110 focus-visible:scale-110"
-            style={{ backgroundColor: frame, color: LIGHT_FRAMES.has(frame) ? "#111111" : "#ffffff" }}
+            style={{ backgroundColor: frame, color: isLightFrame(member.frameColor) ? "#111111" : "#ffffff" }}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
               <path d="M19 12H5M11 6l-6 6 6 6" />
@@ -227,13 +209,13 @@ export default function BoardMemberProfile({
           {profile.position}
         </p>
         <div className="mt-4 flex items-center gap-3">
-          <Logo name={profile.organization.name} logo={profile.organization.logo} />
+          <Logo name={profile.organizationName} path={profile.organizationLogoUrl} />
           <div>
             <p className="font-serif text-[16px] leading-tight text-texto">
-              {profile.organization.name}
+              {profile.organizationName}
             </p>
             <p className="font-serif text-[16px] font-light text-texto/60">
-              {profile.organization.caption ?? "current role"}
+              {profile.organizationCaption || "current role"}
             </p>
           </div>
         </div>
@@ -242,15 +224,17 @@ export default function BoardMemberProfile({
         <div className="flex items-center justify-between gap-4">
           <p className="font-serif text-[16px] text-texto">Connect with {firstName}</p>
           <div className="flex items-center gap-3 text-texto">
-            <a
-              href={linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${name} on LinkedIn`}
-              className="transition-opacity hover:opacity-80"
-            >
-              <LinkedInIcon />
-            </a>
+            {linkedin && (
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${name} on LinkedIn`}
+                className="transition-opacity hover:opacity-80"
+              >
+                <LinkedInIcon />
+              </a>
+            )}
             {profile.email && (
               <a
                 href={`mailto:${profile.email}`}

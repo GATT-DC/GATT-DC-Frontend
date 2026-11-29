@@ -43,6 +43,12 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
             {result.total} {result.total === 1 ? "account" : "accounts"}
           </p>
           <Link
+            href="/admin/board"
+            className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
+          >
+            Board
+          </Link>
+          <Link
             href="/admin/landing"
             className="inline-flex items-center gap-1.5 rounded-full border border-texto/30 px-4 py-1.5 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
           >

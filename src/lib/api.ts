@@ -447,3 +447,60 @@ export async function uploadImage(file: File, purpose: UploadPurpose): Promise<s
 export function updateMyPhoto(photoUrl: string | null) {
   return request<Profile>("/profiles/me/photo", { method: "PUT", body: JSON.stringify({ photoUrl }) });
 }
+
+// ---- The GATT DC Board ----
+
+export type BoardGroup = "board" | "advisor" | "past";
+export type BoardFrame = "morado" | "rojo" | "azul" | "amarillo" | "naranja" | "verde" | "blanco";
+export type BoardDecoration = "pin" | "clip";
+
+export type BoardEducation = { school: string; degrees: string[]; logoUrl: string | null };
+
+// Perfil que se abre al tocar la tarjeta. Las imagenes son rutas en S3 o en
+// /public (empiezan con "/").
+export type BoardProfile = {
+  title: string;
+  position: string;
+  organizationName: string;
+  organizationCaption: string | null;
+  organizationLogoUrl: string | null;
+  email: string | null;
+  background: string[];
+  expertise: string[];
+  education: BoardEducation[];
+  beyondTheOffice: string | null;
+  moreAbout: string | null;
+};
+
+export type BoardMemberInput = {
+  group: BoardGroup;
+  // Solo juntas anteriores, p. ej. "2020-2025".
+  period: string | null;
+  name: string;
+  role: string;
+  photoUrl: string | null;
+  linkedinUrl: string | null;
+  frameColor: BoardFrame;
+  decoration: BoardDecoration | null;
+  profile: BoardProfile | null;
+  isVisible: boolean;
+};
+
+export type BoardMember = BoardMemberInput & { id: string; sortOrder: number; createdAt: string; updatedAt: string };
+
+export function createBoardMember(member: BoardMemberInput) {
+  return request<BoardMember>("/admin/board-members", { method: "POST", body: JSON.stringify(member) });
+}
+
+export function updateBoardMember(id: string, member: BoardMemberInput) {
+  return request<BoardMember>(`/admin/board-members/${id}`, { method: "PUT", body: JSON.stringify(member) });
+}
+
+export function deleteBoardMember(id: string) {
+  return request<void>(`/admin/board-members/${id}`, { method: "DELETE" });
+}
+
+// Nuevo orden de un grupo (ids de arriba hacia abajo).
+export function reorderBoardMembers(ids: string[]) {
+  return request<BoardMember[]>("/admin/board-members/order", { method: "PUT", body: JSON.stringify({ ids }) });
+}

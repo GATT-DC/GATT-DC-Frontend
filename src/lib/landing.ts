@@ -1,4 +1,4 @@
-import type { LandingContent } from "@/lib/api";
+import type { BoardMember, LandingContent } from "@/lib/api";
 import { BACKEND_URL } from "@/lib/backend";
 
 // Contenido editable de la landing (recaudacion y comentarios). Es publico:
@@ -11,5 +11,16 @@ export async function getLandingContent(): Promise<LandingContent | null> {
     return response.ok ? ((await response.json()) as LandingContent) : null;
   } catch {
     return null;
+  }
+}
+
+// Integrantes visibles de The GATT DC Board (junta, asesores y juntas
+// anteriores). Publico; se refresca cada minuto o cuando un admin guarda.
+export async function getBoardMembers(): Promise<BoardMember[]> {
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/v1/board-members`, { next: { revalidate: 60, tags: ["board"] } });
+    return response.ok ? ((await response.json()) as BoardMember[]) : [];
+  } catch {
+    return [];
   }
 }
