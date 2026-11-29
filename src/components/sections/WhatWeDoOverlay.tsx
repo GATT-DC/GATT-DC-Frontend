@@ -6,9 +6,9 @@ import BackFolderOverlay, {
 } from "@/components/layout/BackFolderOverlay";
 import FolderTab from "@/components/layout/FolderTab";
 
-// Tono de la carpeta abierta segun el mockup (amarillo mas claro que el de la
-// paleta, que se usa en el borde y la pestaña).
-const OPEN_FOLDER_COLOR = "#fce48c";
+// Interior de la carpeta abierta: la hoja de fondo (oscura o color papel
+// segun el tema); el amarillo queda en el marco y la pestaña.
+const OPEN_FOLDER_COLOR = "var(--color-carpeta-interior)";
 // Tapa de la carpeta cerrada (un poco mas intensa que el interior).
 const COVER_COLOR = "#fbd960";
 const NOTEBOOK_HOLES = 9;
@@ -37,7 +37,7 @@ function WhatWeDoLabel({ className = "" }: { className?: string }) {
     <span className={`font-heading ${className}`}>
       What We{" "}
       <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-        do
+        Do
       </span>
     </span>
   );
@@ -64,22 +64,22 @@ export default function WhatWeDoOverlay({
       origin={origin}
       highlighted={highlighted}
       titleId="what-we-do-title"
-      closeLabel="Cerrar What We do"
+      closeLabel="Cerrar What We Do"
       renderLabel={(className) => <WhatWeDoLabel className={className} />}
-      closedTabFill="#2b2b2b"
+      closedTabFill="var(--color-carpeta-4)"
       accent="var(--color-amarillo)"
       texture="what-we-do"
       coverColor={COVER_COLOR}
       interiorColor={OPEN_FOLDER_COLOR}
       coveringTab={
-        <FolderTab fill={aboutDimmed ? "#2e2e2e" : "var(--color-azul)"}>
+        <FolderTab fill={aboutDimmed ? "var(--color-carpeta-atenuada)" : "var(--color-azul)"}>
           <span
             className="font-heading text-[18px] lg:text-[22px]"
             style={{ color: aboutDimmed ? "var(--color-azul)" : "#ffffff" }}
           >
             About{" "}
             <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-              us
+              Us
             </span>
           </span>
         </FolderTab>
@@ -110,11 +110,11 @@ export default function WhatWeDoOverlay({
 
           <h2
             id="what-we-do-title"
-            className="font-heading text-[30px] font-normal leading-none text-primario lg:text-[length:clamp(26px,3.5vh,34px)]"
+            className="font-heading text-[30px] font-normal leading-none text-amarillo lg:text-[length:clamp(26px,3.5vh,34px)]"
           >
             What We{" "}
             <span className="font-script inline-block pr-1 text-[1.3em] leading-normal">
-              do
+              Do
             </span>
           </h2>
           <p className="font-heading text-[16px] text-[#262626] lg:text-[length:clamp(15px,2vh,19px)]">
@@ -148,13 +148,29 @@ export default function WhatWeDoOverlay({
           data-folder-delay="150"
           className="relative mx-auto mt-8 w-[55%] max-w-[260px] lg:absolute lg:right-[3%] lg:top-[8%] lg:mt-0 lg:w-[21%] lg:max-w-[28vh]"
         >
+          {/* Gancho de portapapeles arriba y el logo al final de las fotos. */}
           <Image
-            src="/images/landing/discover-gatt/whoweare.png"
+            src="/images/landing/discover-gatt/clipboard-clip.png"
+            alt=""
+            width={132}
+            height={86}
+            className="absolute -top-[6%] left-1/2 z-10 h-auto w-[44%] -translate-x-1/2 drop-shadow-[0_3px_3px_rgba(0,0,0,0.3)]"
+          />
+          <Image
+            src="/images/landing/discover-gatt/what-we-do-card.png"
             alt="Photos of GATT DC members collaborating at meetings and workshops"
             width={1152}
             height={3020}
             sizes="(min-width: 1024px) 18vw, 55vw"
             className="h-auto w-full"
+          />
+          <Image
+            src="/images/landing/hero/Logo-gatt.png"
+            alt="GATT DC"
+            width={5535}
+            height={1845}
+            sizes="(min-width: 1024px) 12vw, 40vw"
+            className="absolute bottom-[12%] left-1/2 h-auto w-[62%] -translate-x-1/2"
           />
         </div>
       </div>

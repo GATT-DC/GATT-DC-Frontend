@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 import type { RefObject } from "react";
 import CloseIcon from "@/components/layout/CloseIcon";
@@ -9,6 +8,7 @@ import Navbar from "@/components/layout/Navbar";
 import Paperclip from "@/components/layout/Paperclip";
 import PaperTexture from "@/components/layout/PaperTexture";
 import { useFitContent } from "@/components/layout/useFitContent";
+import AboutUsPhoto from "@/components/layout/AboutUsPhoto";
 import CapitolPhoto, { CAPITOL_ASPECT } from "@/components/layout/CapitolPhoto";
 import {
   CARD_CONTENT_AT,
@@ -22,7 +22,8 @@ import {
 
 // Tono de la carpeta abierta segun el mockup (mas oscuro que el azul de la
 // paleta, que se usa en el borde y la pestaña).
-const OPEN_FOLDER_COLOR = "#4472C4";
+// La hoja dentro de la carpeta azul (oscura o color papel segun el tema).
+const OPEN_FOLDER_COLOR = "var(--color-carpeta-interior)";
 
 // Hoja del frente de la carpeta cerrada: opaca para que la foto quede "dentro".
 export const SHEET_BACKGROUND =
@@ -132,7 +133,7 @@ export default function AboutUsOverlay({
             closeTab,
           }),
           { el: text, keyframes: rise, start: CARD_CONTENT_AT, duration: 450 },
-          { el: photo2, keyframes: rise, start: CARD_CONTENT_AT + 80, duration: 400 },
+          { el: photo1, keyframes: rise, start: CARD_CONTENT_AT + 80, duration: 400 },
           {
             el: clip,
             keyframes: [
@@ -162,7 +163,7 @@ export default function AboutUsOverlay({
       // crecer (el panel crece desde su esquina superior izquierda).
       const tabEndX =
         -tx + (tabRect.left - first.left) * (last.width / first.width - 1);
-      const photoLast = photo1.getBoundingClientRect();
+      const photoLast = photo2.getBoundingClientRect();
       placeAt(photoClone, photoLast);
       const photoFirst = photo.getBoundingClientRect();
       const dx =
@@ -244,7 +245,7 @@ export default function AboutUsOverlay({
           easing: "linear",
         },
         {
-          el: photo1,
+          el: photo2,
           keyframes: [{ opacity: 0 }, { opacity: 0, offset: 0.98 }, { opacity: 1 }],
           start: 150,
           duration: 1050,
@@ -263,7 +264,7 @@ export default function AboutUsOverlay({
           duration: 450,
         },
         {
-          el: photo2,
+          el: photo1,
           keyframes: [
             { opacity: 0, transform: "translateY(20px)" },
             { opacity: 1, transform: "none" },
@@ -315,85 +316,86 @@ export default function AboutUsOverlay({
         className="absolute bottom-0 left-0 top-16 w-[calc(100%-3rem)] origin-top-left sm:top-24 lg:top-28 lg:w-[83%]"
       >
         <div className="relative flex h-full">
+          {/* La carpeta azul: asoma como marco alrededor de la hoja. */}
+          <div aria-hidden="true" className="absolute inset-0 bg-azul">
+            <PaperTexture texture="about-us" />
+          </div>
           <div
             ref={panelFillRef}
-            className="relative flex-1 overflow-y-auto [scrollbar-width:none] lg:overflow-hidden [&::-webkit-scrollbar]:hidden"
+            className="relative isolate mb-4 mr-7 mt-4 sm:mr-8 lg:mb-6 lg:mr-11 lg:mt-6 flex-1 overflow-y-auto rounded-r-[22px] shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] lg:overflow-hidden [&::-webkit-scrollbar]:hidden"
             style={{ backgroundColor: OPEN_FOLDER_COLOR }}
           >
             <PaperTexture texture="about-us" />
             <div
               ref={contentRef}
-              className="relative flex flex-col gap-10 px-6 py-12 sm:px-12 lg:flex-row lg:gap-12 lg:py-16 lg:pl-[8%] lg:pr-0"
+              className="relative flex flex-col gap-10 px-6 py-12 sm:px-12 lg:flex-row lg:gap-12 lg:py-16 lg:pl-[8%] lg:pr-[4%]"
             >
               <div ref={textRef} className="lg:max-w-[760px] lg:flex-1">
                 <h2
                   id="about-us-title"
-                  className="font-heading text-[40px] font-normal leading-none text-white lg:text-[48px]"
+                  className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[48px]"
                 >
                   About{" "}
                   <span className="font-script inline-block pr-1 text-[1.3em] leading-normal">
-                    us
+                    Us
                   </span>
                 </h2>
-                <div className="mt-4 space-y-6 font-serif text-[17px] font-light leading-[1.35] text-white lg:text-justify lg:text-[18px]">
+                <div className="mt-4 space-y-6 font-serif text-[17px] font-light leading-[1.35] text-texto lg:text-justify lg:text-[18px]">
                   {PARAGRAPHS.map((paragraph) => (
                     <p key={paragraph.slice(0, 24)}>{paragraph}</p>
                   ))}
                 </div>
               </div>
 
-              <div className="flex gap-2 lg:ml-auto lg:mt-12 lg:w-[26%] lg:shrink-0 lg:flex-col lg:self-start">
-                <div ref={photo1Ref} className="flex-1 lg:flex-none">
+              <div className="flex gap-2 lg:ml-auto lg:mt-12 lg:w-[26%] lg:shrink-0 lg:flex-col lg:gap-5 lg:self-start">
+                <div ref={photo1Ref} className="relative flex-1 lg:flex-none">
                   <CapitolPhoto
                     sizes="(min-width: 1024px) 22vw, 50vw"
-                    className={`${CAPITOL_ASPECT} w-full`}
+                    className={`${CAPITOL_ASPECT} w-full rounded-[12px]`}
                   />
-                </div>
-                <div ref={photo2Ref} className="flex-1 lg:flex-none">
-                  <div className={`relative w-full overflow-hidden ${CAPITOL_ASPECT}`}>
-                    <Image
-                      src="/images/landing/discover-gatt/eventonetworking.png"
-                      alt="GATT DC members laughing and talking at a networking event"
-                      fill
-                      sizes="(min-width: 1024px) 22vw, 50vw"
-                      className="object-cover"
-                    />
+                  {/* Clip que sujeta la foto a la hoja. */}
+                  <div ref={clipRef} className="absolute -right-3 top-[10%] z-10">
+                    <Paperclip className="h-20 w-7 -rotate-6 lg:h-24 lg:w-8" />
                   </div>
+                </div>
+                {/* La foto que asoma de la carpeta cerrada vuela hasta aqui. */}
+                <div ref={photo2Ref} className="flex-1 lg:flex-none">
+                  <AboutUsPhoto
+                    sizes="(min-width: 1024px) 22vw, 50vw"
+                    className={`${CAPITOL_ASPECT} w-full rounded-[12px]`}
+                  />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Borde de la carpeta con la pestaña vertical, que cierra la vista. */}
-          <div className="relative w-5 shrink-0 bg-azul">
-            <PaperTexture texture="about-us" />
+          {/* Borde derecho de la carpeta: la pestaña que cierra la vista y el
+              clip que sujeta la hoja. */}
+          <div className="absolute inset-y-0 right-0 w-7 sm:w-8 lg:w-11">
             <button
               ref={closeRef}
               type="button"
               onClick={requestClose}
-              aria-label="Cerrar About us"
-              className="absolute left-full top-[3%] h-10"
+              aria-label="Cerrar About Us"
+              className="absolute left-full top-[3%] h-14"
             >
               <span
                 className="block origin-top-left"
                 style={{ transform: "rotate(90deg) translateY(-100%)" }}
               >
-                <FolderTab fill="var(--color-azul)">
-                  <span className="flex items-center gap-2.5 text-white">
+                <FolderTab fill="var(--color-azul)" size="lg">
+                  <span className="flex items-center gap-3 text-white">
                     <CloseIcon />
-                    <span className="font-heading text-[20px]">
+                    <span className="font-heading text-[26px]">
                       About{" "}
                       <span className="font-script inline-block text-[1.3em] leading-none">
-                        us
+                        Us
                       </span>
                     </span>
                   </span>
                 </FolderTab>
               </span>
             </button>
-            <div ref={clipRef} className="absolute -left-6 top-[20%] z-10">
-              <Paperclip className="h-24 w-8 -rotate-6" />
-            </div>
           </div>
         </div>
       </div>
@@ -404,9 +406,9 @@ export default function AboutUsOverlay({
         aria-hidden="true"
         className="pointer-events-none fixed shadow-lg"
       >
-        <CapitolPhoto
+        <AboutUsPhoto
           sizes="(min-width: 1024px) 22vw, 50vw"
-          className="h-full w-full"
+          className="h-full w-full rounded-[12px]"
         />
       </div>
 
@@ -436,7 +438,7 @@ export default function AboutUsOverlay({
           <span className="font-heading text-[18px] text-white lg:text-[22px]">
             About{" "}
             <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-              us
+              Us
             </span>
           </span>
         </FolderTab>

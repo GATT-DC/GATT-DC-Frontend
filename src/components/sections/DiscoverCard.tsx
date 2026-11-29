@@ -37,7 +37,7 @@ export default function DiscoverCard({
   title: ReactNode;
   tagline: string;
   photos?: CardPhoto[];
-  // Primera foto propia (About us usa la del Capitolio con su ref).
+  // Primera foto propia (About Us usa su foto con su ref).
   leadPhoto?: ReactNode;
   // Sin onOpen la carpeta aun no tiene contenido y no se abre.
   onOpen?: () => void;

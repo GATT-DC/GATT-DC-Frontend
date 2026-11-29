@@ -21,7 +21,7 @@ import Pushpin from "@/components/layout/Pushpin";
 const IMAGE_DIR = "/images/landing/discover-gatt";
 
 // Interior oscuro de la carpeta abierta y tapa naranja (segun el mockup).
-const INTERIOR_COLOR = "#2d2d2d";
+const INTERIOR_COLOR = "var(--color-carpeta-interior)";
 const COVER_COLOR = "var(--color-naranja)";
 // Pestañas de las juntas anteriores (aun sin contenido).
 const PAST_BOARD_COLOR = "#f8a47e";
@@ -153,10 +153,10 @@ function MemberCard({
       {member.decoration === "clip" && (
         <Paperclip className="pointer-events-none absolute -right-4 -top-5 z-10 h-20 w-7 rotate-[8deg]" />
       )}
-      <p className="font-heading mt-2 text-[14px] uppercase leading-tight text-white lg:mt-2.5 lg:text-[18px]">
+      <p className="font-heading mt-2 text-[14px] uppercase leading-tight text-texto lg:mt-2.5 lg:text-[18px]">
         {member.name}
       </p>
-      <p className="mt-1 w-full px-1 font-serif text-[13px] font-light leading-snug text-white/90 lg:text-[16px] [overflow-wrap:anywhere]">
+      <p className="mt-1 w-full px-1 font-serif text-[13px] font-light leading-snug text-texto/90 lg:text-[16px] [overflow-wrap:anywhere]">
         {member.role}
       </p>
     </li>
@@ -238,14 +238,14 @@ function BoardContent() {
         <div data-folder-enter="rise" className="text-center">
           <h2
             id="board-title"
-            className="font-heading text-[40px] font-normal leading-none text-white lg:text-[length:clamp(52px,5vw,80px)]"
+            className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[length:clamp(52px,5vw,80px)]"
           >
             The GATT DC{" "}
             <span className="font-script inline-block px-1 text-[1.25em] leading-[0.9]">
               Board
             </span>
           </h2>
-          <p className="font-serif text-[15px] font-light text-white lg:-mt-1 lg:text-[17px]">2026</p>
+          <p className="font-serif text-[15px] font-light text-texto lg:-mt-1 lg:text-[17px]">2026</p>
         </div>
 
         <ul className="mt-8 grid grid-cols-2 gap-x-5 gap-y-6 lg:mt-8 lg:grid-cols-4 lg:gap-x-[var(--gap)] lg:gap-y-8">
@@ -262,13 +262,13 @@ function BoardContent() {
         <hr
           data-folder-enter="rise"
           data-folder-delay={300}
-          className="mt-8 border-dashed border-white/25 lg:mt-12"
+          className="mt-8 border-dashed border-texto/25 lg:mt-12"
         />
 
         <h3
           data-folder-enter="rise"
           data-folder-delay={320}
-          className="font-heading mt-6 text-[22px] font-normal text-white lg:mt-10 lg:text-[28px]"
+          className="font-heading mt-6 text-[22px] font-normal text-texto lg:mt-10 lg:text-[28px]"
         >
           Advisors to the{" "}
           <span className="font-script inline-block px-1 text-[1.3em] leading-none">
@@ -312,37 +312,36 @@ export default function BoardOverlay({
       titleId="board-title"
       closeLabel="Cerrar The GATT DC Board"
       renderLabel={(className) => <BoardLabel className={className} />}
-      closedTabFill="#232323"
+      closedTabFill="var(--color-carpeta-2)"
       accent="var(--color-naranja)"
       texture="board"
       coverColor={COVER_COLOR}
       interiorColor={INTERIOR_COLOR}
       coveringTab={
-        <FolderTab fill="#272727">
+        <FolderTab fill="var(--color-carpeta-3)">
           <span className="font-heading text-[18px] text-verde lg:text-[22px]">
             Our{" "}
             <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-              mission
+              Mission
             </span>
           </span>
         </FolderTab>
       }
-      topEdge
       scroll
       sideTabs={
         <div aria-hidden="true">
           {PAST_BOARDS.map((years, i) => (
             <span
               key={years}
-              className="absolute left-full h-10"
-              style={{ top: `calc(3% + 15.5rem + ${i} * 9.5rem)` }}
+              className="absolute left-full h-14"
+              style={{ top: `calc(3% + 20rem + ${i} * 11.5rem)` }}
             >
               <span
                 className="block origin-top-left"
                 style={{ transform: "rotate(90deg) translateY(-100%)" }}
               >
-                <FolderTab fill={PAST_BOARD_COLOR}>
-                  <span className="font-heading text-[17px] text-white">
+                <FolderTab fill={PAST_BOARD_COLOR} size="lg">
+                  <span className="font-heading text-[22px] text-white">
                     {years}
                   </span>
                 </FolderTab>

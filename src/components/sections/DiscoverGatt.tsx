@@ -6,7 +6,8 @@ import type { FocusEvent, RefObject } from "react";
 import FolderTab from "@/components/layout/FolderTab";
 import Paperclip from "@/components/layout/Paperclip";
 import PaperTexture, { type FolderTexture } from "@/components/layout/PaperTexture";
-import CapitolPhoto, { CAPITOL_ASPECT } from "@/components/layout/CapitolPhoto";
+import AboutUsPhoto from "@/components/layout/AboutUsPhoto";
+import { CAPITOL_ASPECT } from "@/components/layout/CapitolPhoto";
 import DiscoverCard from "@/components/sections/DiscoverCard";
 import AboutUsOverlay from "@/components/sections/AboutUsOverlay";
 import type { BackFolderOrigin } from "@/components/layout/BackFolderOverlay";
@@ -47,18 +48,18 @@ const SHEET_TINT = "rgb(200 204 216 / 0.25)";
 // El orden es de atras hacia adelante.
 const BACK_FOLDERS: BackFolder[] = [
   {
-    id: "community", lead: "Our", accent: "community", color: "var(--color-rojo)", shade: "var(--color-carpeta-1)", offset: "12px", texture: "community",
+    id: "community", lead: "Our", accent: "Community", color: "var(--color-rojo)", shade: "var(--color-carpeta-1)", offset: "12px", texture: "community",
     preview: COMMUNITY_PREVIEW,
     peek: { src: "/images/landing/community/rooftop-friends.png", width: 1470, height: 1216, className: "left-[76%] w-[13%] min-w-[120px] rotate-[4deg]" },
   },
   { id: "board", lead: "The GATT DC", accent: "Board", color: "var(--color-naranja)", shade: "var(--color-carpeta-2)", offset: "10%", texture: "board" },
   {
-    id: "mission", lead: "Our", accent: "mission", color: "var(--color-verde)", shade: "var(--color-carpeta-3)", offset: "12px", texture: "about-us",
+    id: "mission", lead: "Our", accent: "Mission", color: "var(--color-verde)", shade: "var(--color-carpeta-3)", offset: "12px", texture: "about-us",
     preview: "To bring together LGBTQ+ professionals and allies in international trade, fostering a community built on meaningful connections, professional development, and the exchange of knowledge.",
-    peek: { src: "ourmission.jpeg", width: 613, height: 756, className: "left-[76%] w-[11%] min-w-[100px] -rotate-[4deg] rounded-md" },
+    peek: { src: "our-mission-meeting-tall.jpg", width: 800, height: 987, className: "left-[76%] w-[11%] min-w-[100px] -rotate-[4deg] rounded-md" },
   },
   {
-    id: "what-we-do", lead: "What We", accent: "do", color: "var(--color-amarillo)", shade: "var(--color-carpeta-4)", offset: "14%", texture: "what-we-do",
+    id: "what-we-do", lead: "What We", accent: "Do", color: "var(--color-amarillo)", shade: "var(--color-carpeta-4)", offset: "14%", texture: "what-we-do",
     preview: "We bring together LGBTQ+ professionals and allies in international trade through conversations, professional connections, and opportunities to learn and grow. Our programs create space to exchange ideas, advance careers, and build lasting relationships across Washington’s trade community.",
     peek: { src: "whoweare.png", width: 1152, height: 3020, className: "left-[76%] w-[12%] min-w-[110px] rotate-[5deg]" },
   },
@@ -456,7 +457,7 @@ export default function DiscoverGatt() {
                 <FolderTab fill={aboutDimmed ? ABOUT_DIMMED : "var(--color-azul)"}>
                   <TabLabel
                     lead="About"
-                    accent="us"
+                    accent="Us"
                     color={aboutDimmed ? "var(--color-azul)" : "#ffffff"}
                   />
                 </FolderTab>
@@ -483,7 +484,7 @@ export default function DiscoverGatt() {
                     : "-rotate-12 opacity-100 duration-600 ease-out"
                 }`}
               >
-                <CapitolPhoto
+                <AboutUsPhoto
                   sizes="(min-width: 1024px) 17vw, (min-width: 640px) 140px, 115px"
                   className={`${CAPITOL_ASPECT} w-full`}
                 />
@@ -560,15 +561,15 @@ export default function DiscoverGatt() {
         <div className="flex flex-col gap-12 px-6 md:hidden">
           <DiscoverCard
             color="var(--color-azul)"
-            label={<TabLabel lead="About" accent="us" color="#ffffff" />}
-            title={<CardTitle lead="About" accent="us" color="var(--color-azul)" />}
+            label={<TabLabel lead="About" accent="Us" color="#ffffff" />}
+            title={<CardTitle lead="About" accent="Us" color="var(--color-azul)" />}
             tagline="Since 1986 in Washington, D.C."
             leadPhoto={
               <div
                 ref={cardAboutPhotoRef}
                 className="absolute left-[6%] top-5 w-[34%] -rotate-12 shadow-md"
               >
-                <CapitolPhoto
+                <AboutUsPhoto
                   sizes="130px"
                   className={`${CAPITOL_ASPECT} w-full rounded-lg`}
                 />
@@ -586,8 +587,8 @@ export default function DiscoverGatt() {
           />
           <DiscoverCard
             color="var(--color-amarillo)"
-            label={<TabLabel lead="What We" accent="do" color="#ffffff" />}
-            title={<CardTitle lead="What We" accent="do" color="var(--color-amarillo)" />}
+            label={<TabLabel lead="What We" accent="Do" color="#ffffff" />}
+            title={<CardTitle lead="What We" accent="Do" color="var(--color-amarillo)" />}
             tagline="Dialogue, connections and career growth"
             photos={[
               { src: "whoweare.png", alt: "" },
@@ -601,12 +602,12 @@ export default function DiscoverGatt() {
           />
           <DiscoverCard
             color="var(--color-verde)"
-            label={<TabLabel lead="Our" accent="mission" color="#ffffff" />}
-            title={<CardTitle lead="Our" accent="mission" color="var(--color-verde)" />}
+            label={<TabLabel lead="Our" accent="Mission" color="#ffffff" />}
+            title={<CardTitle lead="Our" accent="Mission" color="var(--color-verde)" />}
             tagline="Why we bring people together"
             photos={[
               { src: "eventonetworking.png", alt: "" },
-              { src: "ourmission.jpeg", alt: "" },
+              { src: "our-mission-meeting-tall.jpg", alt: "" },
               { src: "whoweare.png", alt: "" },
             ]}
             onOpen={() => openFromCard("mission")}
@@ -631,8 +632,8 @@ export default function DiscoverGatt() {
           />
           <DiscoverCard
             color="var(--color-rojo)"
-            label={<TabLabel lead="Our" accent="community" color="#ffffff" />}
-            title={<CardTitle lead="Our" accent="community" color="var(--color-rojo)" />}
+            label={<TabLabel lead="Our" accent="Community" color="#ffffff" />}
+            title={<CardTitle lead="Our" accent="Community" color="var(--color-rojo)" />}
             tagline="Four decades of connection"
             photos={[
               { src: "/images/landing/community/group-together.jpg", alt: "" },

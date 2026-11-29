@@ -74,7 +74,6 @@ export default function BackFolderOverlay({
   coveringTab,
   texture,
   sideTabs,
-  topEdge = false,
   scroll = false,
   highlighted = false,
   children,
@@ -93,8 +92,6 @@ export default function BackFolderOverlay({
   // Textura de la carpeta (interior, hoja del frente y borde).
   texture: FolderTexture;
   sideTabs?: ReactNode;
-  // Borde superior del color de la carpeta, como el del costado.
-  topEdge?: boolean;
   // En desktop el contenido se desplaza (sin barra visible) en vez de
   // reducirse para caber en el alto.
   scroll?: boolean;
@@ -374,10 +371,41 @@ export default function BackFolderOverlay({
         className="absolute bottom-0 left-0 top-16 w-[calc(100%-3rem)] origin-top-left sm:top-24 lg:top-28 lg:w-[83%]"
       >
         <div className="relative flex h-full">
+          {/* La carpeta: su color asoma como marco alrededor de la hoja y a la
+              derecha lleva las pestañas (la de cerrar y las de Board). */}
+          <div
+            ref={stripRef}
+            className="absolute inset-0"
+            style={{ backgroundColor: accent }}
+          >
+            <PaperTexture texture={texture} />
+            {sideTabs}
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={requestClose}
+              aria-label={closeLabel}
+              className="absolute left-full top-[3%] z-10 h-14"
+            >
+              <span
+                className="block origin-top-left"
+                style={{ transform: "rotate(90deg) translateY(-100%)" }}
+              >
+                <FolderTab fill={accent} size="lg">
+                  <span className="flex items-center gap-3 text-white">
+                    <CloseIcon />
+                    {renderLabel("text-[26px]")}
+                  </span>
+                </FolderTab>
+              </span>
+            </button>
+          </div>
+
+          {/* La hoja dentro de la carpeta: esquinas derechas redondeadas. */}
           <div
             ref={interiorRef}
-            className={`relative isolate flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${scroll ? "" : "lg:overflow-hidden"} ${topEdge ? "border-t-[10px]" : ""}`}
-            style={{ backgroundColor: interiorColor, borderColor: accent }}
+            className={`relative isolate mb-4 mr-7 mt-4 sm:mr-8 lg:mb-6 lg:mr-11 lg:mt-6 flex-1 overflow-y-auto rounded-r-[22px] shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${scroll ? "" : "lg:overflow-hidden"}`}
+            style={{ backgroundColor: interiorColor }}
           >
             <PaperTexture texture={texture} />
             <div ref={contentRef}>{children}</div>
@@ -388,7 +416,7 @@ export default function BackFolderOverlay({
           <div
             ref={coverRef}
             aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 left-0 right-5 top-3 origin-bottom"
+            className="pointer-events-none absolute bottom-0 left-0 right-7 top-3 origin-bottom sm:right-8 lg:right-11"
           >
             <div
               ref={coverFillRef}
@@ -398,34 +426,6 @@ export default function BackFolderOverlay({
             <PaperTexture texture={texture} />
           </div>
 
-          {/* Borde de la carpeta con la pestaña vertical, que cierra la vista. */}
-          <div
-            ref={stripRef}
-            className="relative w-5 shrink-0"
-            style={{ backgroundColor: accent }}
-          >
-            <PaperTexture texture={texture} />
-            {sideTabs}
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={requestClose}
-              aria-label={closeLabel}
-              className="absolute left-full top-[3%] z-10 h-10"
-            >
-              <span
-                className="block origin-top-left"
-                style={{ transform: "rotate(90deg) translateY(-100%)" }}
-              >
-                <FolderTab fill={accent}>
-                  <span className="flex items-center gap-2.5 text-white">
-                    <CloseIcon />
-                    {renderLabel("text-[20px]")}
-                  </span>
-                </FolderTab>
-              </span>
-            </button>
-          </div>
         </div>
       </div>
 

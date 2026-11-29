@@ -31,7 +31,7 @@ function Logo({ name, logo }: { name: string; logo?: ProfileLogo }) {
   return (
     <span
       aria-hidden="true"
-      className="font-heading flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-[18px] text-white"
+      className="font-heading flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-texto/10 text-[18px] text-texto"
     >
       {name.charAt(0)}
     </span>
@@ -58,7 +58,7 @@ function MailIcon() {
 function Section({ number, title, children }: { number: number; title: string; children: ReactNode }) {
   return (
     <section data-profile-enter>
-      <h4 className="font-heading text-[18px] font-normal text-white lg:text-[20px]">
+      <h4 className="font-heading text-[18px] font-normal text-texto lg:text-[20px]">
         {number}. {title}
       </h4>
       <div className="mt-2.5">{children}</div>
@@ -66,7 +66,7 @@ function Section({ number, title, children }: { number: number; title: string; c
   );
 }
 
-const PARAGRAPH = "font-serif text-[15px] font-light leading-[1.45] text-white/90 lg:text-[16px]";
+const PARAGRAPH = "font-serif text-[15px] font-light leading-[1.45] text-texto/90 lg:text-[16px]";
 
 // Vista de un miembro dentro de The GATT DC Board: foto y datos de contacto a la
 // izquierda, y su perfil por secciones a la derecha.
@@ -133,7 +133,7 @@ export default function BoardMemberProfile({
           {profile.expertise.map((area) => (
             <li
               key={area}
-              className="rounded-full border px-4 py-1.5 text-center font-serif text-[14px] font-light text-white lg:text-[15px]"
+              className="rounded-full border px-4 py-1.5 text-center font-serif text-[14px] font-light text-texto lg:text-[15px]"
               style={{ borderColor: `color-mix(in srgb, ${frame} 55%, transparent)` }}
             >
               {area}
@@ -218,30 +218,30 @@ export default function BoardMemberProfile({
         <p className="mt-4 font-serif text-[14px]" style={{ color: frame }}>
           {profile.title}
         </p>
-        <h3 className="font-heading text-[28px] font-normal uppercase leading-none text-white lg:text-[32px]">
+        <h3 className="font-heading text-[28px] font-normal uppercase leading-none text-texto lg:text-[32px]">
           {name}
         </h3>
 
-        <hr className="my-4 border-white/25" />
-        <p className="font-serif text-[15px] font-light leading-snug text-white/90">
+        <hr className="my-4 border-texto/25" />
+        <p className="font-serif text-[15px] font-light leading-snug text-texto/90">
           {profile.position}
         </p>
         <div className="mt-4 flex items-center gap-3">
           <Logo name={profile.organization.name} logo={profile.organization.logo} />
           <div>
-            <p className="font-serif text-[16px] leading-tight text-white">
+            <p className="font-serif text-[16px] leading-tight text-texto">
               {profile.organization.name}
             </p>
-            <p className="font-serif text-[12px] font-light text-white/60">
+            <p className="font-serif text-[12px] font-light text-texto/60">
               {profile.organization.caption ?? "current role"}
             </p>
           </div>
         </div>
 
-        <hr className="my-4 border-white/25" />
+        <hr className="my-4 border-texto/25" />
         <div className="flex items-center justify-between gap-4">
-          <p className="font-serif text-[15px] text-white">Connect with {firstName}</p>
-          <div className="flex items-center gap-3 text-white">
+          <p className="font-serif text-[15px] text-texto">Connect with {firstName}</p>
+          <div className="flex items-center gap-3 text-texto">
             <a
               href={linkedin}
               target="_blank"

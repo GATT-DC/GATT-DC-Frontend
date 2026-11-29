@@ -13,7 +13,7 @@ import Tape from "@/components/layout/Tape";
 const IMAGE_DIR = "/images/landing/community";
 
 // Interior oscuro de la carpeta abierta y tapa roja (segun el mockup).
-const INTERIOR_COLOR = "#2d2d2d";
+const INTERIOR_COLOR = "var(--color-carpeta-interior)";
 const COVER_COLOR = "var(--color-rojo)";
 // Rojo de las etiquetas y de "people together": el tono mas intenso de la
 // paleta, que se lee igual sobre el gris de la carpeta y sobre el papel.
@@ -93,7 +93,7 @@ function CommunityLabel({ className = "" }: { className?: string }) {
     <span className={`font-heading ${className}`}>
       Our{" "}
       <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-        community
+        Community
       </span>
     </span>
   );
@@ -204,15 +204,15 @@ export default function CommunityOverlay({
       origin={origin}
       highlighted={highlighted}
       titleId="community-title"
-      closeLabel="Cerrar Our community"
+      closeLabel="Cerrar Our Community"
       renderLabel={(className) => <CommunityLabel className={className} />}
-      closedTabFill="#1f1f1f"
+      closedTabFill="var(--color-carpeta-1)"
       accent="var(--color-rojo)"
       texture="community"
       coverColor={COVER_COLOR}
       interiorColor={INTERIOR_COLOR}
       coveringTab={
-        <FolderTab fill="#232323">
+        <FolderTab fill="var(--color-carpeta-2)">
           <span className="font-heading text-[18px] text-naranja lg:text-[22px]">
             The GATT DC{" "}
             <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
@@ -221,14 +221,13 @@ export default function CommunityOverlay({
           </span>
         </FolderTab>
       }
-      topEdge
       scroll
     >
       <div className="relative px-5 pb-16 pt-10 sm:px-10 lg:px-[5%] lg:pb-24 lg:pt-14">
         <h2
           id="community-title"
           data-folder-enter="rise"
-          className="font-heading text-center text-[40px] font-normal leading-[0.95] text-white lg:text-[length:clamp(52px,5vw,76px)]"
+          className="font-heading text-center text-[40px] font-normal leading-[0.95] text-texto lg:text-[length:clamp(52px,5vw,76px)]"
         >
           Welcome{" "}
           <span className="font-script inline-block px-1 text-[1.15em] leading-none">
@@ -246,7 +245,7 @@ export default function CommunityOverlay({
         <div
           data-folder-enter="rise"
           data-folder-delay={450}
-          className="mx-auto mt-12 max-w-[760px] space-y-5 font-serif text-[16px] font-light leading-[1.4] text-white lg:mt-16 lg:text-[19px]"
+          className="mx-auto mt-12 max-w-[760px] space-y-5 font-serif text-[16px] font-light leading-[1.4] text-texto lg:mt-16 lg:text-[19px]"
         >
           <p>{COMMUNITY_PREVIEW}</p>
           <p>

@@ -9,19 +9,19 @@ import FolderTab from "@/components/layout/FolderTab";
 
 // Interior gris oscuro de la carpeta abierta (segun el mockup); el borde, la
 // pestaña y la hoja del frente usan el verde de la paleta.
-const INTERIOR_COLOR = "#2d2d2d";
+const INTERIOR_COLOR = "var(--color-carpeta-interior)";
 // Verde oscuro de la pinza que sujeta la ilustracion.
 const CLIP_GREEN = "#1d7a45";
 
 const PARAGRAPH =
-  "mx-auto max-w-[520px] font-serif text-[16px] font-light leading-[1.35] text-white lg:max-w-[560px] lg:text-[18px]";
+  "mx-auto max-w-[520px] font-serif text-[16px] font-light leading-[1.35] text-texto lg:max-w-[560px] lg:text-[18px]";
 
 function MissionLabel({ className = "" }: { className?: string }) {
   return (
     <span className={`font-heading ${className}`}>
       Our{" "}
       <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-        mission
+        Mission
       </span>
     </span>
   );
@@ -45,35 +45,34 @@ export default function MissionOverlay({
       origin={origin}
       highlighted={highlighted}
       titleId="mission-title"
-      closeLabel="Cerrar Our mission"
+      closeLabel="Cerrar Our Mission"
       renderLabel={(className) => <MissionLabel className={className} />}
-      closedTabFill="#272727"
+      closedTabFill="var(--color-carpeta-3)"
       accent="var(--color-verde)"
       texture="about-us"
       coverColor="var(--color-verde)"
       interiorColor={INTERIOR_COLOR}
       coveringTab={
-        <FolderTab fill="#2b2b2b">
+        <FolderTab fill="var(--color-carpeta-4)">
           <span className="font-heading text-[18px] text-amarillo lg:text-[22px]">
             What We{" "}
             <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-              do
+              Do
             </span>
           </span>
         </FolderTab>
       }
-      topEdge
       scroll
     >
       <div className="relative px-6 pb-16 pt-10 sm:px-10 lg:px-[5%] lg:pb-20 lg:pt-14">
         <h2
           id="mission-title"
           data-folder-enter="rise"
-          className="font-heading text-center text-[40px] font-normal leading-none text-white lg:text-[length:clamp(48px,4.5vw,64px)]"
+          className="font-heading text-center text-[40px] font-normal leading-none text-texto lg:text-[length:clamp(48px,4.5vw,64px)]"
         >
           Our{" "}
           <span className="font-script inline-block px-1 text-[1.3em] leading-normal">
-            mission
+            Mission
           </span>
         </h2>
 
@@ -91,12 +90,12 @@ export default function MissionOverlay({
           className="relative mx-auto mt-10 w-[86%] max-w-[620px] sm:w-full lg:mt-12"
         >
           <Image
-            src="/images/landing/discover-gatt/our-mission.jpg"
-            alt="Illustration of LGBTQ+ professionals and allies talking over drinks at a lounge bar"
+            src="/images/landing/discover-gatt/our-mission-meeting.jpg"
+            alt="GATT DC members gathered in a living room listening to a speaker"
             width={1600}
-            height={1065}
+            height={1067}
             sizes="(min-width: 1024px) 620px, 90vw"
-            className="h-auto w-full shadow-[0_6px_16px_rgba(0,0,0,0.35)]"
+            className="h-auto w-full border-[10px] border-white shadow-[0_6px_16px_rgba(0,0,0,0.35)] lg:border-[14px]"
           />
           <BinderClip
             color={CLIP_GREEN}

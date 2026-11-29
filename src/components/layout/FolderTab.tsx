@@ -7,17 +7,21 @@ export default function FolderTab({
   fill,
   children,
   className = "",
+  size = "md",
 }: {
   fill: string;
   children: ReactNode;
   className?: string;
+  // lg: las pestañas de una carpeta abierta (mas altas).
+  size?: "md" | "lg";
 }) {
+  const lg = size === "lg";
   return (
-    <div className={`flex h-10 w-fit ${className}`}>
+    <div className={`flex w-fit ${lg ? "h-14" : "h-10"} ${className}`}>
       <svg
         viewBox="0 0 16 40"
         preserveAspectRatio="none"
-        className="-mr-px h-full w-4 shrink-0"
+        className={`-mr-px h-full shrink-0 ${lg ? "w-5" : "w-4"}`}
         aria-hidden="true"
       >
         <path
@@ -27,7 +31,7 @@ export default function FolderTab({
         />
       </svg>
       <div
-        className="flex items-center whitespace-nowrap px-5 transition-colors duration-300"
+        className={`flex items-center whitespace-nowrap transition-colors duration-300 ${lg ? "px-6" : "px-5"}`}
         style={{ backgroundColor: fill }}
       >
         {children}
@@ -35,7 +39,7 @@ export default function FolderTab({
       <svg
         viewBox="0 0 32 40"
         preserveAspectRatio="none"
-        className="-ml-px h-full w-8 shrink-0"
+        className={`-ml-px h-full shrink-0 ${lg ? "w-11" : "w-8"}`}
         aria-hidden="true"
       >
         <path
