@@ -1,12 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { useId, useState, useRef } from "react";
 import type { FormEvent, ReactNode } from "react";
 import PhoneInput, { type PhoneValue } from "@/components/auth/PhoneInput";
 import PhoneSection from "@/components/auth/PhoneSection";
 import { FormError, FormNotice } from "@/components/auth/ui";
-import { ApiError, updateMyProfile, type Profile, type ProfileUpdate } from "@/lib/api";
+import { ApiError, updateMyProfile, type Profile, type ProfileUpdate, updateMyPhoto, uploadImage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { EMAIL_PATTERN } from "@/lib/password";
 import { formatPhone } from "@/lib/phone";
@@ -54,8 +54,28 @@ function PencilIcon({ className = "h-3.5 w-3.5" }: { className?: string }) {
 }
 
 // Foto del miembro: la suya (S3), la de Google o LinkedIn, o sus iniciales.
-// Subir una foto propia todavia no esta disponible.
+// El boton de la camara sube una foto nueva a S3 y la guarda en el perfil.
 function Avatar({ profile, user }: { profile: Profile; user: SessionUser }) {
+  const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
+  async function changePhoto(file: File | undefined) {
+    if (!file) return;
+    setUploading(true);
+    setUploadError(null);
+    try {
+      await updateMyPhoto(await uploadImage(file, "profile"));
+      router.refresh();
+    } catch (err) {
+      setUploadError(errorMessage(err));
+    } finally {
+      setUploading(false);
+      if (inputRef.current) inputRef.current.value = "";
+    }
+  }
+
   const url = profile.photoUrl && MEDIA_URL ? `${MEDIA_URL}/${profile.photoUrl}` : user.image;
   // Si la foto no carga (p. ej. un enlace de LinkedIn vencido), van las
   // iniciales.
@@ -81,16 +101,32 @@ function Avatar({ profile, user }: { profile: Profile; user: SessionUser }) {
           </span>
         )}
       </div>
-      <span
-        title="Uploading a photo is coming soon"
-        className="absolute bottom-1 right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#1f1f1f] text-white"
+      <input
+        ref={inputRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        className="sr-only"
+        tabIndex={-1}
+        onChange={(e) => changePhoto(e.target.files?.[0])}
+      />
+      <button
+        type="button"
+        onClick={() => inputRef.current?.click()}
+        disabled={uploading}
+        title={uploading ? "Uploading…" : "Change photo"}
+        className="absolute bottom-1 right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[#1f1f1f] text-white transition-opacity hover:opacity-85 disabled:opacity-60"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={`h-4 w-4 ${uploading ? "animate-pulse" : ""}`} aria-hidden="true">
           <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
           <circle cx="12" cy="13" r="3.5" />
         </svg>
-        <span className="sr-only">Uploading a photo is coming soon</span>
-      </span>
+        <span className="sr-only">{uploading ? "Uploading photo" : "Change photo"}</span>
+      </button>
+      {uploadError && (
+        <p role="alert" className="absolute left-0 top-full mt-2 w-56 font-ui text-[16px] text-rojo">
+          {uploadError}
+        </p>
+      )}
     </div>
   );
 }

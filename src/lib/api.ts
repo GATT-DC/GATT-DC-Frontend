@@ -410,3 +410,40 @@ export type JobSubmissionInput = {
 export function submitJobOpening(submission: JobSubmissionInput) {
   return request<void>("/jobs/submissions", { method: "POST", body: JSON.stringify(submission) });
 }
+
+// ---- Subida de imagenes a S3 ----
+
+export type UploadPurpose = "event" | "blog" | "job" | "landing" | "board" | "profile";
+
+const UPLOAD_TYPES = ["image/jpeg", "image/png", "image/webp"];
+export const MAX_UPLOAD_MB = 5;
+
+type PresignedUpload = { url: string; fields: Record<string, string>; path: string };
+
+// Sube una imagen directo al bucket: el backend firma el permiso (tipo y
+// tamaño maximo) y el navegador envia el archivo a S3. Devuelve la ruta que
+// se guarda (p. ej. events/2026/<id>.jpg).
+export async function uploadImage(file: File, purpose: UploadPurpose): Promise<string> {
+  if (!UPLOAD_TYPES.includes(file.type)) throw new ApiError(400, "The image must be a JPG, PNG or WebP file.");
+  if (file.size > MAX_UPLOAD_MB * 1024 * 1024) throw new ApiError(400, `The image must be ${MAX_UPLOAD_MB} MB or smaller.`);
+  const upload = await request<PresignedUpload>("/uploads", {
+    method: "POST",
+    body: JSON.stringify({ purpose, contentType: file.type, size: file.size }),
+  });
+  const form = new FormData();
+  for (const [name, value] of Object.entries(upload.fields)) form.append(name, value);
+  form.append("file", file);
+  let response: Response;
+  try {
+    response = await fetch(upload.url, { method: "POST", body: form });
+  } catch {
+    throw new ApiError(0, "We couldn't upload the image. Check your connection and try again.");
+  }
+  if (!response.ok) throw new ApiError(response.status, "The image couldn't be uploaded. Try another file.");
+  return upload.path;
+}
+
+// Foto del propio perfil (ya subida), o null para quitarla.
+export function updateMyPhoto(photoUrl: string | null) {
+  return request<Profile>("/profiles/me/photo", { method: "PUT", body: JSON.stringify({ photoUrl }) });
+}

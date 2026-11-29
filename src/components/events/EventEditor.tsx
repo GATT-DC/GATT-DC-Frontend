@@ -14,6 +14,7 @@ import { EVENT, EventMap, HeroBackground, eventImage } from "@/components/events
 import { ApiError, createEvent, deleteEvent, updateEvent, type EventInput, type EventStatus, type GattEvent } from "@/lib/api";
 import { dcToIso, eventDate, eventHours, isoToDc } from "@/lib/event-time";
 import { CONTACT_EMAIL } from "@/lib/site";
+import UploadButton from "@/components/editor/UploadButton";
 
 const FIELD =
   "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
@@ -205,8 +206,17 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
         </div>
         {imageOpen && (
           <div className="absolute inset-x-3 top-14 z-10 rounded-[10px] bg-[#141414]/90 p-3 text-white sm:left-auto sm:w-96">
+            <UploadButton
+              purpose="event"
+              onDark
+              className="mb-3"
+              onUploaded={(imageUrl) => {
+                set({ imageUrl });
+                setImageOpen(false);
+              }}
+            />
             <label className="block font-ui text-[16px] uppercase tracking-wide text-white/70">
-              Header photo: path in media storage
+              Or header photo: path in media storage
               <input
                 autoFocus
                 value={form.imageUrl}
@@ -248,8 +258,9 @@ export default function EventEditor({ event }: { event?: GattEvent }) {
             className={FIELD}
           />
         </label>
+        <UploadButton purpose="event" onUploaded={(imageUrl) => set({ imageUrl })} />
         <p className="font-ui text-[16px] text-texto/50 sm:max-w-xs">
-          Path in media storage (S3). It&apos;s used in the header, the event cards and the home page. Without one, a placeholder is shown.
+          Upload it or paste its path in media storage (S3). It&apos;s used in the header, the event cards and the home page. Without one, a placeholder is shown.
         </p>
       </div>
 

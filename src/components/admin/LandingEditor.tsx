@@ -8,6 +8,7 @@ import { ApiError, getContributionsTotal, updateFundraiser, updateTestimonials }
 import type { LandingContent, TestimonialInput } from "@/lib/api";
 import { formatMoney } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
+import UploadButton from "@/components/editor/UploadButton";
 
 const MAX_TESTIMONIALS = 3;
 const LABEL = "mb-1.5 block font-ui text-[16px] uppercase tracking-[0.1em] text-texto/60";
@@ -294,6 +295,7 @@ function TestimonialsForm({ initial }: { initial: LandingContent["testimonials"]
                     maxLength={500}
                     className={FIELD}
                   />
+                  <UploadButton purpose="landing" label="Upload photo" className="mt-2" onUploaded={(photoUrl) => update(index, { photoUrl })} />
                 </label>
                 <span
                   aria-hidden="true"

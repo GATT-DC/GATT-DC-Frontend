@@ -9,6 +9,7 @@ import { cleanPath } from "@/components/editor/InlineEdit";
 import { JOB_CATEGORIES, JobRow, WORKPLACES } from "@/components/jobs/JobParts";
 import { useConfirm } from "@/components/ui/ConfirmDialog";
 import { ApiError, createJob, deleteJob, updateJob, type Job, type JobCategory, type JobInput, type JobStatus, type JobWorkplace } from "@/lib/api";
+import UploadButton from "@/components/editor/UploadButton";
 
 const FIELD =
   "mt-1 w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-modulo";
@@ -195,9 +196,10 @@ export default function JobEditor({ job }: { job?: Job }) {
           </Field>
         </div>
         <div className="sm:col-span-2">
-          <Field label="Logo (optional)" hint="Path in media storage (S3). Without one, the organization's initials are shown.">
+          <Field label="Logo (optional)" hint="Upload it or paste its path in media storage (S3). Without one, the organization's initials are shown.">
             <input value={form.logoUrl} onChange={(e) => set({ logoUrl: e.target.value })} maxLength={1000} placeholder="jobs/acme/logo.png" className={FIELD} />
           </Field>
+          <UploadButton purpose="job" label="Upload logo" className="mt-2" onUploaded={(logoUrl) => set({ logoUrl })} />
         </div>
       </div>
 

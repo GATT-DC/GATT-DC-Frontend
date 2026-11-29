@@ -4,6 +4,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import BlogImage from "@/components/blog/BlogImage";
 import ScriptText from "@/components/blog/ScriptText";
+import UploadButton from "@/components/editor/UploadButton";
+import type { UploadPurpose } from "@/lib/api";
 
 // Piezas para editar "en su lugar" (sobre el mismo diseño que se publica):
 // las usan los editores de blogs y de eventos.
@@ -143,10 +145,13 @@ export function ImageSlot({
   onLight = false,
   startOpen = false,
   compact = false,
+  purpose = "blog",
   tools,
   children,
 }: {
   path: string;
+  // Carpeta del bucket donde se sube la imagen.
+  purpose?: UploadPurpose;
   onChange: (path: string) => void;
   label: string;
   className: string;
@@ -177,8 +182,18 @@ export function ImageSlot({
       </div>
       {open && (
         <div className={`absolute rounded-[10px] bg-[#141414]/90 text-white shadow-lg ${compact ? "inset-x-1 bottom-1 p-2" : "inset-x-2 bottom-2 p-2.5"}`}>
+          <UploadButton
+            purpose={purpose}
+            onDark
+            label={compact ? "Upload" : "Upload image"}
+            className="mb-3"
+            onUploaded={(uploaded) => {
+              onChange(uploaded);
+              setOpen(false);
+            }}
+          />
           <label className="block font-ui text-[16px] uppercase tracking-wide text-white/70">
-            {compact ? "Image path" : `${label}: path in media storage`}
+            {compact ? "Or image path" : `Or ${label.toLowerCase()}: path in media storage`}
             <input
               autoFocus
               value={path}
