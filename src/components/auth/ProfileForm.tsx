@@ -105,13 +105,13 @@ export default function ProfileForm({
         >
           {(id) => <PhoneInput id={id} onChange={setPhone} />}
         </Field>
-        <Field label="GATT Member Since" hint="If you're new to GATT, use today's date.">
+        <Field label="GATT DC Member Since" hint="If you're new to GATT DC, use today's date.">
           {(id) => (
             <DatePicker
               id={id}
               value={values.memberSince}
               onChange={(memberSince) => setValues((v) => ({ ...v, memberSince }))}
-              placeholder="Select the date you joined GATT"
+              placeholder="Select the date you joined GATT DC"
               className={INPUT_CLASS}
             />
           )}
@@ -123,10 +123,10 @@ export default function ProfileForm({
           I have read and agree to the Terms and Services
         </Checkbox>
         <Checkbox checked={news} onChange={setNews}>
-          Send news, events, and blogs from GATT
+          Send news, events, and blogs from GATT DC
         </Checkbox>
         <Checkbox checked={visible} onChange={setVisible}>
-          Do you agree to make your profile visible to other GATT members in our Networking section
+          Do you agree to make your profile visible to other GATT DC members in our Networking section
         </Checkbox>
       </div>
 

@@ -15,7 +15,7 @@ const FAN = [
   "left-[61%] rotate-[7deg]",
 ];
 
-// Carpeta de Discover gatt en celular: en vez del stack, cada carpeta es una
+// Carpeta de Discover GATT DC en celular: en vez del stack, cada carpeta es una
 // tarjeta con su pestaña, fotos que asoman del cuerpo y un bolsillo de vidrio
 // esmerilado al frente. Al tocarla se abre la misma vista de carpeta del
 // desktop, animada desde la tarjeta (de ahi los refs).

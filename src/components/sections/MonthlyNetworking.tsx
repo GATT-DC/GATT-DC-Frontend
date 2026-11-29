@@ -67,7 +67,7 @@ function Fallback() {
         </h2>
         <p className="mt-6 pl-1 font-ui text-[14px] uppercase tracking-[0.12em] text-verde lg:mt-8">Washington D.C.</p>
         <p className="mt-6 max-w-[480px] font-serif text-[17px] font-light leading-[1.3] text-texto lg:mt-8 lg:text-[19px]">
-          Join GATT this September for an evening of networking, conversation, and connection with professionals across the international
+          Join GATT DC this September for an evening of networking, conversation, and connection with professionals across the international
           trade community.
         </p>
         <div className="mt-10 flex items-start">
@@ -90,7 +90,7 @@ function Fallback() {
         {mainImage ? (
           <Image
             src={mainImage}
-            alt="Members laughing and talking at a GATT networking mixer"
+            alt="Members laughing and talking at a GATT DC networking mixer"
             fill
             sizes="(min-width: 1024px) 41vw, 100vw"
             className="object-contain"

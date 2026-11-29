@@ -68,7 +68,7 @@ function Section({ number, title, children }: { number: number; title: string; c
 
 const PARAGRAPH = "font-serif text-[15px] font-light leading-[1.45] text-white/90 lg:text-[16px]";
 
-// Vista de un miembro dentro de The gatt Board: foto y datos de contacto a la
+// Vista de un miembro dentro de The GATT DC Board: foto y datos de contacto a la
 // izquierda, y su perfil por secciones a la derecha.
 export default function BoardMemberProfile({
   name,

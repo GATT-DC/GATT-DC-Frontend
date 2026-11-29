@@ -60,12 +60,12 @@ type CollagePhoto = {
 const PHOTOS: CollagePhoto[] = [
   {
     src: "holiday-party.png", width: 1313, height: 1565,
-    alt: "GATT members talking around a buffet table at a holiday party",
+    alt: "GATT DC members talking around a buffet table at a holiday party",
     left: "0%", top: "6%", size: "23%", z: 1, decoration: "tape",
   },
   {
     src: "panel-discussion.png", width: 1380, height: 1089,
-    alt: "Two GATT members next to a screen with the agenda of a trade policy panel",
+    alt: "Two GATT DC members next to a screen with the agenda of a trade policy panel",
     left: "19.5%", top: "22%", size: "29%", z: 2,
     label: { text: "Panels & Discussions", left: "2%", top: "80%" },
   },
@@ -77,7 +77,7 @@ const PHOTOS: CollagePhoto[] = [
   },
   {
     src: "community-award.png", width: 1397, height: 981,
-    alt: "Four members smiling together, one holding a GATT award",
+    alt: "Four members smiling together, one holding a GATT DC award",
     left: "52.5%", top: "35%", size: "29%", z: 3,
     label: { text: "Community Experiences", left: "64%", top: "81%" },
   },
@@ -214,11 +214,10 @@ export default function CommunityOverlay({
       coveringTab={
         <FolderTab fill="#232323">
           <span className="font-heading text-[18px] text-naranja lg:text-[22px]">
-            The{" "}
+            The GATT DC{" "}
             <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-              gatt
-            </span>{" "}
-            Board
+              Board
+            </span>
           </span>
         </FolderTab>
       }
@@ -313,7 +312,7 @@ export default function CommunityOverlay({
             <div className="overflow-hidden rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.25)]">
               <Image
                 src={`${IMAGE_DIR}/group-together.jpg`}
-                alt="Six GATT members smiling together on a rooftop overlooking Washington, D.C."
+                alt="Six GATT DC members smiling together on a rooftop overlooking Washington, D.C."
                 width={1808}
                 height={1062}
                 sizes="(min-width: 1024px) 540px, 80vw"

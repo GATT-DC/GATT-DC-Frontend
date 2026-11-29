@@ -150,7 +150,7 @@ export default function WhatWeDoOverlay({
         >
           <Image
             src="/images/landing/discover-gatt/whoweare.png"
-            alt="Photos of GATT members collaborating at meetings and workshops"
+            alt="Photos of GATT DC members collaborating at meetings and workshops"
             width={1152}
             height={3020}
             sizes="(min-width: 1024px) 18vw, 55vw"

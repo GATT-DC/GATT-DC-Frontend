@@ -538,7 +538,7 @@ export default function ProfileView({
                     <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-current" />
                     Active member since {memberSince}
                   </Badge>
-                  {profile.isBoardMember && <Badge tone="purple">★ Gatt Board Member</Badge>}
+                  {profile.isBoardMember && <Badge tone="purple">★ GATT DC Board Member</Badge>}
                 </div>
               </div>
             </div>

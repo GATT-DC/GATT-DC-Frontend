@@ -353,7 +353,7 @@ export default function AboutUsOverlay({
                   <div className={`relative w-full overflow-hidden ${CAPITOL_ASPECT}`}>
                     <Image
                       src="/images/landing/discover-gatt/eventonetworking.png"
-                      alt="GATT members laughing and talking at a networking event"
+                      alt="GATT DC members laughing and talking at a networking event"
                       fill
                       sizes="(min-width: 1024px) 22vw, 50vw"
                       className="object-cover"

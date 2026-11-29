@@ -51,7 +51,7 @@ const BACK_FOLDERS: BackFolder[] = [
     preview: COMMUNITY_PREVIEW,
     peek: { src: "/images/landing/community/rooftop-friends.png", width: 1470, height: 1216, className: "left-[76%] w-[13%] min-w-[120px] rotate-[4deg]" },
   },
-  { id: "board", lead: "The", accent: "gatt", trail: "Board", color: "var(--color-naranja)", shade: "var(--color-carpeta-2)", offset: "10%", texture: "board" },
+  { id: "board", lead: "The GATT DC", accent: "Board", color: "var(--color-naranja)", shade: "var(--color-carpeta-2)", offset: "10%", texture: "board" },
   {
     id: "mission", lead: "Our", accent: "mission", color: "var(--color-verde)", shade: "var(--color-carpeta-3)", offset: "12px", texture: "about-us",
     preview: "To bring together LGBTQ+ professionals and allies in international trade, fostering a community built on meaningful connections, professional development, and the exchange of knowledge.",
@@ -283,12 +283,12 @@ export default function DiscoverGatt() {
       <div className="flex flex-col gap-10 lg:flex-row lg:items-end">
         <h2 className="font-heading px-6 text-[48px] font-normal leading-none text-texto lg:flex lg:shrink-0 lg:justify-center lg:pl-10 lg:pr-2 lg:text-[72px]">
           <span className="lg:rotate-180 lg:[writing-mode:vertical-rl]">
-            Discover{" "}
             {/* En vertical el interlineado se vuelve ancho: en lg se ajusta
                 para que no separe el titulo de las carpetas. */}
             <span className="font-script inline-block px-1 text-[1.3em] leading-normal lg:leading-none">
-              gatt
-            </span>
+              Discover
+            </span>{" "}
+            <span className="whitespace-nowrap">GATT DC</span>
           </span>
         </h2>
 
@@ -616,8 +616,8 @@ export default function DiscoverGatt() {
           />
           <DiscoverCard
             color="var(--color-naranja)"
-            label={<TabLabel lead="The" accent="gatt" trail="Board" color="#ffffff" />}
-            title={<CardTitle lead="The" accent="gatt" trail="Board" color="var(--color-naranja)" />}
+            label={<TabLabel lead="The GATT DC" accent="Board" color="#ffffff" />}
+            title={<CardTitle lead="The GATT DC" accent="Board" color="var(--color-naranja)" />}
             tagline="Meet the 2026 board"
             photos={[
               { src: "Alexa.png", alt: "" },

@@ -202,7 +202,7 @@ export default function RegisterForm({
 
   return (
     <AuthCard
-      title="Be part of GATT"
+      title="Be part of GATT DC"
       intro={INTRO}
       before={step === "profile" && <GoBackButton onClick={() => setStep("account")} />}
     >

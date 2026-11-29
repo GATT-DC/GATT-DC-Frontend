@@ -30,7 +30,7 @@ export default function History() {
         <StaggerText
           active={visible}
           lines={[
-            "Our history is a story of courage, community, and connection shaping GATT from a discreet gathering into a lasting home for LGBTQ+ professionals in international trade.",
+            "Our history is a story of courage, community, and connection shaping GATT DC from a discreet gathering into a lasting home for LGBTQ+ professionals in international trade.",
           ]}
         />
       </p>

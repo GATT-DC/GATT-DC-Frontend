@@ -20,7 +20,7 @@ export default async function CompleteProfilePage() {
     <AuthPage>
       <AuthCard
         title="Complete your profile"
-        intro={`Welcome, ${user.name}. Tell us a bit about yourself to finish setting up your GATT account.`}
+        intro={`Welcome, ${user.name}. Tell us a bit about yourself to finish setting up your GATT DC account.`}
       >
         <CompleteProfileForm name={user.name} />
       </AuthCard>

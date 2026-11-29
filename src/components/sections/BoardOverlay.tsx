@@ -56,11 +56,10 @@ const CARD_GAP = "clamp(1rem, 2.2vw, 2.5rem)";
 function BoardLabel({ className = "" }: { className?: string }) {
   return (
     <span className={`font-heading ${className}`}>
-      The{" "}
+      The GATT DC{" "}
       <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">
-        gatt
-      </span>{" "}
-      Board
+        Board
+      </span>
     </span>
   );
 }
@@ -215,7 +214,7 @@ function BoardContent() {
       <div className="relative px-6 py-10 sm:px-10 lg:px-[5%] lg:pb-16 lg:pt-14">
         {/* El titulo de la carpeta sigue nombrando el dialogo. */}
         <h2 id="board-title" className="sr-only">
-          The gatt Board
+          The GATT DC Board
         </h2>
         <BoardMemberProfile
           name={member.name}
@@ -241,11 +240,10 @@ function BoardContent() {
             id="board-title"
             className="font-heading text-[40px] font-normal leading-none text-white lg:text-[length:clamp(52px,5vw,80px)]"
           >
-            The{" "}
+            The GATT DC{" "}
             <span className="font-script inline-block px-1 text-[1.25em] leading-[0.9]">
-              Gatt
-            </span>{" "}
-            Board
+              Board
+            </span>
           </h2>
           <p className="font-serif text-[15px] font-light text-white lg:-mt-1 lg:text-[17px]">2026</p>
         </div>
@@ -312,7 +310,7 @@ export default function BoardOverlay({
       origin={origin}
       highlighted={highlighted}
       titleId="board-title"
-      closeLabel="Cerrar The gatt Board"
+      closeLabel="Cerrar The GATT DC Board"
       renderLabel={(className) => <BoardLabel className={className} />}
       closedTabFill="#232323"
       accent="var(--color-naranja)"

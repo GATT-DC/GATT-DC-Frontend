@@ -36,7 +36,7 @@ export default function PhoneLoginForm({ next }: { next: string }) {
     setStep("code");
     // Mismo mensaje tenga o no cuenta ese numero, para no revelarlo.
     setNotice(
-      `If ${formatPhone(phoneNumber)} is linked to a GATT account, we sent it a ${CODE_LENGTH}-digit code. It expires in 5 minutes.`,
+      `If ${formatPhone(phoneNumber)} is linked to a GATT DC account, we sent it a ${CODE_LENGTH}-digit code. It expires in 5 minutes.`,
     );
   }
 

@@ -368,7 +368,7 @@ function Access({ user, isSelf, onChange }: { user: Detail; isSelf: boolean; onC
     },
     {
       label: "Board member",
-      help: user.profile ? "Shows the “Gatt Board Member” badge." : "Available once the user completes their profile.",
+      help: user.profile ? "Shows the “GATT DC Board Member” badge." : "Available once the user completes their profile.",
       checked: user.profile?.isBoardMember ?? false,
       disabled: !user.profile,
       onToggle: () => toggle({ isBoardMember: !user.profile?.isBoardMember }),

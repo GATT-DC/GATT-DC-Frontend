@@ -5,8 +5,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 
-// Carpetas de Discover gatt: todas viven en esa seccion de la landing.
-const DISCOVER_ITEMS = ["About us", "What We do", "Our mission", "The gatt Board", "Our community"];
+// Carpetas de Discover GATT DC: todas viven en esa seccion de la landing.
+const DISCOVER_ITEMS = ["About us", "What We do", "Our mission", "The GATT DC Board", "Our community"];
 
 const ITEM =
   "font-heading flex w-full items-center justify-between border-b border-texto/20 py-3 text-left text-[28px] leading-tight text-texto transition-colors hover:text-texto/70 sm:text-[32px]";
@@ -113,7 +113,7 @@ export default function SideMenu({
             Menu
           </p>
           <ul>
-            <li>{link("/#history", "GATT History")}</li>
+            <li>{link("/#history", "GATT DC History")}</li>
             <li>
               <button
                 type="button"
@@ -122,7 +122,7 @@ export default function SideMenu({
                 aria-controls={discoverId}
                 className={ITEM}
               >
-                Discover Gatt
+                Discover GATT DC
                 <PlusIcon open={discoverOpen} />
               </button>
               <div

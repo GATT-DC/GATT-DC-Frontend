@@ -79,7 +79,7 @@ type Testimonial = {
 const DEFAULT_TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "GATT gave me a space where I could grow professionally, build genuine friendships, and feel part of a community that truly understood both my career and my experience.",
+      "GATT DC gave me a space where I could grow professionally, build genuine friendships, and feel part of a community that truly understood both my career and my experience.",
     author: "Caroline Adams",
     shape: "box",
     accent: "naranja",
@@ -87,7 +87,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Some of the most meaningful connections in my career began at GATT. It is a place where you can learn, connect, and genuinely feel that you belong.",
+      "Some of the most meaningful connections in my career began at GATT DC. It is a place where you can learn, connect, and genuinely feel that you belong.",
     author: "Miguel Stevens",
     shape: "pill",
     accent: "azul",
@@ -95,7 +95,7 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Through GATT, I found more than a professional network I found mentors, friends, and a community that has supported me throughout my career.",
+      "Through GATT DC, I found more than a professional network I found mentors, friends, and a community that has supported me throughout my career.",
     author: "Miguel Stevens",
     shape: "cloud",
     accent: "morado",

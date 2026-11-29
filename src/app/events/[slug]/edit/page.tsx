@@ -18,7 +18,7 @@ export default async function EditEventPage({ params }: PageProps<"/events/[slug
   return (
     <MemberShell name={name} current="/events" isAdmin>
       <h1 className="font-heading mb-6 text-[40px] font-normal leading-none text-texto lg:text-[48px]">
-        <span className="font-script mr-4 text-[1.15em] text-morado">Edit</span>event
+        <span className="font-script mr-4 text-[1.15em] text-morado">Edit</span>Event
       </h1>
       <EventEditor event={event} />
     </MemberShell>

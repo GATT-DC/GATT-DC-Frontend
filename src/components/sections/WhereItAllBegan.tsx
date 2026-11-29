@@ -42,17 +42,17 @@ const TITLE_LAYOUTS: Record<TitleLayout, { position: string; stacked: boolean }>
 const SLIDES: Slide[] = [
   {
     image: "/images/landing/where-it-all-began/1.png",
-    alt: "Members of GATT gathered around a table in the early days of the group",
+    alt: "Members of GATT DC gathered around a table in the early days of the group",
     title: "Where It All",
-    accent: "began",
+    accent: "Began",
     layout: "right",
     text: "In 1986, at a time when being openly gay in the workplace was not acceptable, a group of LGBTQ+ professionals in international trade decided to meet outside of work for a drink. Not surprisingly, much of the conversation centered on current events in international trade and impacts on peoples’ jobs and organizations. The evening was so enjoyable that the group decided to meet again and, eventually, these meet ups became regular occurrences. Over time, the group grew as individuals invited friends and acquaintances from government and the private sector to join in on the industry gossip.",
   },
   {
     image: "/images/landing/where-it-all-began/2.png",
-    alt: "GATT members socializing at a holiday party in a private home",
+    alt: "GATT DC members socializing at a holiday party in a private home",
     title: "From Gathering to",
-    accent: "community",
+    accent: "Community",
     layout: "bottom-left",
     text: "The group had gotten sufficiently large that it was dominating the bar at the restaurant where it was meeting. This prompted someone to propose that the group’s holiday party be hosted at a private residence. The change in venue inaugurated a new era for the group, where meetings were held in members’ private homes. It also spurred the creation of the group’s name.",
   },
@@ -60,25 +60,25 @@ const SLIDES: Slide[] = [
     image: "/images/landing/where-it-all-began/3.png",
     alt: "Desk with an office phone, an address book, handwritten notes and a newspaper",
     title: "The Name That",
-    accent: "connected us",
+    accent: "Connected Us",
     layout: "bottom-right",
     text: "As there was no internet or texting at the time, the group had to figure out a way to notify members of upcoming meetings without “outing” them at work. This prompted someone to come up with the name “the GATT Group,” with GATT standing for “Gay Attracted To Trade” (and also cleverly standing for the General Agreement on Tariffs and Trade). The group’s new name allowed members to be notified about upcoming events without concerns about leaving messages with secretaries or members’ offices. Prior to each event, volunteers formed phone trees to notify the membership about where and when the group would next be meeting.",
   },
   {
     image: "/images/landing/where-it-all-began/4.png",
-    alt: "A guest speaker addressing GATT members gathered in a living room",
+    alt: "A guest speaker addressing GATT DC members gathered in a living room",
     title: "A Community Built",
-    accent: "on connection",
+    accent: "on Connection",
     layout: "center",
-    text: "Over time, GATT meetings began to feature guest speakers, who would discuss ongoing trade negotiations and other trade matters. Members also used these meetings to network, exchange useful professional information, and help one another secure new professional opportunities. Not surprisingly, the group also fostered many close personal friendships (and even a marriage). Through its regularly held meetings, GATT became known as a safe space for LGBTQ+ professionals to meet up, network, and socialize.",
+    text: "Over time, GATT DC meetings began to feature guest speakers, who would discuss ongoing trade negotiations and other trade matters. Members also used these meetings to network, exchange useful professional information, and help one another secure new professional opportunities. Not surprisingly, the group also fostered many close personal friendships (and even a marriage). Through its regularly held meetings, GATT DC became known as a safe space for LGBTQ+ professionals to meet up, network, and socialize.",
   },
   {
     image: "/images/landing/where-it-all-began/5.png",
-    alt: "GATT members networking at a present-day event",
+    alt: "GATT DC members networking at a present-day event",
     title: "From Legacy to",
-    accent: "leadership",
+    accent: "Leadership",
     layout: "top",
-    text: "Through the years, GATT has helped many of its members shape their careers through networking, educational, and other opportunities. Although GATT initially kept a low-profile because of the risks associated with being openly gay in the workplace, today, the group has come to embrace its place among other trade-focused organizations in Washington, D.C. GATT now offers monthly events featuring a “trade talk” and networking opportunities, often times co-hosted with other organizations. In 2021, GATT became a 501(c)(3) non-profit organization. As GATT continues to grow and expand its offerings, it will always be proud of its heritage.",
+    text: "Through the years, GATT DC has helped many of its members shape their careers through networking, educational, and other opportunities. Although GATT DC initially kept a low-profile because of the risks associated with being openly gay in the workplace, today, the group has come to embrace its place among other trade-focused organizations in Washington, D.C. GATT DC now offers monthly events featuring a “trade talk” and networking opportunities, often times co-hosted with other organizations. In 2021, GATT DC became a 501(c)(3) non-profit organization. As GATT DC continues to grow and expand its offerings, it will always be proud of its heritage.",
   },
 ];
 
@@ -95,7 +95,7 @@ const SLIDE_SCROLL_VH = 1;
 // antes de aceptar otro paso (la inercia del trackpad no encadena slides).
 const SNAP_MS = 1200;
 const WHEEL_QUIET_MS = 160;
-// Al acercarse a la seccion (desde History o desde Discover gatt) la pagina
+// Al acercarse a la seccion (desde History o desde Discover GATT DC) la pagina
 // se desliza sola hasta dejarla fija en el primer o ultimo slide, y hace
 // tope: para avanzar hay que soltar la rueda este tiempo y volver a girarla.
 const ENTRY_ZONE_VH = 0.6;
