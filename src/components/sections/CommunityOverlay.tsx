@@ -324,7 +324,7 @@ export default function CommunityOverlay({
             href="/register"
             className="mt-8 inline-flex rounded-full bg-primario px-5 py-2 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover lg:mt-10 lg:text-[16px]"
           >
-            Become a Member
+            Join Our Community
           </Link>
         </div>
       </div>

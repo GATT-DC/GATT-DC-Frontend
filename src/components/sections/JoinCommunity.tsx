@@ -82,7 +82,7 @@ export default function JoinCommunity() {
               href="/register"
               className="inline-block rounded-full bg-primario px-5 py-2 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover"
             >
-              Become a Member
+              Join Our Community
             </a>
           </div>
         </div>
