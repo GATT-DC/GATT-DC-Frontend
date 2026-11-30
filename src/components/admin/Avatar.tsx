@@ -2,20 +2,33 @@
 
 import { useState } from "react";
 import { initials } from "@/components/admin/UserBadges";
+import { mediaUrl } from "@/lib/media";
 
-// Foto del usuario (la de Google o LinkedIn) o sus iniciales.
-export default function Avatar({ name, image, size = 40 }: { name: string; image: string | null; size?: number }) {
-  const [failed, setFailed] = useState(false);
+// Foto del usuario: la que subio a su perfil; si no subio ninguna, la de
+// Google o LinkedIn; y si no hay o no carga, sus iniciales.
+export default function Avatar({
+  name,
+  image,
+  photoUrl = null,
+  size = 40,
+}: {
+  name: string;
+  image: string | null;
+  photoUrl?: string | null;
+  size?: number;
+}) {
+  const src = mediaUrl(photoUrl) ?? image;
+  const [failed, setFailed] = useState<string | null>(null);
   const style = { width: size, height: size, fontSize: size * 0.38 };
-  if (image && !failed) {
+  if (src && src !== failed) {
     return (
       // Fotos de otros dominios: sin optimizar.
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        src={image}
+        src={src}
         alt=""
         style={style}
-        onError={() => setFailed(true)}
+        onError={() => setFailed(src)}
         referrerPolicy="no-referrer"
         className="shrink-0 rounded-full object-cover"
       />
