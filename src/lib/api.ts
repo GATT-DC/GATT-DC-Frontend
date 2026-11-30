@@ -552,3 +552,61 @@ export type NetworkMemberDetail = NetworkMember & {
 export function getNetworkMember(id: string) {
   return request<NetworkMemberDetail>(`/networking/members/${id}`);
 }
+
+// ---- Blog Posts ----
+
+export const MAX_ARTICLE_TAGS = 8;
+export const MAX_TAG_LENGTH = 30;
+export const ARTICLE_SUMMARY_MAX = 300;
+
+export type ArticleStatus = "draft" | "published";
+
+// Post de "Blog Posts" (distinto de los blogs de eventos).
+export type Article = {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  body: string;
+  // Ruta en S3 o de /public.
+  imageUrl: string | null;
+  tags: string[];
+  status: ArticleStatus;
+  publishedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ArticlePage = { items: Article[]; total: number; page: number; pageSize: number };
+
+export type ArticleInput = Pick<Article, "title" | "summary" | "body" | "imageUrl" | "tags" | "status">;
+
+export function createArticle(data: ArticleInput) {
+  return request<Article>("/articles", { method: "POST", body: JSON.stringify(data) });
+}
+
+export function updateArticle(id: string, data: ArticleInput) {
+  return request<Article>(`/articles/${id}`, { method: "PUT", body: JSON.stringify(data) });
+}
+
+export function deleteArticle(id: string) {
+  return request<void>(`/articles/${id}`, { method: "DELETE" });
+}
+
+// Suscripcion al blog: desde la pagina (con nombre) o el footer (solo correo).
+export function subscribeToBlog(data: { email: string; firstName?: string; lastName?: string; source: "blog" | "footer" }) {
+  return request<void>("/blog-subscribers", { method: "POST", body: JSON.stringify(data) });
+}
+
+export type BlogSubscriber = {
+  id: string;
+  email: string;
+  firstName: string | null;
+  lastName: string | null;
+  source: "blog" | "footer";
+  createdAt: string;
+};
+
+export function deleteBlogSubscriber(id: string) {
+  return request<void>(`/admin/blog-subscribers/${id}`, { method: "DELETE" });
+}

@@ -11,6 +11,18 @@ const DISCOVER_ITEMS = ["About Us", "What We Do", "Our Mission", "The GATT DC Bo
 const ITEM =
   "font-heading flex w-full items-center justify-between border-b border-texto/20 py-3 text-left text-[28px] leading-tight text-texto transition-colors hover:text-texto/70 sm:text-[32px]";
 
+// Al pasar el mouse, la linea de cada opcion toma un color del arcoiris, en
+// orden (clases completas para que Tailwind las genere).
+const RAINBOW = [
+  "hover:border-rojo focus-visible:border-rojo",
+  "hover:border-naranja focus-visible:border-naranja",
+  "hover:border-amarillo focus-visible:border-amarillo",
+  "hover:border-verde focus-visible:border-verde",
+  "hover:border-azul focus-visible:border-azul",
+  "hover:border-morado focus-visible:border-morado",
+];
+const item = (index: number) => `${ITEM} ${RAINBOW[index % RAINBOW.length]}`;
+
 function PlusIcon({ open }: { open: boolean }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className="h-7 w-7 shrink-0" aria-hidden="true">
@@ -113,14 +125,14 @@ export default function SideMenu({
             Menu
           </p>
           <ul>
-            <li>{link("/#history", "GATT DC History")}</li>
+            <li>{link("/#history", "GATT DC History", item(0))}</li>
             <li>
               <button
                 type="button"
                 onClick={() => setDiscoverOpen((v) => !v)}
                 aria-expanded={discoverOpen}
                 aria-controls={discoverId}
-                className={ITEM}
+                className={item(1)}
               >
                 Discover GATT DC
                 <PlusIcon open={discoverOpen} />
@@ -143,9 +155,10 @@ export default function SideMenu({
                 </ul>
               </div>
             </li>
-            <li>{link("/#monthly-networking", "Events")}</li>
-            <li>{link("/donate", "Donations")}</li>
-            <li>{signedIn ? link("/profile", "My profile") : link("/register", "Become a Member")}</li>
+            <li>{link("/#monthly-networking", "Events", item(2))}</li>
+            <li>{link("/donate", "Donations", item(3))}</li>
+            <li>{signedIn ? link("/profile", "My profile", item(4)) : link("/register", "Become a Member", item(4))}</li>
+            <li>{link("/blog-posts", "Blog Posts", item(5))}</li>
           </ul>
         </nav>
 
