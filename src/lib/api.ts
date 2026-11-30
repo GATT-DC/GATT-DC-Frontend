@@ -26,6 +26,8 @@ export type Profile = Omit<ProfileInput, "termsAccepted" | "phoneNumber"> & {
   // Ruta relativa de la foto en S3 (no la URL completa).
   photoUrl: string | null;
   isBoardMember: boolean;
+  // Areas de experiencia (se ven en Networking).
+  expertiseAreas: string[];
   membershipType?: { id: string; name: string };
   userId: string;
   termsAcceptedAt: string;
@@ -43,6 +45,9 @@ export type ProfileUpdate = {
   phoneNumber: string | null;
   location: string | null;
   biography: string | null;
+  // Sin enviar, no cambian.
+  expertiseAreas?: string[];
+  networkingVisible?: boolean;
 };
 
 export class ApiError extends Error {

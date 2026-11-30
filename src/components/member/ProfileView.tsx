@@ -6,7 +6,7 @@ import type { FormEvent, ReactNode } from "react";
 import PhoneInput, { type PhoneValue } from "@/components/auth/PhoneInput";
 import PhoneSection from "@/components/auth/PhoneSection";
 import { FormError, FormNotice } from "@/components/auth/ui";
-import { ApiError, updateMyProfile, type Profile, type ProfileUpdate, updateMyPhoto, uploadImage } from "@/lib/api";
+import { ApiError, MAX_EXPERTISE_AREAS, MAX_EXPERTISE_LENGTH, updateMyProfile, type Profile, type ProfileUpdate, updateMyPhoto, uploadImage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { EMAIL_PATTERN } from "@/lib/password";
 import { formatPhone } from "@/lib/phone";
@@ -469,6 +469,157 @@ function Biography({
   );
 }
 
+// Areas de experiencia (se ven en Networking) y si el perfil aparece alli.
+function Expertise({
+  profile,
+  onSaved,
+}: {
+  profile: Profile;
+  onSaved: (profile: Profile) => void;
+}) {
+  const inputId = useId();
+  const [editing, setEditing] = useState(false);
+  const [areas, setAreas] = useState<string[]>(profile.expertiseAreas ?? []);
+  const [draft, setDraft] = useState("");
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
+  const full = areas.length >= MAX_EXPERTISE_AREAS;
+
+  function add() {
+    const area = draft.trim().replace(/\s+/g, " ");
+    if (!area || full) return;
+    if (!areas.some((a) => a.toLowerCase() === area.toLowerCase())) setAreas([...areas, area]);
+    setDraft("");
+  }
+
+  async function save(changes: Partial<ProfileUpdate>) {
+    setPending(true);
+    setError("");
+    try {
+      onSaved(await updateMyProfile(updateFrom(profile, changes)));
+      setEditing(false);
+    } catch (err) {
+      setError(errorMessage(err));
+    } finally {
+      setPending(false);
+    }
+  }
+
+  function startEditing() {
+    setAreas(profile.expertiseAreas ?? []);
+    setDraft("");
+    setError("");
+    setEditing(true);
+  }
+
+  return (
+    <section id="expertise" className="scroll-mt-24 border-t border-texto/10 px-5 py-7 sm:px-8">
+      <div className="flex items-center justify-between gap-4">
+        <h2 className="font-heading text-[18px] font-normal text-texto">Areas of Expertise</h2>
+        {!editing && (
+          <button type="button" onClick={startEditing} className={SMALL_BUTTON}>
+            <PencilIcon />
+            {profile.expertiseAreas?.length ? "Edit" : "Add"}
+          </button>
+        )}
+      </div>
+      <p className="mt-1 font-serif text-[16px] font-light text-texto/70">
+        Other members see them in Networking and can find you by them.
+      </p>
+
+      {editing ? (
+        <div className="mt-5">
+          <ul className="flex flex-wrap gap-2">
+            {areas.map((area) => (
+              <li key={area} className="inline-flex items-center gap-1.5 rounded-full bg-texto/10 py-1 pl-3.5 pr-1.5 font-ui text-[16px] text-texto">
+                {area}
+                <button
+                  type="button"
+                  onClick={() => setAreas(areas.filter((a) => a !== area))}
+                  aria-label={`Remove ${area}`}
+                  className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-texto/15"
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 flex max-w-[520px] items-end gap-3">
+            <div className="min-w-0 flex-1">
+              <label htmlFor={inputId} className="font-ui text-[16px] text-texto/60">
+                New area {full && "(limit reached)"}
+              </label>
+              <input
+                id={inputId}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value.slice(0, MAX_EXPERTISE_LENGTH))}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    add();
+                  }
+                }}
+                disabled={full}
+                maxLength={MAX_EXPERTISE_LENGTH}
+                placeholder="e.g. Trade Remedies"
+                className={INPUT}
+              />
+            </div>
+            <button type="button" onClick={add} disabled={full || !draft.trim()} className={SMALL_BUTTON}>
+              + Add
+            </button>
+          </div>
+          <p className="mt-1 font-ui text-[16px] text-texto/50">
+            {areas.length} / {MAX_EXPERTISE_AREAS} areas · up to {MAX_EXPERTISE_LENGTH} characters each
+          </p>
+          {error && (
+            <div className="mt-3">
+              <FormError>{error}</FormError>
+            </div>
+          )}
+          <div className="mt-5 flex justify-end gap-3">
+            <button type="button" onClick={() => setEditing(false)} className={SMALL_BUTTON}>
+              Cancel
+            </button>
+            <button type="button" disabled={pending} onClick={() => save({ expertiseAreas: areas })} className={PRIMARY_BUTTON}>
+              {pending ? "Saving…" : "Save areas"}
+            </button>
+          </div>
+        </div>
+      ) : profile.expertiseAreas?.length ? (
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {profile.expertiseAreas.map((area) => (
+            <li key={area} className="rounded-full bg-texto/10 px-3.5 py-1 font-ui text-[16px] text-texto">
+              {area}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-4 font-serif text-[16px] text-texto/45">Not added yet</p>
+      )}
+
+      <label className="mt-6 flex cursor-pointer items-start gap-3">
+        <input
+          type="checkbox"
+          checked={profile.networkingVisible}
+          disabled={pending}
+          onChange={(e) => save({ networkingVisible: e.target.checked })}
+          className="mt-1 h-4 w-4 shrink-0 accent-naranja"
+        />
+        <span className="font-serif text-[16px] text-texto/85">
+          Show my profile to other GATT DC members in Networking (name, photo, organization, position, email, LinkedIn,
+          biography and areas of expertise).
+        </span>
+      </label>
+      {!editing && error && (
+        <div className="mt-3">
+          <FormError>{error}</FormError>
+        </div>
+      )}
+    </section>
+  );
+}
+
 // Avance del perfil: cuenta creada, foto, datos personales y biografia.
 function completionOf(profile: Profile) {
   const steps = [
@@ -586,6 +737,7 @@ export default function ProfileView({
 
           <PersonalInformation profile={profile} user={user} onSaved={setProfile} />
           <Biography profile={profile} onSaved={setProfile} />
+          <Expertise profile={profile} onSaved={setProfile} />
         </article>
       </div>
 
