@@ -99,10 +99,15 @@ function CommunityLabel({ className = "" }: { className?: string }) {
   );
 }
 
-function Pill({ children, className = "" }: { children: string; className?: string }) {
+// compact: la de las fotos de celular, mas chica y nunca mas ancha que su
+// foto (no toca los bordes de la carpeta).
+function Pill({ children, className = "", compact = false }: { children: string; className?: string; compact?: boolean }) {
+  const size = compact
+    ? "max-w-[94%] px-2.5 py-1 text-center text-[13px] leading-tight"
+    : "whitespace-nowrap px-3 py-1 text-[16px] sm:px-4 lg:px-5";
   return (
     <span
-      className={`whitespace-nowrap rounded-full px-3 py-1 font-serif text-[16px] text-white shadow-[0_2px_6px_rgba(0,0,0,0.3)] sm:px-4 sm:text-[16px] lg:px-5 lg:text-[16px] ${className}`}
+      className={`rounded-full font-serif font-light text-white shadow-[0_2px_6px_rgba(0,0,0,0.3)] ${size} ${className}`}
       style={{ backgroundColor: LABEL_RED }}
     >
       {children}
@@ -179,7 +184,11 @@ function MobilePhotos() {
             <PhotoImage photo={photo} sizes="(min-width: 640px) 45vw, 60vw" />
             <Decoration type={photo.decoration} />
           </div>
-          {photo.label && <Pill className="-mt-3 relative z-10">{photo.label.text}</Pill>}
+          {photo.label && (
+            <Pill compact className="relative z-10 -mt-3">
+              {photo.label.text}
+            </Pill>
+          )}
         </li>
       ))}
     </ul>
