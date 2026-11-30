@@ -1,1 +1,177 @@
 @import "tailwindcss";
+
+@theme {
+  --font-heading: var(--font-radio-grotesk), ui-sans-serif, system-ui, "Arial Black", sans-serif; /* TEMPORAL: version de prueba, ver nota en src/lib/fonts.ts */
+  --font-script: var(--font-pinyon), cursive;
+  --font-serif: var(--font-fraunces), serif;
+  --font-ui: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+
+  /* Tema: oscuro por defecto; el modo claro (data-theme="light" en <html>)
+     redefine estas variables mas abajo. */
+  --color-rojo: #FA6F7A;
+  --color-naranja: #F47A49;
+  --color-amarillo: #FED440;
+  --color-verde: #23C46F;
+  --color-azul: #79A9FF;
+  --color-morado: #C58FFE;
+
+  --color-primario: #1F72FF;
+  --color-primario-hover: #154DAD;
+
+  /* Color del modulo del area de miembros (el de su carpeta) para botones,
+     toggles y focos, y el texto sobre el. Cada modulo lo cambia con
+     <ModuleColor>; por defecto, amarillo. */
+  --color-modulo: var(--color-amarillo);
+  --color-modulo-texto: #141414;
+
+  --color-fondo: #141414; /* fondo general de la landing */
+  --color-texto: #ffffff; /* texto sobre el fondo */
+  --color-superficie: #2e2e2e; /* tarjetas y elementos sobre el fondo */
+  --color-superficie-2: #262626;
+  /* Carpetas de atras de Discover gatt (de atras hacia adelante) y About us
+     atenuada. */
+  --color-carpeta-1: #1f1f1f;
+  --color-carpeta-2: #232323;
+  --color-carpeta-3: #272727;
+  --color-carpeta-4: #2b2b2b;
+  --color-carpeta-atenuada: #2e2e2e;
+  /* Interior de una carpeta de Discover abierta. */
+  --color-carpeta-interior: #2d2d2d;
+  /* Hoja que asoma entre las carpetas del stack de Discover. */
+  --color-hoja-carpeta: #e8e4db;
+  --color-hoja-atenuada: #353535;
+  /* Hoja cuadriculada de los blogs: el papel y su borde con puntos. */
+  --color-papel-blog: #141414;
+  --color-borde-blog: #ffffff;
+}
+
+/* Modo claro: fondo blanco y la variante clara de la paleta. */
+:root[data-theme="light"] {
+  --color-rojo: #D54954;
+  --color-naranja: #F3652C;
+  --color-amarillo: #FFC700;
+  --color-verde: #009948;
+  --color-azul: #3E7BE9;
+  --color-morado: #9839FD;
+
+  --color-fondo: #ffffff;
+  --color-texto: #141414;
+  --color-superficie: #f0f0f0;
+  --color-superficie-2: #f4f4f4;
+  --color-carpeta-1: #e4e4e4;
+  --color-carpeta-2: #e9e9e9;
+  --color-carpeta-3: #eeeeee;
+  --color-carpeta-4: #f2f2f2;
+  --color-carpeta-atenuada: #ececec;
+  --color-carpeta-interior: #f4eee3; /* color papel */
+  --color-hoja-carpeta: #ffffff;
+  --color-hoja-atenuada: #f5f5f5;
+  --color-papel-blog: #f6f4ee;
+  --color-borde-blog: #b5b0a5;
+}
+
+/* Variante dark: de Tailwind segun el tema elegido (no el del sistema). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  transition: background-color 0.3s;
+}
+
+/* Foco puesto por codigo sin usar el teclado (ver focusQuietly): sin anillo. */
+[data-quiet-focus]:focus {
+  outline: none;
+}
+
+/* Mientras corre la apertura, el logo de la navbar no se ve: al final el del
+   video vuela a su lugar y lo reemplaza. */
+[data-intro-active] header img[alt="GATT DC"] {
+  opacity: 0;
+}
+
+/* Apertura (ver IntroSplash): no se muestra con "reducir movimiento". */
+@media (prefers-reduced-motion: reduce) {
+  [data-intro] {
+    display: none;
+  }
+}
+
+/* Entrada del segundo paso del registro. */
+@keyframes register-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Carrusel infinito (componente Marquee): la pista contiene el contenido dos
+   veces, asi que desplazarla la mitad de su ancho da un bucle sin saltos. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Entrada de los blogs en "Our blogs": suben y aparecen, uno tras otro
+   (--blog-delay). Sin animacion con "reducir movimiento". */
+@keyframes blog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.blog-rise {
+  animation: blog-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--blog-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-rise {
+    animation: none;
+  }
+}
+
+/* Ventana de confirmacion (ConfirmDialog): el fondo aparece y el panel
+   crece un poco al abrir. */
+@keyframes confirm-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes confirm-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="confirm-fade"],
+  [class*="confirm-pop"] {
+    animation: none !important;
+  }
+}
+
+/* Area de miembros (perfil, eventos, blog, Job Board, admin): todo el
+   contenido un poco mas grande en tablet y desktop. Los tamaños estan en px,
+   asi que se escala con zoom (texto, espacios y carpetas por igual). Los
+   modales y el tour guiado van en <body>, fuera de este zoom. */
+@media (min-width: 768px) {
+  .member-area {
+    zoom: 1.1;
+  }
+}
