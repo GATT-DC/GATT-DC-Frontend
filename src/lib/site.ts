@@ -2,12 +2,12 @@
 // footer.
 export const CONTACT_EMAIL = "gattdc@gmail.com";
 
-// Perfiles de GATT en redes. Sin `href` todavia: se muestran como texto,
-// sin enlace, hasta tener las direcciones.
+// Perfiles de GATT DC en redes (footer y menu lateral). Sin `href`, el
+// icono se muestra sin enlace.
 export const SOCIAL_LINKS: { name: "Instagram" | "Facebook" | "LinkedIn"; href: string | null }[] = [
-  { name: "Instagram", href: null },
-  { name: "Facebook", href: null },
-  { name: "LinkedIn", href: null },
+  { name: "Instagram", href: "https://www.instagram.com/gatt.dc/" },
+  { name: "Facebook", href: "https://www.facebook.com/groups/96600449159/" },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/gatt-dc/" },
 ];
 
 // ---- Donaciones ----
