@@ -275,7 +275,9 @@ function TestimonialsForm({ initial }: { initial: LandingContent["testimonials"]
                 <span className="mt-1 block text-right font-ui text-[16px] text-texto/45">{item.quote.length}/700</span>
               </label>
 
-              <div className="mt-2 grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+              {/* Nombre y foto: uno debajo del otro en celular; en pantallas
+                  medianas, lado a lado. La miniatura va junto al campo de foto. */}
+              <div className="mt-2 grid gap-5 md:grid-cols-2 md:items-start">
                 <label className="block">
                   <span className={LABEL}>Name</span>
                   <input
@@ -286,28 +288,32 @@ function TestimonialsForm({ initial }: { initial: LandingContent["testimonials"]
                     className={FIELD}
                   />
                 </label>
-                <label className="block">
-                  <span className={LABEL}>Photo (optional)</span>
-                  <input
-                    value={item.photoUrl ?? ""}
-                    onChange={(e) => update(index, { photoUrl: e.target.value })}
-                    placeholder="landing/comments/caroline.jpg"
-                    maxLength={500}
-                    className={FIELD}
-                  />
-                  <UploadButton purpose="landing" label="Upload photo" className="mt-2" onUploaded={(photoUrl) => update(index, { photoUrl })} />
-                </label>
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-full bg-texto/15 font-ui text-[16px] text-texto"
-                >
-                  {photo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={photo} alt="" className="h-full w-full object-cover" />
-                  ) : (
-                    initials(item.authorName)
-                  )}
-                </span>
+                <div>
+                  <label className="block">
+                    <span className={LABEL}>Photo (optional)</span>
+                    <span className="mt-1 flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-texto/15 font-ui text-[16px] text-texto"
+                      >
+                        {photo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={photo} alt="" className="h-full w-full object-cover" />
+                        ) : (
+                          initials(item.authorName)
+                        )}
+                      </span>
+                      <input
+                        value={item.photoUrl ?? ""}
+                        onChange={(e) => update(index, { photoUrl: e.target.value })}
+                        placeholder="landing/comments/caroline.jpg"
+                        maxLength={500}
+                        className={`${FIELD} mt-0 min-w-0 flex-1`}
+                      />
+                    </span>
+                  </label>
+                  <UploadButton purpose="landing" label="Upload photo" className="mt-3" onUploaded={(photoUrl) => update(index, { photoUrl })} />
+                </div>
               </div>
             </li>
           );
