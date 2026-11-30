@@ -8,10 +8,6 @@ import type { ReactNode } from "react";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import { authClient } from "@/lib/auth-client";
 
-// Secciones del area de miembros que aun no existen: se muestran para dar la
-// idea del menu completo, pero no navegan.
-const UPCOMING = ["Networking"];
-
 function PersonIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4 shrink-0" aria-hidden="true">
@@ -75,6 +71,14 @@ function UserMenu({ name }: { name: string }) {
           >
             My profile
           </Link>
+          <Link
+            role="menuitem"
+            href="/networking"
+            onClick={() => setOpen(false)}
+            className="block px-4 py-2 font-ui text-[16px] text-texto hover:bg-texto/[0.06]"
+          >
+            Networking
+          </Link>
           <button
             role="menuitem"
             type="button"
@@ -136,15 +140,9 @@ export default function MemberHeader({
           <Link href="/" className="hidden font-ui text-[16px] text-white hover:underline md:block">
             Home
           </Link>
-          {UPCOMING.map((item) => (
-            <span
-              key={item}
-              title="Coming soon"
-              className="hidden cursor-default font-ui text-[16px] text-white/70 md:block"
-            >
-              {item}
-            </span>
-          ))}
+          <Link href="/networking" className="hidden font-ui text-[16px] text-white hover:underline md:block">
+            Networking
+          </Link>
           <Link href="/jobs" className="hidden font-ui text-[16px] text-white hover:underline md:block">
             Job Board
           </Link>

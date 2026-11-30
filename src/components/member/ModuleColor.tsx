@@ -4,6 +4,7 @@ import { ADMIN_SECTION, SECTIONS } from "@/components/member/MemberSidebar";
 // con el azul de sus botones).
 const OTHER_MODULES: Record<string, { color: string; text: string }> = {
   "/jobs": { color: "var(--color-primario)", text: "#ffffff" },
+  "/networking": { color: "var(--color-primario)", text: "#ffffff" },
 };
 
 // Pinta los botones, toggles y focos de un modulo con el color de su carpeta

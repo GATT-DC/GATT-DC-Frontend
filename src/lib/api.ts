@@ -509,3 +509,43 @@ export function deleteBoardMember(id: string) {
 export function reorderBoardMembers(ids: string[]) {
   return request<BoardMember[]>("/admin/board-members/order", { method: "PUT", body: JSON.stringify({ ids }) });
 }
+
+// ---- Networking ----
+
+// Limites de las areas de experiencia (iguales a los del backend).
+export const MAX_EXPERTISE_AREAS = 10;
+export const MAX_EXPERTISE_LENGTH = 40;
+
+// Un miembro en el directorio de Networking.
+export type NetworkMember = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  position: string;
+  organization: string;
+  location: string | null;
+  // Foto propia (ruta en S3) o la de Google o LinkedIn.
+  photoUrl: string | null;
+  image: string | null;
+  isBoardMember: boolean;
+  memberSince: string;
+  expertiseAreas: string[];
+  // Se unio hace poco ("Meet New People").
+  isNew: boolean;
+  // Eventos a los que ambos se inscribieron ("Reconnect After an Event").
+  sharedEvents: number;
+  // Areas en comun con quien mira ("Find People in Your Field").
+  sharedAreas: string[];
+};
+
+export type NetworkMemberDetail = NetworkMember & {
+  email: string;
+  linkedinUrl: string;
+  biography: string | null;
+  // isPast: ya ocurrio (ambos asistieron); si no, ambos estan inscritos.
+  eventsInCommon: { slug: string; name: string; startsAt: string; isPast: boolean }[];
+};
+
+export function getNetworkMember(id: string) {
+  return request<NetworkMemberDetail>(`/networking/members/${id}`);
+}
