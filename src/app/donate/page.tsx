@@ -228,13 +228,13 @@ export default async function DonatePage() {
           </p>
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SPONSOR_TIERS.map((tier) => (
-              <li key={tier.name} className="flex items-center gap-4 rounded-md bg-superficie px-5 py-4">
-                <span className="font-heading min-w-[5.5rem] shrink-0 text-[20px]" style={{ color: tier.color }}>
+              <li key={tier.name} className="flex items-center gap-3 rounded-md bg-superficie px-4 py-4">
+                <span className="font-heading shrink-0 text-[20px]" style={{ color: tier.color }}>
                   {tier.name}
                 </span>
-                <span className="leading-tight">
+                <span className="min-w-0 leading-tight">
                   <span className="font-heading block text-[17px] text-texto">{formatMoney(tier.amount).replace(".00", "")}</span>
-                  <span className="block whitespace-nowrap font-serif text-[16px] font-light text-texto">Annual Contribution</span>
+                  <span className="block font-serif text-[16px] font-light text-texto">Annual Contribution</span>
                 </span>
               </li>
             ))}
