@@ -162,10 +162,10 @@ export default function MemberHeader({
               </Link>
               <Link
                 href="/register"
-                className="whitespace-nowrap rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover"
+                className="whitespace-nowrap rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover max-sm:hidden"
               >
-                <span className="sm:hidden">Join</span>
-                <span className="hidden sm:inline">Become a member</span>
+                {/* En movil solo "Sign in": el login ya ofrece crear cuenta. */}
+                Become a member
               </Link>
             </>
           )}

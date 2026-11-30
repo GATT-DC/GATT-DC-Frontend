@@ -82,7 +82,7 @@ export default function Navbar({ onMedia }: { onMedia?: boolean }) {
         )}
       </Link>
 
-      <div className="pointer-events-auto flex items-center gap-0.5 sm:gap-4">
+      <div className="pointer-events-auto flex items-center gap-2 sm:gap-4">
         {/* Con sesion iniciada se cambia el par de botones por el nombre de
             la persona, que lleva a su perfil. */}
         {session ? (
@@ -98,10 +98,10 @@ export default function Navbar({ onMedia }: { onMedia?: boolean }) {
             >
               Sign In
             </Link>
-            <Link href="/register" className={PRIMARY_BUTTON}>
+            {/* En movil solo "Sign In": el login ya ofrece crear cuenta. */}
+            <Link href="/register" className={`${PRIMARY_BUTTON} max-sm:hidden`}>
               <PersonIcon />
-              <span className="sm:hidden">Join</span>
-              <span className="hidden sm:inline">Become a Member</span>
+              Become a Member
             </Link>
           </>
         )}
