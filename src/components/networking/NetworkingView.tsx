@@ -97,18 +97,10 @@ function FilterCard({
     >
       <span className="flex h-[88px] items-center justify-center rounded-[9px] bg-texto/[0.08]">
         <span className="flex -space-x-2.5">
-          {preview.length > 0
-            ? preview.map((m) => (
-                <MemberAvatar key={m.id} member={m} size="sm" ring color={filter.color} />
-              ))
-            : [0, 1, 2].map((i) => (
-                <span
-                  key={i}
-                  aria-hidden="true"
-                  className="h-10 w-10 rounded-full border-2 border-white opacity-50 dark:border-superficie"
-                  style={{ background: filter.color }}
-                />
-              ))}
+          {/* Solo personas reales; si no hay, el recuadro queda vacio. */}
+          {preview.map((m) => (
+            <MemberAvatar key={m.id} member={m} size="sm" ring color={filter.color} />
+          ))}
         </span>
       </span>
       <span className="font-heading mt-3 block px-1 text-[17px] leading-tight text-texto">{filter.title}</span>
