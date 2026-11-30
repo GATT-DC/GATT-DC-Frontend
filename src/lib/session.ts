@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import type { AdminUserDetail, AdminUserPage, BoardMember, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, Job, JobCategoryCount, LandingContent, MembershipType, NetworkMember, Profile } from "@/lib/api";
+import type { AdminUserDetail, AdminUserPage, BoardMember, BlogPost, EmailTemplateInfo, EventAttendee, EventTicket, GattEvent, Job, JobCategoryCount, LandingContent, MembershipType, NetworkMember, Profile, Article, ArticlePage, BlogSubscriber } from "@/lib/api";
 import { BACKEND_URL } from "@/lib/backend";
 
 // Lectura de la sesion desde componentes de servidor: se le pregunta al
@@ -170,4 +170,37 @@ export async function getNetworkMembers(): Promise<NetworkMember[]> {
   const response = await backendGet("/api/v1/networking/members");
   if (!response.ok) throw new Error(`Could not load the members (${response.status})`);
   return (await response.json()) as NetworkMember[];
+}
+
+// ---- Blog Posts ----
+// Con la cookie: los admins ven tambien los borradores.
+
+export async function getArticles(params: { tag?: string; page?: number; includeDrafts?: boolean } = {}): Promise<ArticlePage> {
+  const query = new URLSearchParams();
+  if (params.tag) query.set("tag", params.tag);
+  if (params.page && params.page > 1) query.set("page", String(params.page));
+  if (params.includeDrafts) query.set("includeDrafts", "true");
+  const response = await backendGet(`/api/v1/articles${query.size ? `?${query}` : ""}`);
+  if (!response.ok) throw new Error(`Could not load the posts (${response.status})`);
+  return (await response.json()) as ArticlePage;
+}
+
+export async function getArticleTags(): Promise<{ tag: string; count: number }[]> {
+  const response = await backendGet("/api/v1/articles/tags");
+  if (!response.ok) return [];
+  return (await response.json()) as { tag: string; count: number }[];
+}
+
+// null si no existe (o es un borrador y quien mira no es admin).
+export async function getArticle(slug: string): Promise<Article | null> {
+  const response = await backendGet(`/api/v1/articles/${encodeURIComponent(slug)}`);
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Could not load the post (${response.status})`);
+  return (await response.json()) as Article;
+}
+
+export async function getBlogSubscribers(): Promise<BlogSubscriber[]> {
+  const response = await backendGet("/api/v1/admin/blog-subscribers");
+  if (!response.ok) throw new Error(`Could not load the subscribers (${response.status})`);
+  return (await response.json()) as BlogSubscriber[];
 }
