@@ -327,7 +327,7 @@ function PersonalInformation({
               {(id) => <PhoneInput id={id} defaultValue={profile.phoneNumber} onChange={setPhone} />}
             </EditField>
           </div>
-          <div className="mt-6 flex justify-end gap-3">
+          <div className="mt-6 flex justify-between gap-3 sm:justify-end">
             <button type="button" onClick={() => setEditing(false)} className={SMALL_BUTTON}>
               Cancel
             </button>
@@ -433,7 +433,7 @@ function Biography({
               <FormError>{error}</FormError>
             </div>
           )}
-          <div className="mt-4 flex justify-end gap-3">
+          <div className="mt-4 flex justify-between gap-3 sm:justify-end">
             <button type="button" onClick={() => setEditing(false)} className={SMALL_BUTTON}>
               Cancel
             </button>
@@ -577,7 +577,7 @@ function Expertise({
               <FormError>{error}</FormError>
             </div>
           )}
-          <div className="mt-5 flex justify-end gap-3">
+          <div className="mt-5 flex justify-between gap-3 sm:justify-end">
             <button type="button" onClick={() => setEditing(false)} className={SMALL_BUTTON}>
               Cancel
             </button>
