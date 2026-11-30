@@ -100,7 +100,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
   const heading = (
     <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
       <h1 className="font-heading text-[44px] font-normal leading-none text-texto lg:text-[56px]">
-        <span className="font-script mr-4 text-[1.15em] text-morado">Coming</span>events
+        <span className="font-script mr-4 text-[1.15em] text-morado">Coming</span>Events
       </h1>
       {isAdmin && (
         <div className="flex flex-wrap items-center gap-3">
