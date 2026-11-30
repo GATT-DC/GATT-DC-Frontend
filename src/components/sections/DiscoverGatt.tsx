@@ -53,7 +53,10 @@ const BACK_FOLDERS: BackFolder[] = [
     id: "community", lead: "Our", accent: "Community", color: "var(--color-rojo)", shade: "var(--color-carpeta-1)", offset: "12px", texture: "community",
     preview: COMMUNITY_PREVIEW,
     peek: {
-      className: "left-[59%] w-[29%] min-w-[230px]",
+      // Anclada por abajo: en pantallas angostas (min-w) las fotos quedan mas
+      // bajas que el borde y se verian flotando; asi siempre se meten en la
+      // carpeta como las demas.
+      className: "!top-auto bottom-[calc(100%-80px)] left-[59%] w-[29%] min-w-[230px] max-w-[340px]",
       content: (
         <div className="relative">
           <div className="w-[56%] -rotate-2 bg-white p-[3%] shadow-lg">
@@ -575,8 +578,7 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
                   }`}
                   style={{ backgroundColor: ABOUT_SHEET_DIMMED }}
                 />
-                {/* El texto y "Learn More" se ocultan mientras otra carpeta esta
-                    resaltada. */}
+                {/* El texto se oculta mientras otra carpeta esta resaltada. */}
                 <div
                   className={`relative flex h-full flex-col justify-center px-6 pb-10 transition-opacity duration-300 sm:px-10 lg:pl-[24%] lg:pr-10 ${
                     aboutDimmed ? "opacity-0" : ""
@@ -590,28 +592,6 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
                     trade.
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setOpenFolder("about")}
-                  className={`absolute bottom-4 right-6 flex items-center gap-1.5 font-ui text-[16px] text-white/90 transition-[color,opacity] duration-300 hover:text-white ${
-                    aboutDimmed ? "pointer-events-none opacity-0" : ""
-                  }`}
-                >
-                  Learn More
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="h-3.5 w-3.5"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </button>
               </div>
 
               {/* La foto y el clip sobresalen de la carpeta: al abrir What We do la
