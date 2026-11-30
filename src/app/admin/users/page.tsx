@@ -89,7 +89,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
                   <tr key={user.id} className="group relative border-b border-texto/5 last:border-0 hover:bg-texto/[0.04]">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <Avatar name={user.name} image={user.image} />
+                        <Avatar name={user.name} image={user.image} photoUrl={user.photoUrl} />
                         <div className="min-w-0">
                           {/* El enlace cubre toda la fila. */}
                           <Link href={`/admin/users/${user.id}`} className="font-ui text-[16px] font-medium text-texto after:absolute after:inset-0 group-hover:underline">
@@ -124,7 +124,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
               <li key={user.id}>
                 <Link href={`/admin/users/${user.id}`} className="block rounded-[18px] bg-superficie p-4">
                   <div className="flex items-center gap-3">
-                    <Avatar name={user.name} image={user.image} />
+                    <Avatar name={user.name} image={user.image} photoUrl={user.photoUrl} />
                     <div className="min-w-0 flex-1">
                       <p className="font-ui text-[16px] font-medium text-texto">{user.name}</p>
                       <p className="truncate font-ui text-[16px] text-texto/55">{user.email}</p>

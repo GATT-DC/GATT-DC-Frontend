@@ -189,7 +189,10 @@ export type AdminUserRow = {
   id: string;
   name: string;
   email: string;
+  // Foto de Google o LinkedIn.
   image: string | null;
+  // Foto que subio el miembro (ruta en S3); tiene prioridad.
+  photoUrl: string | null;
   emailVerified: boolean;
   isAdmin: boolean;
   isSuspended: boolean;

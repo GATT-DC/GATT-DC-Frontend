@@ -540,7 +540,7 @@ export default function AdminUserDetail({
   return (
     <div className="space-y-6">
       <header className={`${CARD} flex flex-col gap-4 sm:flex-row sm:items-center`}>
-        <Avatar name={user.name} image={user.image} size={72} />
+        <Avatar name={user.name} image={user.image} photoUrl={user.profile?.photoUrl} size={72} />
         <div className="min-w-0 flex-1">
           <h1 className="font-heading text-[30px] leading-tight text-texto sm:text-[36px]">{user.name}</h1>
           <p className="truncate font-ui text-[16px] text-texto/60">{user.email}</p>
