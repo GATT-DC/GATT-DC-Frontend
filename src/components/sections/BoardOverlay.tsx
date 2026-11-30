@@ -24,7 +24,8 @@ const IMAGE_DIR = "/images/landing/discover-gatt";
 // Interior oscuro de la carpeta abierta y tapa naranja (segun el mockup).
 const INTERIOR_COLOR = "var(--color-carpeta-interior)";
 const COVER_COLOR = "var(--color-naranja)";
-// Pestaña de las juntas anteriores ("Our Board Through the Years").
+// Hoja y pestaña de las juntas anteriores ("Our Board Through the Years"),
+// en naranja suave. Mientras se ven, la pestaña principal tambien.
 const PAST_BOARD_COLOR = "#f8a47e";
 
 // "2025-2026" -> "2025 to 2026"; un solo año queda igual.
@@ -351,29 +352,48 @@ export default function BoardOverlay({
       tabAction={past ? { label: "Back to the current board", onClick: () => setPast(false), fill: PAST_BOARD_COLOR } : null}
       sideTabs={
         hasPast && (
-          // Justo debajo de la pestaña principal. En lg, como en el diseño:
-          // nace del borde de la hoja, sobre la franja naranja (no sobresale
-          // como la principal); en celular va al nivel de la principal.
-          <button
-            type="button"
-            onClick={() => setPast((v) => !v)}
-            aria-pressed={past}
-            aria-label="Our Board Through the Years"
-            className="absolute left-full h-10 lg:left-[calc(100%-var(--sheet-gap))] lg:h-14"
-            style={{ top: "calc(3% + var(--main-tab-length, 20rem))" }}
-          >
-            <span className="block origin-top-left" style={{ transform: "rotate(90deg) translateY(-100%)" }}>
-              {/* La pestaña activa va en naranja fuerte y la otra en el suave. */}
-              <FolderTab fill={past ? "var(--color-naranja)" : PAST_BOARD_COLOR} size="lg" className="max-lg:h-10">
-                <PastLabel className="text-[17px] text-white lg:text-[22px]" />
-              </FolderTab>
-            </span>
-          </button>
+          <>
+            {/* En lg, como en el diseño, las juntas anteriores son otra hoja:
+                asoma 0.625rem detras de la hoja oscura (empieza un poco mas abajo
+                y llega hasta el fondo) y de ella sale su solapa. */}
+            <span
+              aria-hidden="true"
+              className="absolute bottom-0 hidden w-[2.125rem] rounded-tr-[14px] lg:block"
+              style={{
+                left: `calc(100% - var(--sheet-gap) - 1.5rem)`,
+                // Arranca a media altura de la pestaña principal.
+                top: "calc(3% + var(--main-tab-length, 20rem) * 0.6)",
+                backgroundColor: PAST_BOARD_COLOR,
+              }}
+            />
+            {/* Justo debajo de la pestaña principal: en lg sale de esa hoja;
+                en celular va al nivel de la principal. Solo abre las
+                anteriores (volver es con la pestaña principal). */}
+            <button
+              type="button"
+              onClick={() => setPast(true)}
+              aria-pressed={past}
+              aria-label="Our Board Through the Years"
+              className="absolute left-full h-10 lg:left-[calc(100%-var(--sheet-gap)+0.625rem)] lg:h-14"
+              // Empieza a tres cuartos de la pestaña principal (queda debajo
+              // de ella), como en el diseño.
+              style={{ top: "calc(3% + var(--main-tab-length, 20rem) * 0.75)" }}
+            >
+              <span className="block origin-top-left" style={{ transform: "rotate(90deg) translateY(-100%)" }}>
+                <FolderTab fill={PAST_BOARD_COLOR} size="lg" className="max-lg:h-10">
+                  <PastLabel className="text-[17px] text-white lg:text-[22px]" />
+                </FolderTab>
+              </span>
+            </button>
+          </>
         )
       }
     >
-      {/* Se vuelve a montar al cambiar de vista (cierra el perfil abierto). */}
-      <BoardContent key={past ? "past" : "current"} members={members} past={past} />
+      {/* Se vuelve a montar al cambiar de vista (cierra el perfil abierto) y
+          aparece con un fundido suave. */}
+      <div key={past ? "past" : "current"} className="motion-safe:animate-[board-swap_350ms_ease-out]">
+        <BoardContent members={members} past={past} />
+      </div>
     </BackFolderOverlay>
   );
 }

@@ -159,6 +159,15 @@ body {
   }
 }
 
+/* The GATT DC Board: al cambiar entre la junta actual y las anteriores, el
+   contenido aparece con un fundido suave. */
+@keyframes board-swap {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [class*="confirm-fade"],
   [class*="confirm-pop"] {
