@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import type { ReactNode, RefObject } from "react";
 import CloseIcon from "@/components/layout/CloseIcon";
 import FolderTab from "@/components/layout/FolderTab";
@@ -95,7 +95,9 @@ export default function BackFolderOverlay({
   sideTabs?: ReactNode;
   // Si se da, la pestaña principal hace esto en vez de cerrar (p. ej. volver
   // a la junta actual desde las anteriores) y no lleva la X.
-  tabAction?: { label: string; onClick: () => void } | null;
+  // fill: color de la pestaña mientras tanto (p. ej. mas suave, porque la
+  // activa es otra).
+  tabAction?: { label: string; onClick: () => void; fill?: string } | null;
   // En desktop el contenido se desplaza (sin barra visible) en vez de
   // reducirse para caber en el alto.
   scroll?: boolean;
@@ -119,6 +121,19 @@ export default function BackFolderOverlay({
 
   // Antes que la secuencia: el contenido ya ajustado al alto de la carpeta.
   useFitContent(open && !scroll, interiorRef, contentRef);
+
+  // Largo de la pestaña principal (girada, es su alto en pantalla): las
+  // pestañas de sideTabs se ubican justo debajo con var(--main-tab-length).
+  useLayoutEffect(() => {
+    const strip = stripRef.current;
+    const tab = closeRef.current;
+    if (!open || !strip || !tab) return;
+    const measure = () => strip.style.setProperty("--main-tab-length", `${tab.offsetWidth}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(tab);
+    return () => observer.disconnect();
+  }, [open, tabAction]);
 
   const requestClose = useFolderSequence({
     open,
@@ -374,7 +389,18 @@ export default function BackFolderOverlay({
         ref={panelRef}
         className="absolute bottom-0 left-0 top-16 w-[calc(100%-3rem)] origin-top-left sm:top-24 lg:top-28 lg:w-[83%]"
       >
-        <div className="relative flex h-full">
+        {/* --sheet-gap: franja de la carpeta a la derecha de la hoja. Con
+            pestañas extra (sideTabs) es mas ancha: esas pestañas nacen del
+            borde de la hoja y dejan ver la franja a su derecha. */}
+        <div
+          className={`relative flex h-full ${
+            // En celular las pestañas extra van al nivel de la principal y
+            // la franja queda angosta; en lg nacen del borde de la hoja.
+            sideTabs
+              ? "[--sheet-gap:1.75rem] sm:[--sheet-gap:2rem] lg:[--sheet-gap:5.5rem]"
+              : "[--sheet-gap:1.75rem] sm:[--sheet-gap:2rem] lg:[--sheet-gap:2.75rem]"
+          }`}
+        >
           {/* La carpeta: su color asoma como marco alrededor de la hoja y a la
               derecha lleva las pestañas (la de cerrar y las de Board). */}
           <div
@@ -387,18 +413,27 @@ export default function BackFolderOverlay({
             <button
               ref={closeRef}
               type="button"
-              onClick={tabAction ? tabAction.onClick : requestClose}
+              // La X siempre cierra; con tabAction, el resto de la pestaña
+              // hace esa accion (p. ej. volver a la junta actual).
+              onClick={(e) => {
+                const onClose = (e.target as Element).closest("[data-close-icon]");
+                if (tabAction && !onClose) tabAction.onClick();
+                else requestClose();
+              }}
               aria-label={tabAction ? tabAction.label : closeLabel}
-              className="absolute left-full top-[3%] z-10 h-14"
+              className="absolute left-full top-[3%] z-10 h-10 lg:h-14"
             >
               <span
                 className="block origin-top-left"
                 style={{ transform: "rotate(90deg) translateY(-100%)" }}
               >
-                <FolderTab fill={accent} size="lg">
+                {/* Mas delgada en celular, donde hay poco ancho. */}
+                <FolderTab fill={tabAction?.fill ?? accent} size="lg" className="max-lg:h-10">
                   <span className="flex items-center gap-3 text-white">
-                    {!tabAction && <CloseIcon />}
-                    {renderLabel("text-[26px]")}
+                    <span data-close-icon className="-m-2 p-2">
+                      <CloseIcon />
+                    </span>
+                    {renderLabel("text-[20px] lg:text-[26px]")}
                   </span>
                 </FolderTab>
               </span>
@@ -408,7 +443,9 @@ export default function BackFolderOverlay({
           {/* La hoja dentro de la carpeta: esquinas derechas redondeadas. */}
           <div
             ref={interiorRef}
-            className={`relative isolate mb-4 mr-7 mt-4 sm:mr-8 lg:mb-6 lg:mr-11 lg:mt-6 flex-1 overflow-y-auto rounded-r-[22px] shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${scroll ? "" : "lg:overflow-hidden"}`}
+            // Con scroll la hoja sigue hasta el borde de abajo (el contenido continua):
+            // sin la franja inferior que la cortaria a ella y a las pestañas.
+            className={`relative isolate mr-[var(--sheet-gap)] mt-4 lg:mt-6 flex-1 overflow-y-auto shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${scroll ? "rounded-tr-[22px]" : "mb-4 rounded-r-[22px] lg:mb-6 lg:overflow-hidden"}`}
             style={{ backgroundColor: interiorColor }}
           >
             <PaperTexture texture={texture} />

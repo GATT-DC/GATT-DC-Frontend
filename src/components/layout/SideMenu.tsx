@@ -9,19 +9,24 @@ import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 const DISCOVER_ITEMS = ["About Us", "What We Do", "Our Mission", "The GATT DC Board", "Our Community"];
 
 const ITEM =
-  "font-heading flex w-full items-center justify-between border-b border-texto/20 py-3 text-left text-[28px] leading-tight text-texto transition-colors hover:text-texto/70 sm:text-[32px]";
+  "font-heading flex w-full items-center justify-between border-b border-texto/20 py-3 text-left text-[28px] leading-tight text-texto transition-colors sm:text-[32px]";
+const SUB_ITEM =
+  "block border-b border-texto/10 py-2.5 pl-5 font-serif text-[18px] text-texto/85 transition-colors";
 
-// Al pasar el mouse, la linea de cada opcion toma un color del arcoiris, en
-// orden (clases completas para que Tailwind las genere).
+// Al pasar el mouse, el texto y la linea de cada opcion toman un color del
+// arcoiris, en orden (clases completas para que Tailwind las genere).
 const RAINBOW = [
-  "hover:border-rojo focus-visible:border-rojo",
-  "hover:border-naranja focus-visible:border-naranja",
-  "hover:border-amarillo focus-visible:border-amarillo",
-  "hover:border-verde focus-visible:border-verde",
-  "hover:border-azul focus-visible:border-azul",
-  "hover:border-morado focus-visible:border-morado",
+  "hover:border-rojo hover:text-rojo focus-visible:border-rojo focus-visible:text-rojo",
+  "hover:border-naranja hover:text-naranja focus-visible:border-naranja focus-visible:text-naranja",
+  "hover:border-amarillo hover:text-amarillo focus-visible:border-amarillo focus-visible:text-amarillo",
+  "hover:border-verde hover:text-verde focus-visible:border-verde focus-visible:text-verde",
+  "hover:border-azul hover:text-azul focus-visible:border-azul focus-visible:text-azul",
+  "hover:border-morado hover:text-morado focus-visible:border-morado focus-visible:text-morado",
 ];
-const item = (index: number) => `${ITEM} ${RAINBOW[index % RAINBOW.length]}`;
+const rainbow = (index: number) => RAINBOW[index % RAINBOW.length];
+const item = (index: number) => `${ITEM} ${rainbow(index)}`;
+// Opciones de Discover GATT DC: los mismos colores, en orden.
+const subItem = (index: number) => `${SUB_ITEM} ${rainbow(index)}`;
 
 function PlusIcon({ open }: { open: boolean }) {
   return (
@@ -143,14 +148,8 @@ export default function SideMenu({
                 className={`grid transition-[grid-template-rows] duration-300 ${discoverOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
               >
                 <ul className="min-h-0 overflow-hidden">
-                  {DISCOVER_ITEMS.map((item) => (
-                    <li key={item}>
-                      {link(
-                        "/#discover-gatt",
-                        item,
-                        "block border-b border-texto/10 py-2.5 pl-5 font-serif text-[18px] text-texto/85 transition-colors hover:text-texto",
-                      )}
-                    </li>
+                  {DISCOVER_ITEMS.map((label, i) => (
+                    <li key={label}>{link("/#discover-gatt", label, subItem(i))}</li>
                   ))}
                 </ul>
               </div>
