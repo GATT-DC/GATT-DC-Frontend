@@ -74,6 +74,7 @@ export default function BackFolderOverlay({
   coveringTab,
   texture,
   sideTabs,
+  tabAction,
   scroll = false,
   highlighted = false,
   children,
@@ -92,6 +93,9 @@ export default function BackFolderOverlay({
   // Textura de la carpeta (interior, hoja del frente y borde).
   texture: FolderTexture;
   sideTabs?: ReactNode;
+  // Si se da, la pestaña principal hace esto en vez de cerrar (p. ej. volver
+  // a la junta actual desde las anteriores) y no lleva la X.
+  tabAction?: { label: string; onClick: () => void } | null;
   // En desktop el contenido se desplaza (sin barra visible) en vez de
   // reducirse para caber en el alto.
   scroll?: boolean;
@@ -383,8 +387,8 @@ export default function BackFolderOverlay({
             <button
               ref={closeRef}
               type="button"
-              onClick={requestClose}
-              aria-label={closeLabel}
+              onClick={tabAction ? tabAction.onClick : requestClose}
+              aria-label={tabAction ? tabAction.label : closeLabel}
               className="absolute left-full top-[3%] z-10 h-14"
             >
               <span
@@ -393,7 +397,7 @@ export default function BackFolderOverlay({
               >
                 <FolderTab fill={accent} size="lg">
                   <span className="flex items-center gap-3 text-white">
-                    <CloseIcon />
+                    {!tabAction && <CloseIcon />}
                     {renderLabel("text-[26px]")}
                   </span>
                 </FolderTab>

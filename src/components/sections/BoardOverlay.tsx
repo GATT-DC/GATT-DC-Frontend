@@ -24,8 +24,20 @@ const IMAGE_DIR = "/images/landing/discover-gatt";
 // Interior oscuro de la carpeta abierta y tapa naranja (segun el mockup).
 const INTERIOR_COLOR = "var(--color-carpeta-interior)";
 const COVER_COLOR = "var(--color-naranja)";
-// Pestañas de las juntas anteriores (una por periodo).
+// Pestaña de las juntas anteriores ("Our Board Through the Years").
 const PAST_BOARD_COLOR = "#f8a47e";
+
+// "2025-2026" -> "2025 to 2026"; un solo año queda igual.
+const formatPeriod = (period: string) => period.replace(/\s*[-–]\s*/, " to ");
+
+function PastLabel({ className = "" }: { className?: string }) {
+  return (
+    <span className={`font-heading ${className}`}>
+      Our Board{" "}
+      <span className="font-script inline-block px-0.5 text-[1.3em] leading-none">Through</span> the Years
+    </span>
+  );
+}
 
 // En desktop la junta llena el ancho de la carpeta en 4 columnas (los
 // asesores usan las mismas) y la carpeta se desplaza a lo alto.
@@ -134,23 +146,19 @@ function MemberCard({
       <p className="mt-1 w-full px-1 font-serif text-[16px] font-light leading-snug text-texto/90 lg:text-[16px] [overflow-wrap:anywhere]">
         {member.role}
       </p>
+      {/* Juntas anteriores: el periodo, si lo tiene. */}
+      {member.group === "past" && member.period && (
+        <p className="w-full px-1 font-serif text-[16px] font-light leading-snug text-texto/70">{formatPeriod(member.period)}</p>
+      )}
     </li>
   );
 }
 
-// Contenido de la carpeta: la junta y los asesores (o una junta anterior,
-// segun la pestaña elegida), o el perfil del miembro elegido. Se desmonta al
-// cerrar la carpeta, asi que al volver a abrirla siempre arranca en la junta.
-function BoardContent({
-  members,
-  period,
-  onShowCurrent,
-}: {
-  members: BoardMember[];
-  // Junta anterior elegida en las pestañas; null es la actual.
-  period: string | null;
-  onShowCurrent: () => void;
-}) {
+// Contenido de la carpeta: la junta y los asesores (o todas las juntas
+// anteriores, segun la pestaña elegida), o el perfil del miembro elegido. Se
+// desmonta al cerrar la carpeta, asi que al volver a abrirla siempre arranca
+// en la junta actual.
+function BoardContent({ members, past }: { members: BoardMember[]; past: boolean }) {
   // Miembro abierto y donde estaba la foto de su tarjeta al tocarla.
   const [selected, setSelected] = useState<{ member: BoardMember; from: DOMRect | null } | null>(null);
   // Miembro del que se volvio y donde estaba su foto en el perfil: la foto
@@ -159,11 +167,8 @@ function BoardContent({
   const gridRef = useRef<HTMLDivElement>(null);
   const member = selected?.member;
   const profile = member?.profile ?? null;
-  const board = period
-    ? members.filter((m) => m.group === "past" && m.period === period)
-    : members.filter((m) => m.group === "board");
-  const advisors = period ? [] : members.filter((m) => m.group === "advisor");
-
+  const board = members.filter((m) => m.group === (past ? "past" : "board"));
+  const advisors = past ? [] : members.filter((m) => m.group === "advisor");
 
   // Marco de la foto de una tarjeta (el padre de su boton).
   const cardFrame = (name: string) =>
@@ -226,22 +231,24 @@ function BoardContent({
             id="board-title"
             className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[length:clamp(52px,5vw,80px)]"
           >
-            The GATT DC{" "}
-            <span className="font-script inline-block px-1 text-[1.25em] leading-[0.9]">
-              Board
-            </span>
+            {past ? (
+              <>
+                Our Board{" "}
+                <span className="font-script inline-block px-1 text-[1.25em] leading-[0.9]">Through</span> the Years
+              </>
+            ) : (
+              <>
+                The GATT DC{" "}
+                <span className="font-script inline-block px-1 text-[1.25em] leading-[0.9]">
+                  Board
+                </span>
+              </>
+            )}
           </h2>
-          <p className="font-serif text-[16px] font-light text-texto lg:-mt-1 lg:text-[17px]">
-            {period ?? new Date().getFullYear()}
-          </p>
-          {period && (
-            <button
-              type="button"
-              onClick={onShowCurrent}
-              className="mt-3 font-ui text-[16px] text-texto/70 underline underline-offset-2 hover:text-texto"
-            >
-              ← Current board
-            </button>
+          {!past && (
+            <p className="font-serif text-[16px] font-light text-texto lg:-mt-1 lg:text-[17px]">
+              {new Date().getFullYear()}
+            </p>
           )}
         </div>
 
@@ -306,12 +313,12 @@ export default function BoardOverlay({
   origin: BackFolderOrigin;
   highlighted: boolean;
 }) {
-  // Junta anterior elegida en las pestañas (null: la actual).
-  const [period, setPeriod] = useState<string | null>(null);
-  const periods = [...new Set(members.filter((m) => m.group === "past" && m.period).map((m) => m.period!))];
+  // Viendo las juntas anteriores (la pestaña "Our Board Through the Years").
+  const [past, setPast] = useState(false);
+  const hasPast = members.some((m) => m.group === "past");
   // Al cerrar la carpeta vuelve a la junta actual.
   const close = () => {
-    setPeriod(null);
+    setPast(false);
     onClose();
   };
 
@@ -340,35 +347,29 @@ export default function BoardOverlay({
         </FolderTab>
       }
       scroll
+      // Viendo las anteriores, la pestaña principal vuelve a la junta actual.
+      tabAction={past ? { label: "Back to the current board", onClick: () => setPast(false) } : null}
       sideTabs={
-        <div>
-          {periods.map((years, i) => (
-            <button
-              key={years}
-              type="button"
-              onClick={() => setPeriod(period === years ? null : years)}
-              aria-pressed={period === years}
-              aria-label={`Board ${years}`}
-              className="absolute left-full h-14 transition-transform hover:translate-x-1"
-              style={{ top: `calc(3% + 20rem + ${i} * 11.5rem)` }}
-            >
-              <span
-                className="block origin-top-left"
-                style={{ transform: "rotate(90deg) translateY(-100%)" }}
-              >
-                <FolderTab fill={period === years ? "var(--color-naranja)" : PAST_BOARD_COLOR} size="lg">
-                  <span className="font-heading text-[22px] text-white">
-                    {years}
-                  </span>
-                </FolderTab>
-              </span>
-            </button>
-          ))}
-        </div>
+        hasPast && (
+          <button
+            type="button"
+            onClick={() => setPast((v) => !v)}
+            aria-pressed={past}
+            aria-label="Our Board Through the Years"
+            className="absolute left-full h-14 transition-transform hover:translate-x-1"
+            style={{ top: "calc(3% + 20rem)" }}
+          >
+            <span className="block origin-top-left" style={{ transform: "rotate(90deg) translateY(-100%)" }}>
+              <FolderTab fill={past ? "var(--color-naranja)" : PAST_BOARD_COLOR} size="lg">
+                <PastLabel className="text-[22px] text-white" />
+              </FolderTab>
+            </span>
+          </button>
+        )
       }
     >
-      {/* Se vuelve a montar al cambiar de junta (cierra el perfil abierto). */}
-      <BoardContent key={period ?? "current"} members={members} period={period} onShowCurrent={() => setPeriod(null)} />
+      {/* Se vuelve a montar al cambiar de vista (cierra el perfil abierto). */}
+      <BoardContent key={past ? "past" : "current"} members={members} past={past} />
     </BackFolderOverlay>
   );
 }

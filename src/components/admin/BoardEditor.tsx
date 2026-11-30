@@ -28,7 +28,7 @@ const PRIMARY =
 const SMALL =
   "inline-flex items-center rounded-full border border-texto/30 px-3 py-1 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-40";
 
-const GROUP_LABELS: Record<BoardGroup, string> = { board: "Board", advisor: "Advisors", past: "Past boards" };
+const GROUP_LABELS: Record<BoardGroup, string> = { board: "Board", advisor: "Advisors", past: "Our Board Through the Years" };
 const FRAMES = Object.keys(FRAME_COLORS) as BoardFrame[];
 
 // Formulario: el perfil va en textos simples (parrafos separados por una
@@ -122,7 +122,9 @@ function toInput(form: Form): BoardMemberInput {
 
 function problem(form: Form): string | null {
   if (!form.name.trim() || !form.role.trim()) return "Add the name and the role.";
-  if (form.group === "past" && !/^\d{4}\s*[-–]\s*\d{4}$/.test(form.period.trim())) return "Past boards need a period, like 2020-2025.";
+  // Periodo opcional: un año o un rango.
+  if (form.group === "past" && form.period.trim() && !/^\d{4}(\s*[-–]\s*\d{4})?$/.test(form.period.trim()))
+    return "The period must look like 2025 or 2025-2026.";
   if (form.linkedinUrl.trim() && !/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\/\S+$/i.test(form.linkedinUrl.trim())) {
     return "The LinkedIn link must look like https://www.linkedin.com/in/name";
   }
@@ -197,8 +199,8 @@ function MemberForm({ member, group, onDone }: { member?: BoardMember; group: Bo
           </select>
         </Field>
         {form.group === "past" && (
-          <Field label="Period" hint="It becomes a tab on the side of the folder.">
-            <input value={form.period} onChange={(e) => set({ period: e.target.value })} placeholder="2020-2025" maxLength={20} className={FIELD} />
+          <Field label="Period (optional)" hint="A year (2025) or a range (2025-2026). It shows under the role.">
+            <input value={form.period} onChange={(e) => set({ period: e.target.value })} placeholder="2025-2026" maxLength={20} className={FIELD} />
           </Field>
         )}
         <Field label="Name">
@@ -347,14 +349,11 @@ export default function BoardEditor({ members }: { members: BoardMember[] }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Secciones: junta, asesores y cada junta anterior por periodo.
-  const sections: { key: string; title: string; group: BoardGroup; items: BoardMember[] }[] = [
-    { key: "board", title: GROUP_LABELS.board, group: "board", items: members.filter((m) => m.group === "board") },
-    { key: "advisor", title: GROUP_LABELS.advisor, group: "advisor", items: members.filter((m) => m.group === "advisor") },
-  ];
-  for (const period of [...new Set(members.filter((m) => m.group === "past").map((m) => m.period ?? ""))]) {
-    sections.push({ key: `past:${period}`, title: `Past board ${period}`, group: "past", items: members.filter((m) => m.group === "past" && m.period === period) });
-  }
+  // Secciones: junta, asesores y juntas anteriores (una sola pestaña en la
+  // landing, en el orden de esta lista).
+  const sections: { key: string; title: string; group: BoardGroup; items: BoardMember[] }[] = (["board", "advisor", "past"] as const).map(
+    (group) => ({ key: group, title: GROUP_LABELS[group], group, items: members.filter((m) => m.group === group) }),
+  );
 
   async function run(action: () => Promise<unknown>) {
     setBusy(true);
@@ -401,11 +400,9 @@ export default function BoardEditor({ members }: { members: BoardMember[] }) {
             <h2 id={`board-${section.key}`} className="font-heading text-[24px] font-normal text-texto">
               {section.title}
             </h2>
-            {section.group !== "past" && (
-              <button type="button" onClick={() => setEditing(`new:${section.group}`)} className={SMALL}>
-                + Add {section.group === "board" ? "board member" : "advisor"}
-              </button>
-            )}
+            <button type="button" onClick={() => setEditing(`new:${section.group}`)} className={SMALL}>
+              + Add {section.group === "board" ? "board member" : section.group === "advisor" ? "advisor" : "past board member"}
+            </button>
           </div>
           {editing === `new:${section.group}` && <MemberForm group={section.group} onDone={() => setEditing(null)} />}
           {section.items.length === 0 ? (
@@ -426,6 +423,7 @@ export default function BoardEditor({ members }: { members: BoardMember[] }) {
                         </p>
                         <p className="font-ui text-[16px] text-texto/60">
                           {member.role}
+                          {member.group === "past" && member.period ? ` · ${member.period}` : ""}
                           {member.profile ? " · Full profile" : ""}
                         </p>
                       </div>
@@ -457,15 +455,6 @@ export default function BoardEditor({ members }: { members: BoardMember[] }) {
           )}
         </section>
       ))}
-      <section>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="font-ui text-[16px] text-texto/60">Past boards show up as tabs on the side of the folder, one per period.</p>
-          <button type="button" onClick={() => setEditing("new:past")} className={SMALL}>
-            + Add to a past board
-          </button>
-        </div>
-        {editing === "new:past" && <MemberForm group="past" onDone={() => setEditing(null)} />}
-      </section>
     </div>
   );
 }
