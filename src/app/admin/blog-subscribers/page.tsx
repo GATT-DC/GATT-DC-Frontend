@@ -18,14 +18,14 @@ export default async function BlogSubscribersPage() {
     <MemberShell name={name} current="/admin/users" isAdmin>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[48px]">
-          Blog <span className="font-script text-[1.15em] text-modulo">subscribers</span>
+          Blog <span className="font-script text-[1.15em] text-modulo">Subscribers</span>
         </h1>
         <div className="flex items-center gap-4">
-          <Link href="/blog-posts" className="font-ui text-[16px] text-primario hover:underline">
-            Blog Posts ↗
-          </Link>
           <Link href="/admin/users" className="font-ui text-[16px] text-primario hover:underline">
             ← Manage members
+          </Link>
+          <Link href="/blog-posts" className="font-ui text-[16px] text-primario hover:underline">
+            Blog Posts ↗
           </Link>
         </div>
       </div>

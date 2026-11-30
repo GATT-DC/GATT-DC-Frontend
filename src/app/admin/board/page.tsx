@@ -22,11 +22,11 @@ export default async function BoardAdminPage() {
           The GATT DC<span className="font-script ml-4 text-[1.15em] text-modulo">Board</span>
         </h1>
         <div className="flex items-center gap-4">
-          <Link href="/#discover-gatt" target="_blank" className="font-ui text-[16px] text-primario hover:underline">
-            View home page ↗
-          </Link>
           <Link href="/admin/users" className="font-ui text-[16px] text-primario hover:underline">
             ← Manage members
+          </Link>
+          <Link href="/#discover-gatt" target="_blank" className="font-ui text-[16px] text-primario hover:underline">
+            View home page ↗
           </Link>
         </div>
       </div>
