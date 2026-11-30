@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import { DISCOVER_FOLDERS, DISCOVER_OPEN_EVENT, discoverHash } from "@/lib/discover";
 import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
-
-// Carpetas de Discover GATT DC: todas viven en esa seccion de la landing.
-const DISCOVER_ITEMS = ["About Us", "What We Do", "Our Mission", "The GATT DC Board", "Our Community"];
 
 const ITEM =
   "font-heading flex w-full items-center justify-between border-b border-texto/20 py-3 text-left text-[28px] leading-tight text-texto transition-colors sm:text-[32px]";
@@ -23,10 +22,7 @@ const RAINBOW = [
   "hover:border-azul hover:text-azul focus-visible:border-azul focus-visible:text-azul",
   "hover:border-morado hover:text-morado focus-visible:border-morado focus-visible:text-morado",
 ];
-const rainbow = (index: number) => RAINBOW[index % RAINBOW.length];
-const item = (index: number) => `${ITEM} ${rainbow(index)}`;
-// Opciones de Discover GATT DC: los mismos colores, en orden.
-const subItem = (index: number) => `${SUB_ITEM} ${rainbow(index)}`;
+const item = (index: number) => `${ITEM} ${RAINBOW[index % RAINBOW.length]}`;
 
 function PlusIcon({ open }: { open: boolean }) {
   return (
@@ -49,6 +45,7 @@ export default function SideMenu({
   onClose: () => void;
   signedIn: boolean;
 }) {
+  const pathname = usePathname();
   const titleId = useId();
   const discoverId = useId();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -148,8 +145,23 @@ export default function SideMenu({
                 className={`grid transition-[grid-template-rows] duration-300 ${discoverOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
               >
                 <ul className="min-h-0 overflow-hidden">
-                  {DISCOVER_ITEMS.map((label, i) => (
-                    <li key={label}>{link("/#discover-gatt", label, subItem(i))}</li>
+                  {/* Cada opcion con el color de su carpeta: baja hasta Discover
+                      GATT DC y la abre (desde otra pagina, va a la landing). */}
+                  {DISCOVER_FOLDERS.map((folder) => (
+                    <li key={folder.id}>
+                      <Link
+                        href={`/${discoverHash(folder.id)}`}
+                        onClick={(e) => {
+                          onClose();
+                          if (pathname !== "/") return;
+                          e.preventDefault();
+                          window.dispatchEvent(new CustomEvent(DISCOVER_OPEN_EVENT, { detail: folder.id }));
+                        }}
+                        className={`${SUB_ITEM} ${folder.hover}`}
+                      >
+                        {folder.label}
+                      </Link>
+                    </li>
                   ))}
                 </ul>
               </div>
