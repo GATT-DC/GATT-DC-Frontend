@@ -348,20 +348,24 @@ export default function BoardOverlay({
       }
       scroll
       // Viendo las anteriores, la pestaña principal vuelve a la junta actual.
-      tabAction={past ? { label: "Back to the current board", onClick: () => setPast(false) } : null}
+      tabAction={past ? { label: "Back to the current board", onClick: () => setPast(false), fill: PAST_BOARD_COLOR } : null}
       sideTabs={
         hasPast && (
+          // Justo debajo de la pestaña principal. En lg, como en el diseño:
+          // nace del borde de la hoja, sobre la franja naranja (no sobresale
+          // como la principal); en celular va al nivel de la principal.
           <button
             type="button"
             onClick={() => setPast((v) => !v)}
             aria-pressed={past}
             aria-label="Our Board Through the Years"
-            className="absolute left-full h-14 transition-transform hover:translate-x-1"
-            style={{ top: "calc(3% + 20rem)" }}
+            className="absolute left-full h-10 lg:left-[calc(100%-var(--sheet-gap))] lg:h-14"
+            style={{ top: "calc(3% + var(--main-tab-length, 20rem))" }}
           >
             <span className="block origin-top-left" style={{ transform: "rotate(90deg) translateY(-100%)" }}>
-              <FolderTab fill={past ? "var(--color-naranja)" : PAST_BOARD_COLOR} size="lg">
-                <PastLabel className="text-[22px] text-white" />
+              {/* La pestaña activa va en naranja fuerte y la otra en el suave. */}
+              <FolderTab fill={past ? "var(--color-naranja)" : PAST_BOARD_COLOR} size="lg" className="max-lg:h-10">
+                <PastLabel className="text-[17px] text-white lg:text-[22px]" />
               </FolderTab>
             </span>
           </button>
