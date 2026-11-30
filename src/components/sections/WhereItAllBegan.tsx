@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
 
 type TitleLayout = "right" | "bottom-left" | "bottom-right" | "center" | "top";
 
@@ -117,169 +118,210 @@ export default function WhereItAllBegan() {
   // scroll vertical (animado) mueve los slides en horizontal.
   useEffect(() => {
     const last = SLIDES.length - 1;
-    let animation = 0;
-    let animating = false;
-    let lastWheelAt = 0;
-    let settleTimer = 0;
-    let entryLocked = false;
+    const coarse = window.matchMedia("(pointer: coarse)");
+    let teardown = coarse.matches ? setupTouch() : setupDesktop();
+    // Si el tipo de pantalla cambia sin recargar (p. ej. el modo celular del
+    // navegador), se pasa al otro modo.
+    const onPointerChange = () => {
+      teardown();
+      teardown = coarse.matches ? setupTouch() : setupDesktop();
+    };
+    coarse.addEventListener("change", onPointerChange);
+    return () => {
+      coarse.removeEventListener("change", onPointerChange);
+      teardown();
+    };
 
-    // Posiciones de scroll de la seccion: inicio y alto de cada slide.
-    function metrics() {
-      const wrapper = wrapperRef.current;
-      if (!wrapper) return null;
-      const top = wrapper.getBoundingClientRect().top + window.scrollY;
-      const stepY = (wrapper.offsetHeight - window.innerHeight) / last;
-      return { top, stepY, end: top + stepY * last };
-    }
-
-    function scrollToSlide(index: number) {
-      const m = metrics();
-      if (!m) return;
-      scrollToY(m.top + Math.max(0, Math.min(last, index)) * m.stepY, m.stepY);
-    }
-
-    // Desplazamiento animado de la pagina; la duracion es proporcional a la
-    // distancia (un slide completo dura SNAP_MS).
-    function scrollToY(to: number, stepY: number) {
-      const from = window.scrollY;
-      if (Math.abs(to - from) < 1) return;
-      cancelAnimationFrame(animation);
-      animating = true;
-      const start = performance.now();
-      const duration =
-        SNAP_MS * Math.min(1, Math.max(0.45, Math.abs(to - from) / stepY));
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - start) / duration);
-        window.scrollTo(0, from + (to - from) * easeInOutCubic(t));
-        if (t < 1) {
-          animation = requestAnimationFrame(tick);
-        } else {
-          animating = false;
-        }
-      };
-      animation = requestAnimationFrame(tick);
-    }
-
-    // Slide actual (fraccionario) o null si la seccion no esta fija.
-    function position() {
-      const m = metrics();
-      if (!m) return null;
-      const y = window.scrollY;
-      if (y < m.top - 1 || y > m.end + 1) return null;
-      return (y - m.top) / m.stepY;
-    }
-
-    function handleWheel(e: WheelEvent) {
-      const now = performance.now();
-      const previousWheelAt = lastWheelAt;
-      const quiet = now - lastWheelAt > WHEEL_QUIET_MS;
-      lastWheelAt = now;
-      // Mientras la pagina se desliza sola no entra scroll nativo.
-      if (animating) {
-        e.preventDefault();
-        return;
-      }
-      const m = metrics();
-      if (!m || Math.abs(e.deltaY) < 1) return;
-      const down = e.deltaY > 0;
-      const y = window.scrollY;
-      const zone = window.innerHeight * ENTRY_ZONE_VH;
-
-      // Entrada: la seccion ya asoma y se sigue hacia ella.
-      if ((down && y < m.top - 1 && y >= m.top - zone) || (!down && y > m.end + 1 && y <= m.end + zone)) {
-        e.preventDefault();
-        entryLocked = true;
-        scrollToY(down ? m.top : m.end, m.stepY);
-        return;
-      }
-
-      const pos = position();
-      if (pos === null) return;
-      // En los extremos el scroll sigue normal hacia fuera de la seccion.
-      if ((down && pos >= last - 0.01) || (!down && pos <= 0.01)) {
-        entryLocked = false;
-        return;
-      }
-      e.preventDefault();
-      if (entryLocked) {
-        if (now - previousWheelAt < ENTRY_QUIET_MS) return;
-        entryLocked = false;
-      }
-      if (!quiet) return;
-      scrollToSlide(down ? Math.floor(pos + 0.01) + 1 : Math.ceil(pos - 0.01) - 1);
-    }
-
-    // Barra de scroll, teclado o touch: al terminar, acomoda el slide mas
-    // cercano.
-    function settle() {
-      if (animating) return;
-      const pos = position();
-      if (pos === null) return;
-      const nearest = Math.round(pos);
-      if (Math.abs(pos - nearest) > 0.005) scrollToSlide(nearest);
-    }
-
-    let frame = 0;
-
-    function update() {
-      frame = 0;
-      const wrapper = wrapperRef.current;
+    // Pantallas tactiles: los slides se deslizan con el dedo (scroll
+    // horizontal nativo con iman por slide) y la barra sigue ese avance.
+    // Mover la pagina por codigo peleaba con la inercia del dedo.
+    function setupTouch(): () => void {
       const track = trackRef.current;
       const bar = barRef.current;
-      if (!wrapper || !track || !bar) return;
-      const rect = wrapper.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      const progress =
-        scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
-      const offset = progress * last;
-      const step = wrapper.clientWidth + SLIDE_GAP_PX;
-      track.style.transform = `translate3d(${-offset * step}px, 0, 0)`;
-      bar.style.width = `${((1 + offset) / SLIDES.length) * 100}%`;
+      if (!track || !bar) return () => {};
+      track.style.transform = "";
+      const onTrackScroll = () => {
+        const max = track.scrollWidth - track.clientWidth;
+        const progress = max > 0 ? Math.min(1, Math.max(0, track.scrollLeft / max)) : 0;
+        bar.style.width = `${((1 + progress * last) / SLIDES.length) * 100}%`;
+      };
+      onTrackScroll();
+      track.addEventListener("scroll", onTrackScroll, { passive: true });
+      window.addEventListener("resize", onTrackScroll);
+      return () => {
+        track.removeEventListener("scroll", onTrackScroll);
+        window.removeEventListener("resize", onTrackScroll);
+      };
     }
 
-    function requestUpdate() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
+    // Computador: el scroll vertical mueve los slides.
+    function setupDesktop(): () => void {
+      let animation = 0;
+      let animating = false;
+      let lastWheelAt = 0;
+      let settleTimer = 0;
+      let entryLocked = false;
 
-    function handleScroll() {
-      requestUpdate();
-      window.clearTimeout(settleTimer);
-      if (!animating) settleTimer = window.setTimeout(settle, SETTLE_MS);
-    }
+      // Posiciones de scroll de la seccion: inicio y alto de cada slide.
+      function metrics() {
+        const wrapper = wrapperRef.current;
+        if (!wrapper) return null;
+        const top = wrapper.getBoundingClientRect().top + window.scrollY;
+        const stepY = (wrapper.offsetHeight - window.innerHeight) / last;
+        return { top, stepY, end: top + stepY * last };
+      }
 
-    update();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("wheel", handleWheel, { passive: false });
-    window.addEventListener("resize", requestUpdate);
-    return () => {
-      cancelAnimationFrame(frame);
-      cancelAnimationFrame(animation);
-      window.clearTimeout(settleTimer);
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("wheel", handleWheel);
-      window.removeEventListener("resize", requestUpdate);
-    };
+      function scrollToSlide(index: number) {
+        const m = metrics();
+        if (!m) return;
+        scrollToY(m.top + Math.max(0, Math.min(last, index)) * m.stepY, m.stepY);
+      }
+
+      // Desplazamiento animado de la pagina; la duracion es proporcional a la
+      // distancia (un slide completo dura SNAP_MS).
+      function scrollToY(to: number, stepY: number) {
+        const from = window.scrollY;
+        if (Math.abs(to - from) < 1) return;
+        cancelAnimationFrame(animation);
+        animating = true;
+        const start = performance.now();
+        const duration =
+          SNAP_MS * Math.min(1, Math.max(0.45, Math.abs(to - from) / stepY));
+        const tick = (now: number) => {
+          const t = Math.min(1, (now - start) / duration);
+          window.scrollTo(0, from + (to - from) * easeInOutCubic(t));
+          if (t < 1) {
+            animation = requestAnimationFrame(tick);
+          } else {
+            animating = false;
+          }
+        };
+        animation = requestAnimationFrame(tick);
+      }
+
+      // Slide actual (fraccionario) o null si la seccion no esta fija.
+      function position() {
+        const m = metrics();
+        if (!m) return null;
+        const y = window.scrollY;
+        if (y < m.top - 1 || y > m.end + 1) return null;
+        return (y - m.top) / m.stepY;
+      }
+
+      function handleWheel(e: WheelEvent) {
+        const now = performance.now();
+        const previousWheelAt = lastWheelAt;
+        const quiet = now - lastWheelAt > WHEEL_QUIET_MS;
+        lastWheelAt = now;
+        // Mientras la pagina se desliza sola no entra scroll nativo.
+        if (animating) {
+          e.preventDefault();
+          return;
+        }
+        const m = metrics();
+        if (!m || Math.abs(e.deltaY) < 1) return;
+        const down = e.deltaY > 0;
+        const y = window.scrollY;
+        const zone = window.innerHeight * ENTRY_ZONE_VH;
+
+        // Entrada: la seccion ya asoma y se sigue hacia ella.
+        if ((down && y < m.top - 1 && y >= m.top - zone) || (!down && y > m.end + 1 && y <= m.end + zone)) {
+          e.preventDefault();
+          entryLocked = true;
+          scrollToY(down ? m.top : m.end, m.stepY);
+          return;
+        }
+
+        const pos = position();
+        if (pos === null) return;
+        // En los extremos el scroll sigue normal hacia fuera de la seccion.
+        if ((down && pos >= last - 0.01) || (!down && pos <= 0.01)) {
+          entryLocked = false;
+          return;
+        }
+        e.preventDefault();
+        if (entryLocked) {
+          if (now - previousWheelAt < ENTRY_QUIET_MS) return;
+          entryLocked = false;
+        }
+        if (!quiet) return;
+        scrollToSlide(down ? Math.floor(pos + 0.01) + 1 : Math.ceil(pos - 0.01) - 1);
+      }
+
+      // Barra de scroll, teclado o touch: al terminar, acomoda el slide mas
+      // cercano.
+      function settle() {
+        if (animating) return;
+        const pos = position();
+        if (pos === null) return;
+        const nearest = Math.round(pos);
+        if (Math.abs(pos - nearest) > 0.005) scrollToSlide(nearest);
+      }
+
+      let frame = 0;
+
+      function update() {
+        frame = 0;
+        const wrapper = wrapperRef.current;
+        const track = trackRef.current;
+        const bar = barRef.current;
+        if (!wrapper || !track || !bar) return;
+        const rect = wrapper.getBoundingClientRect();
+        const scrollable = rect.height - window.innerHeight;
+        const progress =
+          scrollable > 0 ? Math.min(1, Math.max(0, -rect.top / scrollable)) : 0;
+        const offset = progress * last;
+        const step = wrapper.clientWidth + SLIDE_GAP_PX;
+        track.style.transform = `translate3d(${-offset * step}px, 0, 0)`;
+        bar.style.width = `${((1 + offset) / SLIDES.length) * 100}%`;
+      }
+
+      function requestUpdate() {
+        if (!frame) frame = requestAnimationFrame(update);
+      }
+
+      function handleScroll() {
+        requestUpdate();
+        window.clearTimeout(settleTimer);
+        if (!animating) settleTimer = window.setTimeout(settle, SETTLE_MS);
+      }
+
+      update();
+      window.addEventListener("scroll", handleScroll, { passive: true });
+      window.addEventListener("wheel", handleWheel, { passive: false });
+      window.addEventListener("resize", requestUpdate);
+      return () => {
+        cancelAnimationFrame(frame);
+        cancelAnimationFrame(animation);
+        window.clearTimeout(settleTimer);
+        window.removeEventListener("scroll", handleScroll);
+        window.removeEventListener("wheel", handleWheel);
+        window.removeEventListener("resize", requestUpdate);
+      };
+    }
   }, []);
 
   return (
     <section
       id="where-it-all-began"
       ref={wrapperRef}
-      className="relative bg-fondo"
-      style={{ height: `${(1 + (SLIDES.length - 1) * SLIDE_SCROLL_VH) * 100}vh` }}
+      // En pantallas tactiles la seccion tiene su alto natural y los slides
+      // se deslizan en horizontal (ver el efecto).
+      className="relative h-[var(--section-height)] bg-fondo pointer-coarse:h-auto"
+      style={{ "--section-height": `${(1 + (SLIDES.length - 1) * SLIDE_SCROLL_VH) * 100}vh` } as CSSProperties}
     >
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pointer-coarse:static pointer-coarse:h-auto pointer-coarse:py-16">
         <div
           ref={trackRef}
-          className="flex will-change-transform"
-          style={{ gap: SLIDE_GAP_PX }}
+          className="flex gap-[var(--slide-gap)] will-change-transform pointer-coarse:snap-x pointer-coarse:snap-mandatory pointer-coarse:gap-4 pointer-coarse:overflow-x-auto pointer-coarse:overscroll-x-contain pointer-coarse:[scrollbar-width:none] pointer-coarse:[&::-webkit-scrollbar]:hidden"
+          style={{ "--slide-gap": `${SLIDE_GAP_PX}px` } as CSSProperties}
         >
           {SLIDES.map((slide) => {
             const layout = TITLE_LAYOUTS[slide.layout];
             return (
               <div
                 key={slide.image}
-                className="flex w-full shrink-0 flex-col gap-8 lg:flex-row lg:items-center lg:gap-0"
+                className="flex w-full shrink-0 flex-col gap-8 lg:flex-row lg:items-center lg:gap-0 pointer-coarse:snap-center pointer-coarse:snap-always"
               >
                 <div className={`w-full lg:shrink-0 ${IMAGE_WIDTH}`}>
                   <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[3/2]">

@@ -173,6 +173,16 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
     "about" | "what-we-do" | "board" | "mission" | "community" | null
   >(null);
   const open = openFolder === "about";
+  // Tarjeta del Board en celular: las fotos de los primeros de la junta
+  // actual (las de /public; las subidas a S3 no pasan por next/image).
+  const boardPreview = useMemo(
+    () =>
+      board
+        .filter((m) => m.group === "board" && m.photoUrl?.startsWith("/"))
+        .slice(0, 3)
+        .map((m) => ({ src: m.photoUrl!, alt: "" })),
+    [board],
+  );
   const whatWeDoOpen = openFolder === "what-we-do";
   const openerRef = useRef<HTMLButtonElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -347,8 +357,9 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
       style={{ overflowX: "clip" }}
     >
       <div className="flex flex-col gap-10 lg:flex-row lg:items-end">
-        <h2 className="font-heading px-6 text-[48px] font-normal leading-none text-texto lg:flex lg:shrink-0 lg:justify-center lg:pl-10 lg:pr-2 lg:text-[72px]">
-          <span className="lg:rotate-180 lg:[writing-mode:vertical-rl]">
+        <h2 className="font-heading px-6 text-[36px] font-normal leading-none text-texto min-[400px]:text-[42px] sm:text-[48px] lg:flex lg:shrink-0 lg:justify-center lg:pl-10 lg:pr-2 lg:text-[72px]">
+          {/* En celular va en una sola linea. */}
+          <span className="whitespace-nowrap lg:rotate-180 lg:whitespace-normal lg:[writing-mode:vertical-rl]">
             {/* En vertical el interlineado se vuelve ancho: en lg se ajusta
                 para que no separe el titulo de las carpetas. */}
             <span className="font-script inline-block px-1 text-[1.3em] leading-normal lg:leading-none">
@@ -635,10 +646,8 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
                 />
               </div>
             }
-            photos={[
-              { src: "eventonetworking.png", alt: "" },
-              { src: "whoweare.png", alt: "" },
-            ]}
+            // Las mismas fotos de adentro de cada carpeta.
+            photos={[{ src: "capitolio.png", alt: "" }]}
             onOpen={() => openFromCard("about")}
             isOpen={fromCards && open}
             tabRef={cardAboutTabRef}
@@ -650,11 +659,7 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
             label={<TabLabel lead="What We" accent="Do" color="#ffffff" />}
             title={<CardTitle lead="What We" accent="Do" color="var(--color-amarillo)" />}
             tagline="Dialogue, connections and career growth"
-            photos={[
-              { src: "whoweare.png", alt: "" },
-              { src: "eventonetworking.png", alt: "" },
-              { src: "capitolio.png", alt: "" },
-            ]}
+            photos={[{ src: "what-we-do-card.png", alt: "" }]}
             onOpen={() => openFromCard("what-we-do")}
             isOpen={fromCards && whatWeDoOpen}
             tabRef={cardWhatWeDoTabRef}
@@ -665,11 +670,7 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
             label={<TabLabel lead="Our" accent="Mission" color="#ffffff" />}
             title={<CardTitle lead="Our" accent="Mission" color="var(--color-verde)" />}
             tagline="Why we bring people together"
-            photos={[
-              { src: "eventonetworking.png", alt: "" },
-              { src: "our-mission-meeting-tall.jpg", alt: "" },
-              { src: "whoweare.png", alt: "" },
-            ]}
+            photos={[{ src: "our-mission-meeting.jpg", alt: "" }]}
             onOpen={() => openFromCard("mission")}
             isOpen={fromCards && openFolder === "mission"}
             tabRef={cardMissionTabRef}
@@ -680,11 +681,7 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
             label={<TabLabel lead="The GATT DC" accent="Board" color="#ffffff" />}
             title={<CardTitle lead="The GATT DC" accent="Board" color="var(--color-naranja)" />}
             tagline="Meet the 2026 board"
-            photos={[
-              { src: "Alexa.png", alt: "" },
-              { src: "Ryan.png", alt: "" },
-              { src: "Jordan.png", alt: "" },
-            ]}
+            photos={boardPreview}
             onOpen={() => openFromCard("board")}
             isOpen={fromCards && openFolder === "board"}
             tabRef={cardBoardTabRef}
@@ -696,9 +693,9 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
             title={<CardTitle lead="Our" accent="Community" color="var(--color-rojo)" />}
             tagline="Four decades of connection"
             photos={[
-              { src: "/images/landing/community/group-together.jpg", alt: "" },
-              { src: "eventonetworking.png", alt: "" },
-              { src: "whoweare.png", alt: "" },
+              { src: "/images/landing/community/community-award.png", alt: "" },
+              { src: "/images/landing/community/holiday-party.png", alt: "" },
+              { src: "/images/landing/community/panel-discussion.png", alt: "" },
             ]}
             onOpen={() => openFromCard("community")}
             isOpen={fromCards && openFolder === "community"}

@@ -35,7 +35,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
   return (
     <MemberShell name={`${profile.firstName} ${profile.lastName}`} current="/profile" isAdmin={user.isAdmin === true}>
       <h1 className="font-heading mb-6 text-[44px] font-normal leading-none text-naranja lg:text-[56px]">
-        <span className="font-script mr-2 text-[1.15em]">My</span>profile
+        <span className="font-script mr-4 text-[1.15em]">My</span>Profile
       </h1>
       <ProfileView user={user} initialProfile={profile} notice={notice} error={error} />
     </MemberShell>

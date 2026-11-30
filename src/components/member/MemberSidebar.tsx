@@ -17,21 +17,21 @@ export type Section = {
 export const SECTIONS: Section[] = [
   {
     script: "My",
-    word: "profile",
+    word: "Profile",
     color: "var(--color-naranja)",
     folder: { back: "#E54A0D", top: "#F26B33", bottom: "#CA3E07" },
     href: "/profile",
   },
   {
     script: "Coming",
-    word: "events",
+    word: "Events",
     color: "var(--color-morado)",
     folder: { back: "#7E5BA0", top: "#C68CF8", bottom: "#7D5BA2" },
     href: "/events",
   },
   {
     script: "Our",
-    word: "blog",
+    word: "Blog",
     color: "var(--color-amarillo)",
     folder: { back: "#EBB800", top: "#E2A800", bottom: "#FFC800" },
     href: "/blog",
@@ -41,7 +41,7 @@ export const SECTIONS: Section[] = [
 // Solo para admins: el panel para gestionar usuarios.
 export const ADMIN_SECTION: Section = {
   script: "Manage",
-  word: "members",
+  word: "Members",
   color: "var(--color-azul)",
   folder: { back: "#0B3EA8", top: "#2272F4", bottom: "#0B3DA6" },
   href: "/admin/users",
