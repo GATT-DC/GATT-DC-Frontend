@@ -13,6 +13,7 @@ import DiscoverCard from "@/components/sections/DiscoverCard";
 import AboutUsOverlay from "@/components/sections/AboutUsOverlay";
 import type { BackFolderOrigin } from "@/components/layout/BackFolderOverlay";
 import type { BoardMember } from "@/lib/api";
+import { DISCOVER_OPEN_EVENT, folderFromHash, type DiscoverFolderId } from "@/lib/discover";
 import BoardOverlay from "@/components/sections/BoardOverlay";
 import CommunityOverlay, { COMMUNITY_PREVIEW } from "@/components/sections/CommunityOverlay";
 import MissionOverlay from "@/components/sections/MissionOverlay";
@@ -350,6 +351,59 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
     setFromCards(true);
     setOpenFolder(id);
   };
+
+  // Desde el menu lateral (o un enlace /#discover-<carpeta>): baja hasta la
+  // seccion y abre esa carpeta. En celular baja hasta su tarjeta y la abre
+  // desde ahi, como al tocarla.
+  useEffect(() => {
+    const cards: Record<DiscoverFolderId, RefObject<HTMLDivElement | null>> = {
+      about: cardAboutBodyRef,
+      "what-we-do": cardWhatWeDoBodyRef,
+      mission: cardMissionBodyRef,
+      board: cardBoardBodyRef,
+      community: cardCommunityBodyRef,
+    };
+    const timers: number[] = [];
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const openFromMenu = (id: DiscoverFolderId) => {
+      timers.splice(0).forEach((t) => window.clearTimeout(t));
+      const mobile = !window.matchMedia("(min-width: 768px)").matches;
+      // Un instante para que el menu termine de cerrarse.
+      later(() => {
+        // Salto directo, sin desplazamiento suave: en el camino esta el
+        // carrusel de Our History, que acomoda la pagina por su cuenta y
+        // dejaba la carpeta abriendose desde otra posicion.
+        const target = mobile ? cards[id].current : document.getElementById("discover-gatt");
+        target?.scrollIntoView({ behavior: "instant", block: mobile ? "center" : "start" });
+        if (mobile) {
+          // Como al tocar la tarjeta.
+          later(() => {
+            setFromCards(true);
+            setOpenFolder(id);
+          }, 150);
+          return;
+        }
+        // Como con el mouse: primero se resalta (toma su color y asoma lo
+        // que guarda) y luego se abre.
+        setSelected(id);
+        later(() => setOpenFolder(id), 550);
+      }, 120);
+    };
+    const onMenu = (e: Event) => openFromMenu((e as CustomEvent<DiscoverFolderId>).detail);
+    // El enlace /#discover-<carpeta>, al cargar o si cambia sin recargar.
+    const onHash = () => {
+      const fromHash = folderFromHash(window.location.hash);
+      if (fromHash) openFromMenu(fromHash);
+    };
+    window.addEventListener(DISCOVER_OPEN_EVENT, onMenu);
+    window.addEventListener("hashchange", onHash);
+    onHash();
+    return () => {
+      window.removeEventListener(DISCOVER_OPEN_EVENT, onMenu);
+      window.removeEventListener("hashchange", onHash);
+      timers.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
 
   return (
     <section
