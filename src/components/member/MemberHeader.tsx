@@ -111,7 +111,9 @@ export default function MemberHeader({
   signInNext?: string;
 }) {
   return (
-    <header className="relative isolate">
+    // z-40: el menu de la cuenta (al tocar el nombre) queda por encima del
+    // contenido de la pagina, p. ej. las carpetas de la izquierda.
+    <header className="relative isolate z-40">
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-[#141414]">
         {background ?? (
           <Image
