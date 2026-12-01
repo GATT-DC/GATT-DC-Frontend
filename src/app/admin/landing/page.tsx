@@ -21,7 +21,7 @@ export default async function LandingContentPage() {
         <h1 className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[48px]">
           <span className="font-script mr-4 text-[1.15em] text-modulo">Landing</span>Content
         </h1>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <Link href="/admin/users" className="rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover">
             Manage members
           </Link>

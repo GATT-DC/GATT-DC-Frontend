@@ -38,7 +38,9 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
         <h1 className="font-heading text-[44px] font-normal leading-none text-texto lg:text-[56px]">
           <span className="font-script mr-4 text-[1.15em] text-modulo">Manage</span>Members
         </h1>
-        <div className="flex items-center gap-4">
+        {/* Bajan de linea si no caben (en celular la fila era mas ancha que la
+            pantalla y la pagina se desplazaba de lado). */}
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <p className="font-ui text-[16px] text-texto/60">
             {result.total} {result.total === 1 ? "account" : "accounts"}
           </p>

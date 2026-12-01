@@ -22,7 +22,9 @@ export default function MemberShell({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-svh bg-fondo">
+    // overflow-x-clip: nada del contenido puede hacer que la pagina se
+    // desplace de lado en celular.
+    <div className="min-h-svh overflow-x-clip bg-fondo">
       <ModuleColor current={current} />
       <MemberHeader name={name} />
       <main className="member-area mx-auto grid max-w-[1920px] grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[120px_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-12">
