@@ -448,7 +448,8 @@ export default function BackFolderOverlay({
             className={`relative isolate mr-[var(--sheet-gap)] mt-4 lg:mt-6 flex-1 overflow-y-auto shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${scroll ? "rounded-tr-[22px]" : "mb-4 rounded-r-[22px] lg:mb-6 lg:overflow-hidden"}`}
             style={{ backgroundColor: interiorColor }}
           >
-            <PaperTexture texture={texture} />
+            {/* Hoja lisa: la textura, anclada al recuadro visible, se cortaba
+                al desplazar y dejaba arriba un gris mas claro. */}
             <div ref={contentRef}>{children}</div>
           </div>
 

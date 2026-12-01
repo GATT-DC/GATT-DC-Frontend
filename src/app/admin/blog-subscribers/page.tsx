@@ -21,10 +21,10 @@ export default async function BlogSubscribersPage() {
           Blog <span className="font-script text-[1.15em] text-modulo">Subscribers</span>
         </h1>
         <div className="flex items-center gap-4">
-          <Link href="/admin/users" className="font-ui text-[16px] text-primario hover:underline">
+          <Link href="/admin/users" className="rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover">
             Manage members
           </Link>
-          <Link href="/blog-posts" className="font-ui text-[16px] text-primario hover:underline">
+          <Link href="/blog-posts" className="rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover">
             Blog Posts
           </Link>
         </div>

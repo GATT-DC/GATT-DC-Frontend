@@ -326,7 +326,8 @@ export default function AboutUsOverlay({
             className="relative isolate mr-7 mt-4 sm:mr-8 lg:mr-11 lg:mt-6 flex-1 overflow-y-auto rounded-tr-[22px] shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             style={{ backgroundColor: OPEN_FOLDER_COLOR }}
           >
-            <PaperTexture texture="about-us" />
+            {/* Hoja lisa: la textura, anclada al recuadro visible, se cortaba
+                al desplazar y dejaba arriba un gris mas claro. */}
             <div
               ref={contentRef}
               className="relative flex flex-col gap-10 px-6 py-12 sm:px-12 lg:flex-row lg:gap-12 lg:py-16 lg:pl-[8%] lg:pr-[4%]"
