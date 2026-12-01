@@ -66,7 +66,7 @@ const BACK_FOLDERS: BackFolder[] = [
           <div className="absolute left-[50%] top-[-14%] w-[46%] rotate-[8deg] bg-white p-[3%] shadow-lg">
             <Image src="/images/landing/community/holiday-party-straight.jpg" alt="" width={900} height={1162} sizes="(min-width: 1024px) 13vw, 110px" className="aspect-[4/3] h-auto w-full object-cover" />
           </div>
-          <Paperclip className="absolute -left-1 -top-7 h-16 w-6 -rotate-6" />
+          <Paperclip className="absolute -left-1 -top-4 h-16 w-6 -rotate-6" />
         </div>
       ),
     },
@@ -101,7 +101,7 @@ const BACK_FOLDERS: BackFolder[] = [
       content: (
         <div className="relative">
           <Image src="/images/landing/discover-gatt/what-we-do-card.png" alt="" width={1152} height={3020} sizes="(min-width: 1024px) 10vw, 95px" className="h-auto w-full" />
-          <Image src="/images/landing/discover-gatt/clipboard-clip.png" alt="" width={132} height={86} className="absolute -right-[30%] top-[10%] h-auto w-[52%] rotate-90 drop-shadow-[0_3px_3px_rgba(0,0,0,0.3)]" />
+          <Image src="/images/landing/discover-gatt/clipboard-clip.png" alt="" width={132} height={86} className="absolute -right-[30%] top-[10%] h-auto w-[52%] rotate-90 drop-shadow-[0_3px_3px_rgba(0,0,0,0.3)] translate-y-[50%]" />
         </div>
       ),
     },
