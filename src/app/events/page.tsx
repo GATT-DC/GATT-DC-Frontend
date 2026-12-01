@@ -44,7 +44,7 @@ function SectionTitle({ children, action }: { children: ReactNode; action?: Reac
 }
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-[18px] bg-superficie p-6 font-serif text-[16px] text-texto/65">{children}</p>;
+  return <p className="rounded-[18px] bg-superficie p-6 font-serif font-light text-[16px] text-texto/65">{children}</p>;
 }
 
 // Tarjeta tipo poster para "My Events": la foto grande y debajo la fecha.

@@ -65,7 +65,7 @@ export default async function BlogPostsPage({ searchParams }: PageProps<"/blog-p
           <h1 className="font-heading text-[52px] font-normal leading-none text-white sm:text-[72px]">
             Blog <span className="font-script text-[1.2em]">Posts</span>
           </h1>
-          <p className="mt-3 font-serif text-[16px] text-white/90 sm:text-[18px]">
+          <p className="mt-3 font-serif font-light text-[16px] text-white/90 sm:text-[18px]">
             Find articles, analysis and news from the GATT DC trade law community.
           </p>
         </div>
@@ -98,7 +98,7 @@ export default async function BlogPostsPage({ searchParams }: PageProps<"/blog-p
           </div>
 
           {articles.items.length === 0 ? (
-            <p className="mt-6 rounded-[18px] bg-superficie p-6 font-serif text-[16px] text-texto/70">
+            <p className="mt-6 rounded-[18px] bg-superficie p-6 font-serif font-light text-[16px] text-texto/70">
               {tag ? "There are no posts on this topic yet." : "There are no posts yet. Check back soon."}
             </p>
           ) : (

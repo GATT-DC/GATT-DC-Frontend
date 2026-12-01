@@ -131,7 +131,7 @@ export default async function DonatePage() {
           </div>
 
           <FundraiserRing progress={progress}>
-            <p className="font-ui text-[16px] text-verde">Recommended</p>
+            <p className="font-ui text-[16px] font-light text-verde">Recommended</p>
             <h2 className="font-heading mt-1 text-[clamp(26px,8cqw,40px)] font-normal leading-none text-texto">
               Donate On
               <span className="font-script block text-[1.1em] leading-[1.15]">Go fund me</span>
@@ -249,7 +249,7 @@ export default async function DonatePage() {
           </div>
         </section>
 
-        <div className="mt-12 space-y-2 border-t border-texto/15 pt-8 font-serif text-[16px] leading-relaxed text-texto/65">
+        <div className="mt-12 space-y-2 border-t border-texto/15 pt-8 font-serif font-light text-[16px] leading-relaxed text-texto/65">
           <p>
             {user
               ? "Use the same email as your GATT DC account when you donate, so we can add the donation to your member profile."

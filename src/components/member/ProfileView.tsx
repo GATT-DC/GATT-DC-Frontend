@@ -24,7 +24,7 @@ const SMALL_BUTTON =
 const PRIMARY_BUTTON =
   "inline-flex items-center rounded-full bg-naranja px-5 py-1.5 font-ui text-[16px] text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50";
 const INPUT =
-  "mt-1 w-full border-b border-texto/25 bg-transparent pb-1.5 font-serif text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-naranja";
+  "mt-1 w-full border-b border-texto/25 bg-transparent pb-1.5 font-serif font-light text-[16px] text-texto outline-none transition-colors placeholder:text-texto/35 focus:border-naranja";
 
 function updateFrom(profile: Profile, overrides: Partial<ProfileUpdate> = {}): ProfileUpdate {
   return {
@@ -146,7 +146,7 @@ function ReadField({ label, children }: { label: string; children: ReactNode }) 
   return (
     <div className="min-w-0">
       <dt className="font-ui text-[16px] text-texto/60">{label}</dt>
-      <dd className="mt-0.5 border-b border-texto/20 pb-1.5 font-serif text-[16px] text-texto [overflow-wrap:anywhere]">
+      <dd className="mt-0.5 border-b border-texto/20 pb-1.5 font-serif font-light text-[16px] text-texto [overflow-wrap:anywhere]">
         {children || <span className="text-texto/40">Not added yet</span>}
       </dd>
     </div>
@@ -423,7 +423,7 @@ function Biography({
             rows={8}
             autoFocus
             placeholder="Share your background, your areas of focus in international trade and what you're looking for in the network."
-            className="w-full resize-y rounded-2xl border border-texto/20 bg-transparent p-4 font-serif text-[16px] leading-[1.5] text-texto outline-none placeholder:text-texto/40 focus:border-naranja"
+            className="w-full resize-y rounded-2xl border border-texto/20 bg-transparent p-4 font-serif font-light text-[16px] leading-[1.5] text-texto outline-none placeholder:text-texto/40 focus:border-naranja"
           />
           <p className="mt-1 text-right font-ui text-[16px] text-texto/50">
             {text.length} / {BIO_MAX}
@@ -595,7 +595,7 @@ function Expertise({
           ))}
         </ul>
       ) : (
-        <p className="mt-4 font-serif text-[16px] text-texto/45">Not added yet</p>
+        <p className="mt-4 font-serif font-light text-[16px] text-texto/45">Not added yet</p>
       )}
 
       <label className="mt-6 flex cursor-pointer items-start gap-3">
@@ -606,7 +606,7 @@ function Expertise({
           onChange={(e) => save({ networkingVisible: e.target.checked })}
           className="mt-1 h-4 w-4 shrink-0 accent-naranja"
         />
-        <span className="font-serif text-[16px] text-texto/85">
+        <span className="font-serif font-light text-[16px] text-texto/85">
           Show my profile to other GATT DC members in Networking (name, photo, organization, position, email, LinkedIn,
           biography and areas of expertise).
         </span>
@@ -664,7 +664,7 @@ function Completion({ profile }: { profile: Profile }) {
         {steps.map((step) => (
           <li
             key={step.label}
-            className={`flex items-center gap-3 font-serif text-[16px] ${step.done ? "text-texto" : "text-texto/45"}`}
+            className={`flex items-center gap-3 font-serif font-light text-[16px] ${step.done ? "text-texto" : "text-texto/45"}`}
           >
             <span aria-hidden="true" className="w-4 text-center">{step.done ? "✓" : "✕"}</span>
             {step.label}
@@ -719,7 +719,7 @@ export default function ProfileView({
                   {profile.firstName} {profile.lastName}
                 </h2>
                 {subtitle.length > 0 && (
-                  <p className="mt-1 font-serif text-[16px] text-texto/85">{subtitle.join("  •  ")}</p>
+                  <p className="mt-1 font-serif font-light text-[16px] text-texto/85">{subtitle.join("  •  ")}</p>
                 )}
                 <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
                   <Badge tone="green">

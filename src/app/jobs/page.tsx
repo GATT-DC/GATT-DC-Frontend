@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const FEATURED = 6;
 
 function Empty({ children }: { children: ReactNode }) {
-  return <p className="rounded-[18px] bg-superficie p-6 font-serif text-[16px] text-texto/65">{children}</p>;
+  return <p className="rounded-[18px] bg-superficie p-6 font-serif font-light text-[16px] text-texto/65">{children}</p>;
 }
 
 function JobList({ jobs, isAdmin }: { jobs: Job[]; isAdmin: boolean }) {
@@ -87,7 +87,7 @@ export default async function JobsPage({ searchParams }: PageProps<"/jobs">) {
                     >
                       <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-naranja/25 text-naranja">{c.icon}</span>
                       <span>
-                        <span className="block font-serif text-[18px] leading-tight text-texto lg:text-[20px]">{c.label}</span>
+                        <span className="block font-serif font-light text-[18px] leading-tight text-texto lg:text-[20px]">{c.label}</span>
                         <span className="block font-ui text-[16px] text-texto/60">
                           {countOf(c.value)} Open {countOf(c.value) === 1 ? "Position" : "Positions"}
                         </span>

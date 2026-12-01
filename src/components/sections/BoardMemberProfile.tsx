@@ -197,7 +197,7 @@ export default function BoardMemberProfile({
         </div>
 
         <div data-profile-enter>
-        <p className="mt-4 font-serif text-[16px]" style={{ color: frame }}>
+        <p className="mt-4 font-serif font-light text-[16px]" style={{ color: frame }}>
           {profile.title}
         </p>
         <h3 className="font-heading text-[28px] font-normal uppercase leading-none text-texto lg:text-[32px]">
@@ -211,7 +211,7 @@ export default function BoardMemberProfile({
         <div className="mt-4 flex items-center gap-3">
           <Logo name={profile.organizationName} path={profile.organizationLogoUrl} />
           <div>
-            <p className="font-serif text-[16px] leading-tight text-texto">
+            <p className="font-serif font-light text-[16px] leading-tight text-texto">
               {profile.organizationName}
             </p>
             <p className="font-serif text-[16px] font-light text-texto/60">
@@ -222,7 +222,7 @@ export default function BoardMemberProfile({
 
         <hr className="my-4 border-texto/25" />
         <div className="flex items-center justify-between gap-4">
-          <p className="font-serif text-[16px] text-texto">Connect with {firstName}</p>
+          <p className="font-serif font-light text-[16px] text-texto">Connect with {firstName}</p>
           <div className="flex items-center gap-3 text-texto">
             {linkedin && (
               <a
@@ -251,7 +251,7 @@ export default function BoardMemberProfile({
 
       {/* Perfil por secciones. */}
       <div className="space-y-6">
-        <p data-profile-enter className="font-serif text-[16px]" style={{ color: frame }}>
+        <p data-profile-enter className="font-serif font-light text-[16px]" style={{ color: frame }}>
           Meet the Board
         </p>
         {sections.map((section, i) => (

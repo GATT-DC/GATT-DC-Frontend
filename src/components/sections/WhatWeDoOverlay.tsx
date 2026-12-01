@@ -71,6 +71,9 @@ export default function WhatWeDoOverlay({
       texture="what-we-do"
       coverColor={COVER_COLOR}
       interiorColor={OPEN_FOLDER_COLOR}
+      // Se desplaza (como Mission y Community) en vez de encogerse para
+      // caber: el texto queda del mismo tamaño en todas las carpetas.
+      scroll
       coveringTab={
         <FolderTab fill={aboutDimmed ? "var(--color-carpeta-atenuada)" : "var(--color-azul)"}>
           <span
@@ -120,7 +123,7 @@ export default function WhatWeDoOverlay({
           <p className="font-heading text-[16px] text-[#262626] lg:text-[length:clamp(16px,2vh,19px)]">
             Connecting people | Sharing knowledge | Building community.
           </p>
-          <p className="mt-6 font-serif text-[16px] leading-[1.35] text-[#1f1f1f] lg:mt-[clamp(0.75rem,2vh,1.5rem)] lg:text-[length:clamp(16px,1.7vh,18px)]">
+          <p className="mt-6 font-serif text-[17px] font-light leading-[1.35] text-[#1f1f1f] lg:mt-[clamp(0.75rem,2vh,1.5rem)] lg:text-[18px]">
             We bring together LGBTQ+ professionals and allies in
             international trade through conversations, professional
             connections, and opportunities to learn and grow. Our programs
@@ -134,7 +137,7 @@ export default function WhatWeDoOverlay({
                 <h3 className="font-heading pl-1 text-[17px] text-[#262626] lg:text-[length:clamp(16px,2vh,19px)]">
                   {i + 1}.&nbsp; {pillar.title}
                 </h3>
-                <p className="mt-2 font-serif text-[16px] leading-[1.35] text-[#1f1f1f] lg:text-[length:clamp(16px,1.7vh,18px)]">
+                <p className="mt-2 font-serif text-[17px] font-light leading-[1.35] text-[#1f1f1f] lg:text-[18px]">
                   {pillar.text}
                 </p>
               </li>

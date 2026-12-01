@@ -154,7 +154,7 @@ export default function NetworkingView({ members, myAreas }: { members: NetworkM
           Meet the GATT DC
           <span className="font-script block text-[1.2em] leading-[1.1]">Network</span>
         </h1>
-        <p className="mt-3 font-serif text-[16px] text-texto/80 sm:text-[17px]">
+        <p className="mt-3 font-serif font-light text-[16px] text-texto/80 sm:text-[17px]">
           Search members by name, organization or area of expertise
         </p>
       </div>
@@ -195,7 +195,7 @@ export default function NetworkingView({ members, myAreas }: { members: NetworkM
             <h2 id="network-results" className="font-heading text-[28px] font-normal leading-none text-texto">
               Search Results
             </h2>
-            <p className="mt-1 font-serif text-[16px] text-texto/65" aria-live="polite">
+            <p className="mt-1 font-serif font-light text-[16px] text-texto/65" aria-live="polite">
               ({results.length} Found)
             </p>
           </div>
@@ -214,14 +214,14 @@ export default function NetworkingView({ members, myAreas }: { members: NetworkM
         </div>
 
         {results.length === 0 ? (
-          <p className="mt-6 rounded-[18px] bg-superficie p-6 font-serif text-[16px] text-texto/70">{empty}</p>
+          <p className="mt-6 rounded-[18px] bg-superficie p-6 font-serif font-light text-[16px] text-texto/70">{empty}</p>
         ) : (
           <ul className="mt-4">
             {results.map((m) => (
               <li key={m.id} className="flex items-center gap-4 border-b border-texto/15 py-4">
                 <MemberAvatar member={m} size="md" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-serif text-[18px] leading-tight text-texto">
+                  <p className="font-serif font-light text-[18px] leading-tight text-texto">
                     {m.firstName} {m.lastName}
                   </p>
                   <p className="mt-0.5 truncate font-ui text-[16px] text-texto/60">

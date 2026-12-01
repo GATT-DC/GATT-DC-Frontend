@@ -72,7 +72,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
       <UserFilters values={values} types={types} />
 
       {result.items.length === 0 ? (
-        <p className="mt-8 rounded-[22px] bg-superficie p-8 text-center font-serif text-[16px] text-texto/70">
+        <p className="mt-8 rounded-[22px] bg-superficie p-8 text-center font-serif font-light text-[16px] text-texto/70">
           No members match these filters.
         </p>
       ) : (

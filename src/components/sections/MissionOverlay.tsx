@@ -14,7 +14,7 @@ const INTERIOR_COLOR = "var(--color-carpeta-interior)";
 const CLIP_GREEN = "#1d7a45";
 
 const PARAGRAPH =
-  "mx-auto max-w-[520px] font-serif text-[16px] font-light leading-[1.35] text-texto lg:max-w-[560px] lg:text-[18px]";
+  "mx-auto max-w-[520px] font-serif text-[17px] font-light leading-[1.35] text-texto lg:max-w-[560px] lg:text-[18px]";
 
 function MissionLabel({ className = "" }: { className?: string }) {
   return (

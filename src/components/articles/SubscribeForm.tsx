@@ -36,7 +36,7 @@ export default function SubscribeForm() {
 
   if (state === "done") {
     return (
-      <p role="status" className="mt-5 rounded-[14px] bg-verde/15 p-4 font-serif text-[16px] text-texto">
+      <p role="status" className="mt-5 rounded-[14px] bg-verde/15 p-4 font-serif font-light text-[16px] text-texto">
         You&apos;re subscribed. We&apos;ll let you know when there are new posts.
       </p>
     );

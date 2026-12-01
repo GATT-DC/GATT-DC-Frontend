@@ -184,3 +184,14 @@ body {
     zoom: 1.1;
   }
 }
+
+/* Selectores con flecha propia: la nativa queda pegada al borde redondeado.
+   La flecha va separada del borde y el texto no la tapa. */
+.select-chevron {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23888888%27 stroke-width=%272.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.9rem;
+  padding-right: 2.5rem;
+}
