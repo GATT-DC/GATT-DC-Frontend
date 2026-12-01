@@ -559,15 +559,18 @@ export default function AdminUserDetail({
 
       {notice && <FormNotice>{notice}</FormNotice>}
 
+      {/* Perfil a la izquierda de tipo de miembro y acceso (alturas
+          parecidas); los aportes, que pueden ser una lista larga o estar
+          vacios, debajo a todo el ancho. */}
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-        <Contributions key={`c${version}`} user={user} onChange={onChange} />
+        <ProfileData key={`p${version}`} user={user} onChange={onChange} />
         <div className="space-y-6">
           <Membership key={`m${version}`} user={user} types={types} onChange={onChange} />
           <Access user={user} isSelf={user.id === currentUserId} onChange={onChange} />
         </div>
       </div>
 
-      <ProfileData key={`p${version}`} user={user} onChange={onChange} />
+      <Contributions key={`c${version}`} user={user} onChange={onChange} />
     </div>
   );
 }
