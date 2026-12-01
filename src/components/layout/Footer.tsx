@@ -115,14 +115,15 @@ export default function Footer() {
       </div>
 
       {/* Cada ilustracion tiene el mismo fondo que la pagina en su tema
-          (#141414 en oscuro, blanco en claro). */}
+          (#141414 en oscuro, blanco en claro). En celular va la version
+          vertical; desde sm, la horizontal. */}
       <Image
         src="/images/fotter/washington-negro-refinado.png"
         alt={ILLUSTRATION_ALT}
         width={3840}
         height={1645}
         sizes="100vw"
-        className="hidden h-auto w-full dark:block"
+        className="hidden h-auto w-full sm:dark:block"
       />
       <Image
         src="/images/fotter/washington_white.png"
@@ -130,7 +131,24 @@ export default function Footer() {
         width={1916}
         height={821}
         sizes="100vw"
-        className="h-auto w-full dark:hidden"
+        className="hidden h-auto w-full sm:block sm:dark:hidden"
+      />
+      {/* mix-blend-lighten: el negro de la imagen toma el fondo de la pagina. */}
+      <Image
+        src="/images/fotter/washington-mobile-dark.webp"
+        alt={ILLUSTRATION_ALT}
+        width={948}
+        height={1272}
+        sizes="100vw"
+        className="hidden h-auto w-full mix-blend-lighten max-sm:dark:block"
+      />
+      <Image
+        src="/images/fotter/washington-mobile-light.webp"
+        alt={ILLUSTRATION_ALT}
+        width={941}
+        height={1156}
+        sizes="100vw"
+        className="h-auto w-full sm:hidden dark:hidden"
       />
     </footer>
   );
