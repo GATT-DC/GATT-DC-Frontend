@@ -24,3 +24,17 @@ export async function getBoardMembers(): Promise<BoardMember[]> {
     return [];
   }
 }
+
+// Numeros reales de la franja "Join Our community": miembros activos y
+// nuevos de este mes. Publico; se refresca cada 5 minutos. null si el backend
+// no responde (la franja usa sus textos por defecto).
+export type CommunityStats = { activeMembers: number; newThisMonth: number };
+
+export async function getCommunityStats(): Promise<CommunityStats | null> {
+  try {
+    const response = await fetch(`${BACKEND_URL}/api/v1/community/stats`, { next: { revalidate: 300, tags: ["community"] } });
+    return response.ok ? ((await response.json()) as CommunityStats) : null;
+  } catch {
+    return null;
+  }
+}

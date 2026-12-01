@@ -2,17 +2,39 @@
 
 import { useEffect, useRef, useState } from "react";
 import Marquee from "@/components/layout/Marquee";
+import type { CommunityStats } from "@/lib/landing";
 
-// Novedades de la franja naranja (se desplaza en bucle).
-const NEWS = [
-  "300+ Active Members",
-  "5 New Members This Month",
-  "Welcome, New Members!",
-];
+const plural = (n: number, one: string, many: string) => `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
 
-export default function JoinCommunity() {
+// Novedades de la franja naranja (se desplaza en bucle). Con los numeros
+// reales; con sesion, cada "Welcome" nombra a un miembro nuevo distinto.
+function newsItems(stats: CommunityStats | null | undefined, names: string[]): string[] {
+  if (!stats) return ["Welcome, New Members!"];
+  const facts = [
+    plural(stats.activeMembers, "Active Member", "Active Members"),
+    ...(stats.newThisMonth > 0 ? [plural(stats.newThisMonth, "New Member This Month", "New Members This Month")] : []),
+  ];
+  if (names.length === 0) return ["Welcome, New Members!", ...facts];
+  return names.flatMap((name) => [`Welcome, ${name}!`, ...facts]);
+}
+
+export default function JoinCommunity({ stats }: { stats?: CommunityStats | null }) {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  // Nombres de los miembros nuevos de este mes (solo con sesion; sin sesion
+  // el backend responde 401 y la franja dice "Welcome, New Members!").
+  const [names, setNames] = useState<string[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/v1/community/new-members", { credentials: "include" })
+      .then((r) => (r.ok ? (r.json() as Promise<string[]>) : []))
+      .then((list) => !cancelled && setNames(list))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   // Aparicion al entrar en pantalla (y se reinicia al salir), como History.
   useEffect(() => {
@@ -42,9 +64,9 @@ export default function JoinCommunity() {
       {/* La seccion ocupa una pantalla completa: la franja queda bajo la
           navbar (pt-16 / sm:pt-24 = su alto) y el contenido se centra en el resto. */}
       <Marquee speed={85} className="bg-naranja py-1.5">
-        {NEWS.map((item) => (
+        {newsItems(stats, names).map((item, i) => (
           <span
-            key={item}
+            key={`${i}-${item}`}
             className="font-heading flex items-center whitespace-nowrap text-[18px] text-white lg:text-[20px]"
           >
             <span className="px-8">{item}</span>
