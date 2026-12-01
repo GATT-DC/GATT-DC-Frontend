@@ -20,7 +20,7 @@ export default async function BlogSubscribersPage() {
         <h1 className="font-heading text-[40px] font-normal leading-none text-texto lg:text-[48px]">
           Blog <span className="font-script text-[1.15em] text-modulo">Subscribers</span>
         </h1>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           <Link href="/admin/users" className="rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover">
             Manage members
           </Link>
