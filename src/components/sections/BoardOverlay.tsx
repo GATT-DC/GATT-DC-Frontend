@@ -374,10 +374,10 @@ export default function BoardOverlay({
               onClick={() => setPast(true)}
               aria-pressed={past}
               aria-label="Our Board Through the Years"
-              className="absolute left-full h-10 lg:left-[calc(100%-var(--sheet-gap)+0.625rem)] lg:h-14"
-              // Empieza a tres cuartos de la pestaña principal (queda debajo
-              // de ella), como en el diseño.
-              style={{ top: "calc(3% + var(--main-tab-length, 20rem) * 0.75)" }}
+              // En lg empieza a tres cuartos de la pestaña principal (queda
+              // debajo de ella), como en el diseño. En celular van al mismo
+              // nivel: arranca donde termina la principal, sin encimarse.
+              className="absolute left-full top-[calc(3%+var(--main-tab-length,20rem))] h-10 lg:left-[calc(100%-var(--sheet-gap)+0.625rem)] lg:top-[calc(3%+var(--main-tab-length,20rem)*0.75)] lg:h-14"
             >
               <span className="block origin-top-left" style={{ transform: "rotate(90deg) translateY(-100%)" }}>
                 <FolderTab fill={PAST_BOARD_COLOR} size="lg" className="max-lg:h-10">
