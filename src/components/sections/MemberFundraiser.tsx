@@ -73,7 +73,9 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
       {/* @container: el titulo se escala con el tamano del anillo (cqw). */}
       <div
         ref={ringRef}
-        className="@container relative mx-auto aspect-square w-full max-w-[600px] lg:max-w-[820px]"
+        // En celular el anillo usa todo el ancho de la pantalla (mas grande);
+        // el texto de adentro mantiene su tamaño.
+        className="@container relative mx-auto aspect-square w-full max-w-[600px] max-sm:-mx-6 max-sm:w-[calc(100%+3rem)] max-sm:max-w-none lg:max-w-[820px]"
       >
         <svg
           viewBox={`0 0 ${SIZE} ${SIZE}`}
@@ -157,7 +159,7 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
           <p className="hidden font-serif text-[16px] font-light text-texto sm:block sm:text-[18px] lg:text-[20px]">
             GATT DC Member Fundraiser
           </p>
-          <h2 className="font-heading text-[clamp(24px,7.5cqw,62px)] font-normal leading-none text-texto sm:mt-3">
+          <h2 className="font-heading text-[26px] font-normal leading-none text-texto sm:mt-3 sm:text-[clamp(24px,7.5cqw,62px)]">
             Shape the Next
             <span className="font-script block text-[1.3em] leading-[1.05]">
               chapter
