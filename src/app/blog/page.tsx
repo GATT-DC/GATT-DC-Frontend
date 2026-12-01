@@ -100,7 +100,8 @@ export default async function BlogListPage({ searchParams }: PageProps<"/blog">)
     <MemberShell name={name} current="/blog" isAdmin={isAdmin}>
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h1 className="font-heading text-[44px] font-normal leading-none text-texto lg:text-[56px]">
-          Our<span className="font-script ml-3 text-[1.15em]">Blogs</span>
+          <span className="text-modulo">Our</span>
+          <span className="font-script ml-3 text-[1.15em]">Blogs</span>
         </h1>
         {isAdmin && (
           <div className="flex flex-wrap items-center gap-3">
