@@ -117,12 +117,12 @@ export default function MemberHeader({
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden bg-[#141414]">
         {background ?? (
           <Image
-            src="/images/member/skyline.jpg"
+            src="/images/member/skyline-hd.jpg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[30%_center]"
+            className="object-cover object-[61%_center]"
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-black/45 via-black/10 to-black/35" />
