@@ -254,7 +254,7 @@ export default function CommunityOverlay({
         <div
           data-folder-enter="rise"
           data-folder-delay={450}
-          className="mx-auto mt-12 max-w-[760px] space-y-5 font-serif text-[16px] font-light leading-[1.4] text-texto lg:mt-16 lg:text-[19px]"
+          className="mx-auto mt-12 max-w-[760px] space-y-5 font-serif text-[17px] font-light leading-[1.35] text-texto lg:mt-16 lg:text-[18px]"
         >
           <p>{COMMUNITY_PREVIEW}</p>
           <p>
@@ -278,7 +278,7 @@ export default function CommunityOverlay({
               <h3 className="font-heading text-[22px] font-normal leading-[1.05] text-white sm:text-[17px] lg:text-[length:clamp(20px,1.9vw,28px)]">
                 {benefit.title}
               </h3>
-              <p className="mt-3 font-serif text-[16px] font-light leading-[1.3] text-white sm:mt-2 sm:text-[16px] lg:mt-4 lg:text-[length:clamp(16px,1.1vw,18px)]">
+              <p className="mt-3 font-serif text-[17px] font-light leading-[1.3] text-white sm:mt-2 lg:mt-4 lg:text-[19px]">
                 {benefit.text}
               </p>
             </li>

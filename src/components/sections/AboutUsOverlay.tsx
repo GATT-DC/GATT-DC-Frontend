@@ -7,7 +7,6 @@ import FolderTab from "@/components/layout/FolderTab";
 import Navbar from "@/components/layout/Navbar";
 import Paperclip from "@/components/layout/Paperclip";
 import PaperTexture from "@/components/layout/PaperTexture";
-import { useFitContent } from "@/components/layout/useFitContent";
 import AboutUsPhoto from "@/components/layout/AboutUsPhoto";
 import CapitolPhoto, { CAPITOL_ASPECT } from "@/components/layout/CapitolPhoto";
 import {
@@ -79,7 +78,6 @@ export default function AboutUsOverlay({
   // del stack y la vista abierta, y antes del primer pintado se arranca la
   // secuencia desde la posicion de la carpeta cerrada.
   // Antes que la secuencia: el contenido ya ajustado al alto de la carpeta.
-  useFitContent(open, panelFillRef, contentRef);
 
   const requestClose = useFolderSequence({
     open,
@@ -322,7 +320,10 @@ export default function AboutUsOverlay({
           </div>
           <div
             ref={panelFillRef}
-            className="relative isolate mb-4 mr-7 mt-4 sm:mr-8 lg:mb-6 lg:mr-11 lg:mt-6 flex-1 overflow-y-auto rounded-r-[22px] shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] lg:overflow-hidden [&::-webkit-scrollbar]:hidden"
+            // Se desplaza (como las demas carpetas) en vez de encogerse para
+            // caber: el texto queda del mismo tamaño en todas. Llega hasta
+            // abajo, sin franja inferior.
+            className="relative isolate mr-7 mt-4 sm:mr-8 lg:mr-11 lg:mt-6 flex-1 overflow-y-auto rounded-tr-[22px] shadow-[3px_3px_14px_rgba(0,0,0,0.28)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             style={{ backgroundColor: OPEN_FOLDER_COLOR }}
           >
             <PaperTexture texture="about-us" />
