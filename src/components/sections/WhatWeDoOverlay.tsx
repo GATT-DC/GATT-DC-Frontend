@@ -157,7 +157,7 @@ export default function WhatWeDoOverlay({
             alt=""
             width={132}
             height={86}
-            className="absolute -top-[6%] left-1/2 z-10 h-auto w-[44%] -translate-x-1/2 drop-shadow-[0_3px_3px_rgba(0,0,0,0.3)]"
+            className="absolute -top-[6%] left-1/2 z-10 h-auto w-[44%] -translate-x-1/2 rotate-90 drop-shadow-[0_3px_3px_rgba(0,0,0,0.3)]"
           />
           <Image
             src="/images/landing/discover-gatt/what-we-do-card.png"
