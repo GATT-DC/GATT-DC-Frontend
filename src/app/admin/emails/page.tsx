@@ -27,7 +27,7 @@ export default async function EmailTemplatesPage({ searchParams }: PageProps<"/a
           <span className="font-script mr-4 text-[1.15em] text-modulo">Email</span>templates
         </h1>
         <Link href="/admin/users" className="font-ui text-[16px] text-primario hover:underline">
-          ← Manage members
+          Manage members
         </Link>
       </div>
       <p className="mb-8 max-w-3xl font-ui text-[16px] text-texto/65">

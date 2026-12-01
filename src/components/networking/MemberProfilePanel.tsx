@@ -19,7 +19,7 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <dt className="font-heading text-[16px] text-texto">{label}</dt>
-      <dd className="mt-0.5 font-serif text-[16px] text-texto/85 [overflow-wrap:anywhere]">{children}</dd>
+      <dd className="mt-0.5 font-serif font-light text-[16px] text-texto/85 [overflow-wrap:anywhere]">{children}</dd>
     </div>
   );
 }
@@ -78,7 +78,7 @@ export default function MemberProfilePanel({ member, onClose }: { member: Networ
         className="relative flex h-full w-full max-w-[520px] flex-col overflow-y-auto bg-white shadow-[-12px_0_40px_rgba(0,0,0,0.3)] dark:bg-fondo"
       >
         <div className="flex items-center justify-between border-b border-texto/10 px-6 py-4">
-          <p className="font-serif text-[16px] text-texto/80">Member profile</p>
+          <p className="font-serif font-light text-[16px] text-texto/80">Member profile</p>
           <button
             ref={closeRef}
             type="button"
@@ -96,7 +96,7 @@ export default function MemberProfilePanel({ member, onClose }: { member: Networ
           <div className="flex items-center gap-5 py-6">
             <MemberAvatar member={member} size="lg" />
             <div className="min-w-0">
-              <h2 className="font-serif text-[24px] leading-tight text-texto">{name}</h2>
+              <h2 className="font-serif font-light text-[24px] leading-tight text-texto">{name}</h2>
               <p className="mt-1 font-ui text-[16px] text-texto/60">
                 {[member.organization, member.location].filter(Boolean).join("  |  ")}
               </p>
@@ -176,7 +176,7 @@ export default function MemberProfilePanel({ member, onClose }: { member: Networ
               {!detail ? (
                 loadingLine
               ) : detail.eventsInCommon.length === 0 ? (
-                <p className="font-serif text-[16px] text-texto/60">No events in common yet.</p>
+                <p className="font-serif font-light text-[16px] text-texto/60">No events in common yet.</p>
               ) : (
                 <ul className="space-y-3">
                   {detail.eventsInCommon.map((event) => (
@@ -188,7 +188,7 @@ export default function MemberProfilePanel({ member, onClose }: { member: Networ
                         <Link href={`/events/${event.slug}`} className="font-heading text-[16px] text-texto hover:underline">
                           {event.name.replace(/\*/g, "")}
                         </Link>
-                        <p className="font-serif text-[16px] text-texto/60">
+                        <p className="font-serif font-light text-[16px] text-texto/60">
                           {event.isPast ? "You both attended this event" : "You're both registered"}
                         </p>
                       </div>

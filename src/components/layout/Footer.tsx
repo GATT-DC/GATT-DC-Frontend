@@ -25,7 +25,7 @@ const MENU = [
 const DISCOVER = ["About Us", "What We Do", "Our Mission", "The GATT DC Board", "Our Community"];
 
 const HEADING = "font-heading text-[18px] font-normal text-texto";
-const LINK = "font-serif text-[16px] text-texto/85 transition-colors hover:text-texto hover:underline";
+const LINK = "font-serif font-light text-[16px] text-texto/85 transition-colors hover:text-texto hover:underline";
 
 function SocialIcon({ name, icon }: (typeof SOCIALS)[number]) {
   const href = SOCIAL_LINKS.find((link) => link.name === name)?.href;
@@ -107,7 +107,7 @@ export default function Footer() {
           <Link href="/blog-posts" className={`${HEADING} hover:underline`}>
             Blog Posts
           </Link>
-          <p className="mt-4 font-serif text-[16px] leading-snug text-texto/85">
+          <p className="mt-4 font-serif font-light text-[16px] leading-snug text-texto/85">
             Get the latest analysis on international trade and tax from GATT DC members.
           </p>
           <FooterSubscribe />

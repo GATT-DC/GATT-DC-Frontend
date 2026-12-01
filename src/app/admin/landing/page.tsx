@@ -23,10 +23,10 @@ export default async function LandingContentPage() {
         </h1>
         <div className="flex items-center gap-4">
           <Link href="/admin/users" className="font-ui text-[16px] text-primario hover:underline">
-            ← Manage members
+            Manage members
           </Link>
           <Link href="/" target="_blank" className="font-ui text-[16px] text-primario hover:underline">
-            View home page ↗
+            View home page
           </Link>
         </div>
       </div>

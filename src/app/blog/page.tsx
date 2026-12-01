@@ -79,7 +79,7 @@ function Stamps({ posts, offset = 0 }: { posts: BlogPost[]; offset?: number }) {
 }
 
 function Empty({ children }: { children: string }) {
-  return <p className="rounded-[22px] bg-superficie p-8 text-center font-serif text-[16px] text-texto/70">{children}</p>;
+  return <p className="rounded-[22px] bg-superficie p-8 text-center font-serif font-light text-[16px] text-texto/70">{children}</p>;
 }
 
 // "Our blogs". Los miembros ven el blog mas reciente destacado y los demas en

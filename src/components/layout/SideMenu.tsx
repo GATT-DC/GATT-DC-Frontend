@@ -10,7 +10,7 @@ import { CONTACT_EMAIL, SOCIAL_LINKS } from "@/lib/site";
 const ITEM =
   "font-heading flex w-full items-center justify-between border-b border-texto/20 py-3 text-left text-[28px] leading-tight text-texto transition-colors sm:text-[32px]";
 const SUB_ITEM =
-  "block border-b border-texto/10 py-2.5 pl-5 font-serif text-[18px] text-texto/85 transition-colors";
+  "block border-b border-texto/10 py-2.5 pl-5 font-serif font-light text-[18px] text-texto/85 transition-colors";
 
 // Al pasar el mouse, el texto y la linea de cada opcion toman un color del
 // arcoiris, en orden (clases completas para que Tailwind las genere).
@@ -123,7 +123,7 @@ export default function SideMenu({
         </div>
 
         <nav aria-labelledby={titleId} className="mt-8 px-6 sm:px-12">
-          <p id={titleId} className="border-b border-texto/20 pb-2 font-serif text-[16px] text-texto/80">
+          <p id={titleId} className="border-b border-texto/20 pb-2 font-serif font-light text-[16px] text-texto/80">
             Menu
           </p>
           <ul>
@@ -174,7 +174,7 @@ export default function SideMenu({
         </nav>
 
         {/* Contacto, redes y politica de privacidad, al fondo del panel. */}
-        <div className="mt-auto grid grid-cols-2 gap-6 px-6 pb-8 pt-16 font-serif text-[16px] sm:px-8">
+        <div className="mt-auto grid grid-cols-2 gap-6 px-6 pb-8 pt-16 font-serif font-light text-[16px] sm:px-8">
           <div>
             <p className="font-ui text-[16px] text-texto/60">Contact Info</p>
             <p className="mt-1 select-all">{CONTACT_EMAIL}</p>

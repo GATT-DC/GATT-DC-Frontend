@@ -12,7 +12,7 @@ export const EVENT = {
   // Titulos de seccion: oscuros en modo claro, morados en modo oscuro.
   heading: "font-heading text-[24px] leading-tight text-texto dark:text-morado 2xl:text-[28px]",
   // break-words: los textos pegados con espacios que no cortan no se salen.
-  body: "font-serif text-[16px] leading-relaxed text-texto/85 break-words [overflow-wrap:anywhere] xl:text-[16px] 2xl:text-[17px]",
+  body: "font-serif font-light text-[16px] leading-relaxed text-texto/85 break-words [overflow-wrap:anywhere] xl:text-[16px] 2xl:text-[17px]",
   // Titulo sobre la foto de cabecera.
   heroTitle: "font-heading text-[46px] leading-[1.02] text-white sm:text-[68px] lg:text-[88px]",
 };

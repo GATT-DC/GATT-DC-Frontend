@@ -58,7 +58,7 @@ export default function BlogSubscribers({ initial }: { initial: BlogSubscriber[]
         </p>
       )}
       {subscribers.length === 0 ? (
-        <p className="mt-6 rounded-[18px] bg-superficie p-6 font-serif text-[16px] text-texto/70">No one has subscribed yet.</p>
+        <p className="mt-6 rounded-[18px] bg-superficie p-6 font-serif font-light text-[16px] text-texto/70">No one has subscribed yet.</p>
       ) : (
         <div className="mt-5 overflow-x-auto rounded-[18px] bg-superficie">
           <table className="w-full min-w-[640px] text-left">

@@ -150,7 +150,7 @@ export function JobRow({ job, isAdmin, preview = false }: { job: Job; isAdmin: b
       <div className="flex min-w-0 flex-1 items-center gap-5 sm:gap-7">
         <JobLogo job={job} />
         <div className="min-w-0">
-          <h3 className="flex flex-wrap items-center gap-2 font-serif text-[19px] leading-tight text-texto lg:text-[21px]">
+          <h3 className="flex flex-wrap items-center gap-2 font-serif font-light text-[19px] leading-tight text-texto lg:text-[21px]">
             {job.title}
             {job.status === "draft" && (
               <span className="rounded-full bg-amarillo px-2.5 py-0.5 font-ui text-[16px] font-medium text-[#141414]">Draft</span>

@@ -10,9 +10,9 @@ export const BLOG = {
   subtitle: "text-center font-heading text-[28px] leading-tight text-texto sm:text-[38px] lg:text-[44px]",
   meta: "font-ui text-[16px] text-amarillo sm:text-[18px]",
   author: "font-script text-[22px] leading-tight text-texto sm:text-[24px]",
-  summary: "font-serif text-[18px] leading-relaxed text-texto",
+  summary: "font-serif font-light text-[18px] leading-relaxed text-texto",
   sectionTitle: "font-heading text-[26px] leading-tight text-amarillo sm:text-[30px]",
-  sectionBody: "font-serif text-[16px] leading-relaxed text-texto/85",
+  sectionBody: "font-serif font-light text-[16px] leading-relaxed text-texto/85",
   panelistGrid: "grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4",
   // Tarjeta de panelista: la foto ocupa todo y el amarillo es solo el marco;
   // nombre, "Panelist" y LinkedIn van encima de la foto.
@@ -21,13 +21,13 @@ export const BLOG = {
   panelistShade: "pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-white/90 via-white/50 to-transparent",
   panelistText: "absolute inset-x-3 bottom-2.5 sm:inset-x-4 sm:bottom-3.5",
   panelistName: "font-heading text-[17px] leading-tight text-[#141414] sm:text-[22px]",
-  panelistRole: "font-serif text-[16px] text-[#141414]/85 sm:text-[16px]",
+  panelistRole: "font-serif font-light text-[16px] text-[#141414]/85 sm:text-[16px]",
   // Los textos van sobre un bloque liso; la cuadricula se ve entre bloques.
   textPanel: "-mx-3 bg-papel-blog px-3 py-5 sm:-mx-5 sm:px-5",
   byLabel: "font-script text-[22px] leading-tight text-texto sm:text-[24px]",
   // Botones de accion del blog (Edit, New post, Publish): color del modulo.
   button:
-    "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] font-medium text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center rounded-full bg-modulo px-5 py-1.5 font-ui text-[16px] text-modulo-texto transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50",
   buttonOutline:
     "inline-flex items-center rounded-full border border-modulo px-5 py-1.5 font-ui text-[16px] text-modulo transition-colors hover:bg-modulo/10 disabled:cursor-not-allowed disabled:opacity-50",
 };

@@ -13,7 +13,7 @@ export type UserFilterValues = {
 };
 
 const SELECT =
-  "h-10 rounded-full border border-texto/20 bg-superficie px-4 pr-9 font-ui text-[16px] text-texto outline-none transition-colors focus:border-modulo";
+  "select-chevron h-10 rounded-full border border-texto/20 bg-superficie pl-4 font-ui text-[16px] text-texto outline-none transition-colors focus:border-modulo";
 
 // Filtros del listado de usuarios. Viven en la URL (se pueden compartir o
 // recargar); al cambiar uno se vuelve a la primera pagina.

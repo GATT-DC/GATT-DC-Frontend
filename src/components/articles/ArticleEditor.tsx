@@ -20,7 +20,7 @@ import {
 
 const BODY_MAX = 50000;
 const INPUT =
-  "mt-1 w-full rounded-[12px] border border-texto/20 bg-transparent px-4 py-2.5 font-serif text-[16px] text-texto outline-none placeholder:text-texto/40 focus:border-primario";
+  "mt-1 w-full rounded-[12px] border border-texto/20 bg-transparent px-4 py-2.5 font-serif font-light text-[16px] text-texto outline-none placeholder:text-texto/40 focus:border-primario";
 const SMALL_BUTTON =
   "inline-flex items-center gap-1.5 rounded-full border border-texto/40 px-4 py-1.5 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06] disabled:opacity-50";
 
@@ -210,7 +210,7 @@ export default function ArticleEditor({ article }: { article?: Article }) {
               ["published", "Published — visible to everyone"],
             ] as const
           ).map(([value, label]) => (
-            <label key={value} className="flex cursor-pointer items-center gap-2 font-serif text-[16px] text-texto">
+            <label key={value} className="flex cursor-pointer items-center gap-2 font-serif font-light text-[16px] text-texto">
               <input type="radio" name="status" checked={status === value} onChange={() => setStatus(value)} className="accent-primario" />
               {label}
             </label>
