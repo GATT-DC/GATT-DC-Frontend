@@ -4,7 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import ScrollPager from "@/components/layout/ScrollPager";
 import StackSection from "@/components/layout/StackSection";
 import Comments from "@/components/sections/Comments";
-import { getBoardMembers, getLandingContent } from "@/lib/landing";
+import { getBoardMembers, getCommunityStats, getLandingContent } from "@/lib/landing";
 import Description from "@/components/sections/Description";
 import DiscoverGatt from "@/components/sections/DiscoverGatt";
 import Hero from "@/components/sections/Hero";
@@ -17,7 +17,7 @@ import WhereItAllBegan from "@/components/sections/WhereItAllBegan";
 const SECTION_COUNT = 2;
 
 export default async function Home() {
-  const [content, board] = await Promise.all([getLandingContent(), getBoardMembers()]);
+  const [content, board, community] = await Promise.all([getLandingContent(), getBoardMembers(), getCommunityStats()]);
   return (
     <>
       <IntroSplash />
@@ -41,7 +41,7 @@ export default async function Home() {
         <Comments items={content?.testimonials} />
         <MonthlyNetworking />
         <MemberFundraiser progress={content?.fundraiser.progress} remaining={content?.fundraiser.remaining} />
-        <JoinCommunity />
+        <JoinCommunity stats={community} />
       </main>
       <Footer />
     </>
