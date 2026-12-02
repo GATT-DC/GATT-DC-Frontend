@@ -80,7 +80,7 @@ export default async function BlogPostsPage({ searchParams }: PageProps<"/blog-p
                   Topic: <span className="text-primario">{tag}</span>
                 </>
               ) : (
-                "Recent"
+                "Recent Posts"
               )}
             </h2>
             <div className="flex items-center gap-4">
@@ -133,7 +133,7 @@ export default async function BlogPostsPage({ searchParams }: PageProps<"/blog-p
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Article submission for the GATT DC Blog")}`}
               className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#2b2b2b] py-2.5 font-ui text-[16px] text-white transition-opacity hover:opacity-90 dark:bg-white dark:text-[#141414]"
             >
-              Email your Article <span aria-hidden="true">↗</span>
+              Email Your Article <span aria-hidden="true">↗</span>
             </a>
           </section>
 

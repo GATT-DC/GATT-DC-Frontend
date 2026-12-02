@@ -47,7 +47,7 @@ const SLIDES: Slide[] = [
     title: "Where It All",
     accent: "Began",
     layout: "right",
-    text: "In 1986, at a time when being openly gay in the workplace was not acceptable, a group of LGBTQ+ professionals in international trade decided to meet outside of work for a drink. Not surprisingly, much of the conversation centered on current events in international trade and impacts on peoples’ jobs and organizations. The evening was so enjoyable that the group decided to meet again and, eventually, these meet ups became regular occurrences. Over time, the group grew as individuals invited friends and acquaintances from government and the private sector to join in on the industry gossip.",
+    text: "In 1986, at a time when being openly gay in the workplace was not acceptable, a group of LGBTQ+ professionals in international trade decided to meet outside of work for a drink. Not surprisingly, much of the conversation centered on current events in international trade and impacts on people’s jobs and organizations. The evening was so enjoyable that the group decided to meet again and, eventually, these meetups became regular occurrences. Over time, the group grew as individuals invited friends and acquaintances from government and the private sector to join in on the industry gossip.",
   },
   {
     image: "/images/landing/where-it-all-began/2.png",
@@ -63,7 +63,7 @@ const SLIDES: Slide[] = [
     title: "The Name That",
     accent: "Connected Us",
     layout: "bottom-right",
-    text: "As there was no internet or texting at the time, the group had to figure out a way to notify members of upcoming meetings without “outing” them at work. This prompted someone to come up with the name “the GATT Group,” with GATT standing for “Gay Attracted To Trade” (and also cleverly standing for the General Agreement on Tariffs and Trade). The group’s new name allowed members to be notified about upcoming events without concerns about leaving messages with secretaries or members’ offices. Prior to each event, volunteers formed phone trees to notify the membership about where and when the group would next be meeting.",
+    text: "As there was no internet or texting at the time, the group had to figure out a way to notify members of upcoming meetings without “outing” them at work. This prompted someone to come up with the name “the GATT Group,” with GATT standing for “Gay Attracted To Trade” (and also cleverly standing for the General Agreement on Tariffs and Trade). The group’s new name allowed members to be notified about upcoming events without concerns about leaving messages with secretaries or at members’ offices. Prior to each event, volunteers formed phone trees to notify the membership about where and when the group would next be meeting.",
   },
   {
     image: "/images/landing/where-it-all-began/4.png",
@@ -79,7 +79,7 @@ const SLIDES: Slide[] = [
     title: "From Legacy to",
     accent: "Leadership",
     layout: "top",
-    text: "Through the years, GATT DC has helped many of its members shape their careers through networking, educational, and other opportunities. Although GATT DC initially kept a low-profile because of the risks associated with being openly gay in the workplace, today, the group has come to embrace its place among other trade-focused organizations in Washington, D.C. GATT DC now offers monthly events featuring a “trade talk” and networking opportunities, often times co-hosted with other organizations. In 2021, GATT DC became a 501(c)(3) non-profit organization. As GATT DC continues to grow and expand its offerings, it will always be proud of its heritage.",
+    text: "Through the years, GATT DC has helped many of its members shape their careers through networking, educational, and other opportunities. Although GATT DC initially kept a low profile because of the risks associated with being openly gay in the workplace, today, the group has come to embrace its place among other trade-focused organizations in Washington, D.C. GATT DC now offers monthly events featuring a “trade talk” and networking opportunities, often co-hosted with other organizations. In 2021, GATT DC became a 501(c)(3) nonprofit organization. As GATT DC continues to grow and expand its offerings, it will always be proud of its heritage.",
   },
 ];
 

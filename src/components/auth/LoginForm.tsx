@@ -59,7 +59,7 @@ export default function LoginForm({
       <div className="pt-6">
         <SocialOptions next={next} />
         <p className="mt-7 text-center font-ui text-[16px] text-texto/55">
-          Don&apos;t have an Account?{" "}
+          Don&apos;t have an account?{" "}
           <Link href="/register" className="ml-2 text-primario underline">
             Create one
           </Link>

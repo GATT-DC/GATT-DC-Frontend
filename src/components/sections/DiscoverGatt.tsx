@@ -639,7 +639,7 @@ export default function DiscoverGatt({ board = [] }: { board?: BoardMember[] }) 
                   }`}
                 >
                   <p className="max-w-[560px] font-serif text-[17px] font-light leading-[1.3] text-white lg:text-[19px]">
-                    GATT DC is a non-profit, non-partisan organization designed
+                    GATT DC is a nonprofit, nonpartisan organization designed
                     to facilitate education, networking, and professional
                     development among lesbian, gay, bisexual, transgender, and
                     queer (LGBTQ+) professionals and allies in international

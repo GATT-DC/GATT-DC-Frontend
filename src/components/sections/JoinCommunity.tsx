@@ -87,7 +87,7 @@ export default function JoinCommunity({ stats }: { stats?: CommunityStats | null
               style={reveal(150).style}
               className={`font-script -mt-3 block text-[1.6em] leading-[1.05] ${reveal(150).className}`}
             >
-              community
+              Community
             </span>
           </h2>
           <p

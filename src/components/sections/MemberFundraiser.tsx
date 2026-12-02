@@ -162,7 +162,7 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
           <h2 className="font-heading text-[26px] font-normal leading-none text-texto sm:mt-3 sm:text-[clamp(24px,7.5cqw,62px)]">
             Shape the Next
             <span className="font-script block text-[1.3em] leading-[1.05]">
-              chapter
+              Chapter
             </span>
           </h2>
           <a
@@ -217,7 +217,7 @@ export default function MemberFundraiser({ progress = 50, remaining = "4000" }: 
             certain GATT DC programs (both in-person and virtual) and receive a
             gift from GATT DC in recognition of the donation.
           </p>
-          <p>All donations to GATT DC are tax deductible.</p>
+          <p>All donations to GATT DC are tax-deductible.</p>
         </div>
       </div>
 

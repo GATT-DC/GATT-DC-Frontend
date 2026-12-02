@@ -102,7 +102,7 @@ function AccountStep({
               />
             )}
           </Field>
-          <Field label="Confirm your Password">
+          <Field label="Confirm Your Password">
             {(id) => (
               <input
                 id={id}
@@ -128,7 +128,7 @@ function AccountStep({
         <div className="pt-6">
           <SocialOptions />
           <p className="mt-7 text-center font-ui text-[16px] text-texto/55">
-            Already have an Account?{" "}
+            Already have an account?{" "}
             <Link href="/login" className="ml-2 text-primario underline">
               Sign In
             </Link>
@@ -202,7 +202,7 @@ export default function RegisterForm({
 
   return (
     <AuthCard
-      title="Be part of GATT DC"
+      title="Be Part of GATT DC"
       intro={INTRO}
       before={step === "profile" && <GoBackButton onClick={() => setStep("account")} />}
     >

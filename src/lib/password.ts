@@ -2,8 +2,8 @@
 // caracteres. El backend valida la misma regla.
 export const MIN_LENGTH = 8;
 export const CHARACTER_TYPES = [
-  { label: "Lower case letters (a-z)", test: (p: string) => /[a-z]/.test(p) },
-  { label: "Upper case letters (A-Z)", test: (p: string) => /[A-Z]/.test(p) },
+  { label: "Lowercase letters (a-z)", test: (p: string) => /[a-z]/.test(p) },
+  { label: "Uppercase letters (A-Z)", test: (p: string) => /[A-Z]/.test(p) },
   { label: "Numbers (0-9)", test: (p: string) => /\d/.test(p) },
   { label: "Special characters (!@#$%&*)", test: (p: string) => /[^a-z0-9\s]/i.test(p) },
 ];
