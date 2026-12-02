@@ -191,7 +191,7 @@ export default function SideMenu({
             </span>
           </div>
           <div className="flex flex-col">
-            <p className="font-ui text-[16px] text-texto/60">Socials</p>
+            <p className="font-ui text-[16px] text-texto/60">Social Media</p>
             <ul className="mt-1 space-y-1">
               {SOCIAL_LINKS.map((social) => (
                 <li key={social.name}>

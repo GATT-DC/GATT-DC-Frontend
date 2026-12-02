@@ -55,7 +55,7 @@ export default function ResetPasswordForm({ token }: { token: string }) {
             />
           )}
         </Field>
-        <Field label="Confirm your Password">
+        <Field label="Confirm Your Password">
           {(id) => (
             <input
               id={id}

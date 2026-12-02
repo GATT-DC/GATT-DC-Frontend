@@ -70,7 +70,7 @@ function toInput(form: Form, status: JobStatus): JobInput {
 function problem(form: Form): string | null {
   if (!form.title.trim()) return "Add the job title.";
   if (!form.organization.trim()) return "Add the organization that is hiring.";
-  if (!form.location.trim()) return "Add the location, e.g. Washington, DC.";
+  if (!form.location.trim()) return "Add the location, e.g. Washington, D.C.";
   if (!/^https?:\/\/\S+$/i.test(form.applyUrl.trim())) return "Add the link to the job posting. It must start with https://";
   const min = money(form.salaryMin);
   const max = money(form.salaryMax);

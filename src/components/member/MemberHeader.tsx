@@ -160,14 +160,14 @@ export default function MemberHeader({
                 href={signInNext ? `/login?${new URLSearchParams({ next: signInNext })}` : "/login"}
                 className="whitespace-nowrap font-ui text-[16px] text-white hover:underline"
               >
-                Sign in
+                Sign In
               </Link>
               <Link
                 href="/register"
                 className="whitespace-nowrap rounded-full bg-primario px-4 py-1.5 font-ui text-[16px] text-white transition-colors hover:bg-primario-hover max-sm:hidden"
               >
                 {/* En movil solo "Sign in": el login ya ofrece crear cuenta. */}
-                Become a member
+                Become a Member
               </Link>
             </>
           )}

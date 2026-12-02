@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Support GATT DC's educational, networking and career programs for LGBTQ+ and allied professionals in international trade.",
 };
 
-// Logos de "Ways to make a Donation" (public/images/donate). Van en gris,
+// Logos de "Ways to Make a Donation" (public/images/donate). Van en gris,
 // como en el diseño; en modo oscuro se aclaran.
 const PAYMENT_LOGOS = [
   { file: "gofundme.png", name: "GoFundMe", width: 467 },
@@ -133,8 +133,8 @@ export default async function DonatePage() {
           <FundraiserRing progress={progress}>
             <p className="font-ui text-[16px] font-light text-verde">Recommended</p>
             <h2 className="font-heading mt-1 text-[clamp(26px,8cqw,40px)] font-normal leading-none text-texto">
-              Donate On
-              <span className="font-script block text-[1.1em] leading-[1.15]">Go fund me</span>
+              Donate on
+              <span className="font-script block text-[1.1em] leading-[1.15]">GoFundMe</span>
             </h2>
             <p className="mt-3 font-serif text-[16px] font-light leading-snug text-texto/85">
               Our main fundraiser. Every contribution helps us reach our next funding milestone.
@@ -159,7 +159,7 @@ export default async function DonatePage() {
         {/* Medios de pago. */}
         <section aria-labelledby="ways-title" className="mt-16 text-center">
           <h2 id="ways-title" className="font-ui text-[16px] text-texto/80">
-            Ways to make a Donation
+            Ways to Make a Donation
           </h2>
           <ul className="mt-4 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
             {PAYMENT_LOGOS.map((logo) => (
@@ -179,14 +179,14 @@ export default async function DonatePage() {
         {/* Alternativas a GoFundMe. */}
         <section aria-labelledby="other-title" className="mt-14 grid items-center gap-6 border-t border-texto/15 pt-14 lg:grid-cols-[minmax(0,0.8fr)_1fr_1fr]">
           <h2 id="other-title" className="font-heading text-[28px] font-normal text-texto">
-            Other ways to <span className="font-script text-[1.25em]">Donate</span>
+            Other Ways to <span className="font-script text-[1.25em]">Donate</span>
           </h2>
 
           <div className="rounded-[18px] bg-superficie p-5">
             <div className="flex items-center gap-4">
               <Image src="/images/donate/paypal-mark.png" alt="" width={135} height={160} className="h-10 w-auto shrink-0" />
               <div>
-                <h3 className="font-heading text-[20px] font-normal leading-tight text-texto">Donation with Paypal</h3>
+                <h3 className="font-heading text-[20px] font-normal leading-tight text-texto">Donate with PayPal</h3>
                 <p className="font-serif text-[16px] font-light text-texto/75">Choose your donation amount on PayPal.</p>
               </div>
             </div>
@@ -210,7 +210,7 @@ export default async function DonatePage() {
             </div>
             <div className="mt-4">
               <PayButton href={STRIPE_DONATION_URL} className="bg-[#2b2b2b] text-white dark:bg-white dark:text-[#141414]">
-                Donation Credit or Debit Card
+                Donate by Credit or Debit Card
                 <CardIcon />
               </PayButton>
             </div>
@@ -220,7 +220,7 @@ export default async function DonatePage() {
         {/* Patrocinio. */}
         <section aria-labelledby="tiers-title" className="mt-16">
           <h2 id="tiers-title" className="font-heading text-[24px] font-normal text-texto lg:text-[26px]">
-            GATT DC Welcomes interest in sponsoring our organization.
+            GATT DC welcomes interest in sponsoring our organization.
           </h2>
           <p className="mt-2 font-serif text-[17px] font-light leading-[1.4] text-texto">
             Donations to GATT DC go toward supporting our mission of providing educational, networking, and career advancement
@@ -245,7 +245,7 @@ export default async function DonatePage() {
               Facebook, LinkedIn) communications. All sponsors will also obtain access to certain GATT DC programs (both in-person and
               virtual) and receive a gift from GATT DC in recognition of the donation.
             </p>
-            <p>All donations to GATT DC are tax deductible.</p>
+            <p>All donations to GATT DC are tax-deductible.</p>
           </div>
         </section>
 
