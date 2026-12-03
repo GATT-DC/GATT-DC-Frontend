@@ -341,7 +341,8 @@ export function emailPreviewUrl(name: string, params: Record<string, string> = {
 // ---- Contenido de la landing ----
 
 export type LandingContent = {
-  fundraiser: { raised: string; goal: string; remaining: string; progress: number };
+  // url: link de la campaña de GoFundMe del año (null si no hay).
+  fundraiser: { raised: string; goal: string; remaining: string; progress: number; url: string | null };
   testimonials: { id: string; position: number; quote: string; authorName: string; photoUrl: string | null }[];
 };
 
@@ -352,8 +353,8 @@ export function getContributionsTotal() {
   return request<{ total: string; count: number }>("/admin/landing/contributions-total");
 }
 
-export function updateFundraiser(raised: string, goal: string) {
-  return request<LandingContent>("/admin/landing/fundraiser", { method: "PUT", body: JSON.stringify({ raised, goal }) });
+export function updateFundraiser(raised: string, goal: string, url: string | null) {
+  return request<LandingContent>("/admin/landing/fundraiser", { method: "PUT", body: JSON.stringify({ raised, goal, url }) });
 }
 
 export function updateTestimonials(testimonials: TestimonialInput[]) {
