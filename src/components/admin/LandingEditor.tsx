@@ -45,6 +45,7 @@ function FundraiserForm({ initial }: { initial: LandingContent["fundraiser"] }) 
   const router = useRouter();
   const [raised, setRaised] = useState(initial.raised);
   const [goal, setGoal] = useState(initial.goal);
+  const [url, setUrl] = useState(initial.url ?? "");
   const [saving, setSaving] = useState(false);
   const [calculating, setCalculating] = useState(false);
   const [status, setStatus] = useState<Status>(null);
@@ -70,7 +71,8 @@ function FundraiserForm({ initial }: { initial: LandingContent["fundraiser"] }) 
 
   const raisedNumber = Number(cleanAmount(raised));
   const goalNumber = Number(cleanAmount(goal));
-  const valid = Number.isFinite(raisedNumber) && raisedNumber >= 0 && Number.isFinite(goalNumber) && goalNumber > 0;
+  const urlValid = url.trim() === "" || /^https:\/\/\S+$/.test(url.trim());
+  const valid = Number.isFinite(raisedNumber) && raisedNumber >= 0 && Number.isFinite(goalNumber) && goalNumber > 0 && urlValid;
   const progress = valid ? Math.min(100, Math.round((raisedNumber / goalNumber) * 100)) : 0;
   const remaining = valid ? Math.max(0, goalNumber - raisedNumber) : 0;
 
@@ -79,9 +81,9 @@ function FundraiserForm({ initial }: { initial: LandingContent["fundraiser"] }) 
     setSaving(true);
     setStatus(null);
     try {
-      await updateFundraiser(cleanAmount(raised), cleanAmount(goal));
+      await updateFundraiser(cleanAmount(raised), cleanAmount(goal), url.trim() || null);
       await refreshHomePage();
-      setStatus({ tone: "ok", text: "Funding milestone saved and published on the home page." });
+      setStatus({ tone: "ok", text: "Funding milestone and GoFundMe link saved and published." });
       router.refresh();
     } catch (error) {
       setStatus({ tone: "error", text: errorText(error) });
@@ -117,6 +119,21 @@ function FundraiserForm({ initial }: { initial: LandingContent["fundraiser"] }) 
           <span className={LABEL}>Milestone goal (USD)</span>
           <input value={goal} onChange={(e) => setGoal(e.target.value)} inputMode="decimal" required className={FIELD} />
         </label>
+        {/* Cambia con cada campaña anual: se pega aqui el link nuevo. */}
+        <label className="block sm:col-span-2">
+          <span className={LABEL}>GoFundMe link (this year&apos;s campaign)</span>
+          <input
+            type="url"
+            value={url}
+            onChange={(e) => setUrl(e.target.value)}
+            placeholder="https://gofund.me/…"
+            maxLength={500}
+            className={FIELD}
+          />
+          <span className="mt-1 block font-ui text-[16px] text-texto/50">
+            The “Donate Now” button on the Donations page opens this link. Update it when a new campaign starts.
+          </span>
+        </label>
       </div>
 
       {/* Vista previa de como queda en el inicio. */}
@@ -135,7 +152,9 @@ function FundraiserForm({ initial }: { initial: LandingContent["fundraiser"] }) 
             </p>
           </>
         ) : (
-          <p className="mt-2 font-ui text-[16px] text-rojo">Enter a raised amount of 0 or more and a goal above 0.</p>
+          <p className="mt-2 font-ui text-[16px] text-rojo">
+            {urlValid ? "Enter a raised amount of 0 or more and a goal above 0." : "The GoFundMe link must start with https://"}
+          </p>
         )}
       </div>
 
