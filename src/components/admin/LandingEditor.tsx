@@ -10,7 +10,9 @@ import { formatMoney } from "@/lib/format";
 import { mediaUrl } from "@/lib/media";
 import UploadButton from "@/components/editor/UploadButton";
 
-const MAX_TESTIMONIALS = 3;
+// Sin limite real: el tope solo evita envios enormes por error (igual que
+// el backend).
+const MAX_TESTIMONIALS = 50;
 const LABEL = "mb-1.5 block font-ui text-[16px] uppercase tracking-[0.1em] text-texto/60";
 const FIELD =
   "w-full rounded-[10px] border border-texto/20 bg-fondo px-3 py-2 font-ui text-[16px] text-texto outline-none focus:border-primario";
@@ -172,7 +174,7 @@ function FundraiserForm({ initial }: { initial: LandingContent["fundraiser"] }) 
   );
 }
 
-// Comentarios del inicio: hasta 3, cada uno con su frase, autor y una foto
+// Comentarios del inicio: los que quieran, cada uno con su frase, autor y una foto
 // opcional (ruta en S3; sin foto se muestran las iniciales).
 function TestimonialsForm({ initial }: { initial: LandingContent["testimonials"] }) {
   const router = useRouter();
@@ -238,11 +240,11 @@ function TestimonialsForm({ initial }: { initial: LandingContent["testimonials"]
           Member comments
         </h2>
         <p className="font-ui text-[16px] text-texto/55">
-          {items.length} of {MAX_TESTIMONIALS}
+          {items.length} {items.length === 1 ? "comment" : "comments"}
         </p>
       </div>
       <p className="mt-1 font-ui text-[16px] text-texto/60">
-        The speech bubbles on the home page, in this order (orange box, blue pill, purple cloud).
+        The speech bubbles on the home page, in this order. The carousel shows three at a time and rotates through all of them.
       </p>
 
       <ol className="mt-5 space-y-4">

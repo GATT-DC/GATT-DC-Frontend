@@ -103,10 +103,17 @@ const DEFAULT_TESTIMONIALS: Testimonial[] = [
   },
 ];
 
-// Forma y color de cada posicion (1.a, 2.a y 3.a).
+// Forma y color por posicion: se repiten de a tres (caja, pildora, nube).
 const POSITION_STYLES = DEFAULT_TESTIMONIALS.map(({ shape, accent, inactiveFill }) => ({ shape, accent, inactiveFill }));
 
-// Lo que edita un admin: texto, autor y foto opcional (maximo 3).
+// Estilo del comentario i de n. Si el ultimo quedaria con la misma forma que
+// el primero (son vecinos en el carrusel), usa la pildora.
+function positionStyle(i: number, n: number) {
+  const style = i % POSITION_STYLES.length;
+  return POSITION_STYLES[n > POSITION_STYLES.length && i === n - 1 && style === 0 ? 1 : style];
+}
+
+// Lo que edita un admin: texto, autor y foto opcional (sin limite).
 export type CommentItem = { quote: string; authorName: string; photoUrl: string | null };
 
 // Foto de la persona o sus iniciales.
@@ -130,12 +137,27 @@ function Avatar({ testimonial, className }: { testimonial: Testimonial; classNam
 
 // Posiciones del carrusel en desktop (centro horizontal, borde superior y
 // ancho base, en porcentajes del contenedor segun el mockup). La primera es
-// la del testimonio activo, al centro y adelante.
+// la del testimonio activo, al centro y adelante; luego el siguiente y el
+// anterior. La ultima es para los demas: ocultos detras, en el centro.
 const SLOTS = [
   { cx: 50, y: "40%", w: 50, z: 20 },
   { cx: 74, y: "24%", w: 42, z: 10 },
   { cx: 27, y: "20%", w: 46, z: 10 },
+  { cx: 50, y: "26%", w: 36, z: 0 },
 ];
+const HIDDEN_SLOT = SLOTS.length - 1;
+
+// Posicion del testimonio i con el activo y n en total.
+function slotFor(i: number, active: number, n: number) {
+  const offset = (i - active + n) % n;
+  if (offset === 0) return 0;
+  if (offset === 1) return 1;
+  if (offset === n - 1) return 2;
+  return HIDDEN_SLOT;
+}
+
+// En celular se ven estos primeros; el resto con "Show more".
+const MOBILE_VISIBLE = 3;
 
 const AUTOPLAY_MS = 6000;
 const MOVE_MS = 700;
@@ -296,6 +318,7 @@ function DesktopBubble({
   onSelect: () => void;
 }) {
   const isActive = slot === 0;
+  const hidden = slot === HIDDEN_SLOT;
   const shape = SHAPES[testimonial.shape];
   const accent = ACCENTS[testimonial.accent];
   const position = SLOTS[slot];
@@ -303,7 +326,9 @@ function DesktopBubble({
 
   return (
     <figure
-      className="absolute left-[var(--x)] top-[var(--y)] aspect-[var(--ratio)] w-[var(--w)] transition-[left,top,width] ease-in-out"
+      aria-hidden={hidden || undefined}
+      inert={hidden}
+      className={`absolute left-[var(--x)] top-[var(--y)] aspect-[var(--ratio)] w-[var(--w)] transition-[left,top,width,opacity] ease-in-out ${hidden ? "pointer-events-none opacity-0" : "opacity-100"}`}
       style={
         {
           "--x": `${position.cx - width / 2}%`,
@@ -372,16 +397,19 @@ function DesktopBubble({
 }
 
 export default function Comments({ items }: { items?: CommentItem[] }) {
-  // Los del admin (maximo 3) con la forma y el color de su posicion.
+  // Los del admin (todos) con la forma y el color de su posicion.
   const testimonials: Testimonial[] = items?.length
-    ? items.slice(0, POSITION_STYLES.length).map((item, i) => ({
+    ? items.map((item, i) => ({
         quote: item.quote,
         author: item.authorName,
         photoUrl: item.photoUrl,
-        ...POSITION_STYLES[i],
+        ...positionStyle(i, items.length),
       }))
     : DEFAULT_TESTIMONIALS;
   const [active, setActive] = useState(0);
+  // Celular: si hay mas de tres, el resto aparece con "Show more".
+  const [showAll, setShowAll] = useState(false);
+  const mobileItems = showAll ? testimonials : testimonials.slice(0, MOBILE_VISIBLE);
   const [paused, setPaused] = useState(false);
   // Burbujas de celular volteadas (mostrando el testimonio).
   const [flipped, setFlipped] = useState<number[]>([]);
@@ -438,12 +466,12 @@ export default function Comments({ items }: { items?: CommentItem[] }) {
     >
       {/* En celular: todos los testimonios, cada uno con su forma. */}
       <div className="mx-auto flex w-full max-w-[520px] flex-col px-5 lg:hidden">
-        {testimonials.map((testimonial, i) => (
+        {mobileItems.map((testimonial, i) => (
           <MobileBubble
             key={i}
             testimonial={testimonial}
             index={i}
-            total={testimonials.length}
+            total={mobileItems.length}
             pinned={i === 0}
             flipped={flipped.includes(i)}
             onFlip={() =>
@@ -453,6 +481,16 @@ export default function Comments({ items }: { items?: CommentItem[] }) {
             }
           />
         ))}
+        {testimonials.length > MOBILE_VISIBLE && (
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            aria-expanded={showAll}
+            className="mx-auto mt-8 rounded-full border border-texto/30 px-5 py-2 font-ui text-[16px] text-texto transition-colors hover:bg-texto/[0.06]"
+          >
+            {showAll ? "Show fewer comments" : `Show more comments (${testimonials.length - MOBILE_VISIBLE})`}
+          </button>
+        )}
       </div>
 
       {/* En desktop: carrusel con las burbujas en abanico. */}
@@ -469,10 +507,28 @@ export default function Comments({ items }: { items?: CommentItem[] }) {
           <DesktopBubble
             key={i}
             testimonial={testimonial}
-            slot={(i - active + testimonials.length) % testimonials.length}
+            slot={slotFor(i, active, testimonials.length)}
             onSelect={() => setActive(i)}
           />
         ))}
+
+        {/* Con mas de tres, puntos para saber cuantos hay e ir a cualquiera. */}
+        {testimonials.length > 3 && (
+          <div className="absolute inset-x-0 bottom-0 z-30 flex justify-center gap-2">
+            {testimonials.map((testimonial, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => setActive(i)}
+                aria-label={`Show the comment from ${testimonial.author}`}
+                aria-current={i === active || undefined}
+                className={`h-2.5 rounded-full transition-[width,background-color] duration-300 ${
+                  i === active ? "w-6 bg-texto/70" : "w-2.5 bg-texto/25 hover:bg-texto/45"
+                }`}
+              />
+            ))}
+          </div>
+        )}
 
       </div>
     </section>
